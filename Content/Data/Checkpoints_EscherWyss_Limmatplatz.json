@@ -1,0 +1,12 @@
+[
+ {"name": "limmatstrasse_254", "lat": 47.3885749, "lon": 8.5256723, "heading": 215, "pitch": 0, "fov": 90, "note": "254 Limmatstrasse"},
+ {"name": "limmatstrasse_210", "lat": 47.387369, "lon": 8.527769, "heading": 222, "pitch": 0, "fov": 90, "note": "210 Limmatstrasse"},
+ {"name": "fabrikstrasse_11", "lat": 47.3867043, "lon": 8.52815, "heading": 110, "pitch": 0, "fov": 90, "note": "11 Fabrikstrasse"},
+ {"name": "quellenstrasse_49", "lat": 47.3863051, "lon": 8.5288691, "heading": 330, "pitch": 0, "fov": 90, "note": "49 Quellenstrasse"},
+ {"name": "limmatplatz_3", "lat": 47.3844988, "lon": 8.5313342, "heading": 263, "pitch": 0, "fov": 90, "note": "Limmatplatz 3"},
+ {"name": "limmatstrasse_25", "lat": 47.3809548, "lon": 8.5366622, "heading": 250, "pitch": 0, "fov": 90, "note": "25 Limmatstrasse"},
+ {"name": "museumstrasse_2", "lat": 47.3785662, "lon": 8.5411811, "heading": 230, "pitch": 0, "fov": 90, "note": "2 Museumstrasse"},
+ {"name": "stampfenbachstrasse_48", "lat": 47.3804846, "lon": 8.5427925, "heading": 40, "pitch": 0, "fov": 90, "note": "48 Stampfenbachstrasse"},
+ {"name": "schaffhauserstrasse_40", "lat": 47.3908732, "lon": 8.5389108, "heading": 79, "pitch": 0, "fov": 90, "note": "40 Schaffhauserstrasse"},
+ {"name": "schaffhauserplatz", "lat": 47.3921732, "lon": 8.5383365, "heading": 40, "pitch": 0, "fov": 90, "note": "Schaffhauserplatz"}
+]

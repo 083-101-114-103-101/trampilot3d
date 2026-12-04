@@ -1,0 +1,6 @@
+CompileFlags:
+  # Unreal builds with MSVC (cl.exe); clangd understands its flags via the cl driver mode.
+  Add: [-Wno-unknown-warning-option, -Wno-unused-command-line-argument]
+Diagnostics:
+  UnusedIncludes: None
+  MissingIncludes: None

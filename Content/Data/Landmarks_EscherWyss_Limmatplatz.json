@@ -1,0 +1,6420 @@
+{
+ "about": "Buildings studied in reference photos (Tools/zurich/build_facades.py, apply_landmarks). Colours are linear RGB. Sources are pages looked at, never copied into the game.",
+ "buildings": {
+  "z41acfcf900040467": {
+   "name": "Pfarrkirche St. Josef, Röntgenstrasse 80 / Heinrichstrasse",
+   "sources": [
+    "https://commons.wikimedia.org/wiki/File:Kirche_St._Josef_Z%C3%BCrich_aussen.JPG",
+    "https://commons.wikimedia.org/wiki/File:Kirche_St._Josef_von_Heinrichstr..JPG"
+   ],
+   "notes": "White plaster church (1913), sandstone cornices, tall round-headed nave windows in one row, white tower with a sandstone belfry and a dark onion dome.",
+   "style": "church",
+   "wall": {
+    "material": "plaster",
+    "colour": [
+     0.7,
+     0.69,
+     0.65
+    ]
+   },
+   "colours": {
+    "trim": [
+     0.48,
+     0.41,
+     0.29
+    ],
+    "frame": [
+     0.12,
+     0.12,
+     0.12
+    ]
+   },
+   "window": {
+    "component": "window_arched",
+    "size": [
+     1.3,
+     3.6
+    ],
+    "rows": "single",
+    "sill": 3.0
+   },
+   "remove": [
+    "shutters",
+    "balcony",
+    "awning",
+    "shopfront",
+    "band"
+   ],
+   "tower": {
+    "min_height": 30.0,
+    "below_top": 6.5,
+    "size": [
+     1.3,
+     3.2
+    ],
+    "clock": true
+   }
+  },
+  "z56b1d6c7c42f0019": {
+   "name": "Löwenbräu tower (Löwenbräu Black), Limmatstrasse 260",
+   "sources": [
+    "https://commons.wikimedia.org/wiki/File:Hochhaus_L%C3%B6wenbr%C3%A4u_Areal_-_2014-09-22.JPG",
+    "https://commons.wikimedia.org/wiki/File:L%C3%B6wenbr%C3%A4u-Areal_-_2014-09-29_-_Bild_1.JPG"
+   ],
+   "notes": "70 m residential tower: nearly black panel facade with a regular grid of square windows in light frames.",
+   "wall": {
+    "material": "panel",
+    "colour": [
+     0.03,
+     0.032,
+     0.035
+    ]
+   },
+   "colours": {
+    "frame": [
+     0.55,
+     0.56,
+     0.57
+    ],
+    "glass": [
+     0.05,
+     0.06,
+     0.07
+    ]
+   },
+   "window": {
+    "component": "window_deep",
+    "size": [
+     1.6,
+     1.6
+    ]
+   },
+   "remove": [
+    "shutters",
+    "balcony",
+    "awning"
+   ]
+  },
+  "z41acfcf900040469": {
+   "name": "Silo 71, Limmatstrasse 240",
+   "sources": [
+    "https://commons.wikimedia.org/wiki/File:Limmatstrasse_240.JPG"
+   ],
+   "notes": "Silo 71: six tall cylinders clad in silver corrugated metal, a glazed band and a light cornice round the top, no windows along the shaft.",
+   "wall": {
+    "material": "panel",
+    "colour": [
+     0.46,
+     0.47,
+     0.48
+    ]
+   },
+   "remove": [
+    "window_classic",
+    "window_plain",
+    "curtain_panel",
+    "shutters",
+    "balcony",
+    "awning",
+    "cornice",
+    "band"
+   ]
+  },
+  "z45b11ae600003d9d": {
+   "name": "Silo 36, Sihlquai 293",
+   "sources": [],
+   "notes": "Concrete grain silo of 1936.",
+   "wall": {
+    "material": "concrete",
+    "colour": [
+     0.38,
+     0.37,
+     0.35
+    ]
+   },
+   "remove": [
+    "window_classic",
+    "window_plain",
+    "curtain_panel",
+    "shutters",
+    "balcony",
+    "awning",
+    "cornice",
+    "band"
+   ]
+  },
+  "z45b11ae800003df0": {
+   "name": "Silo 57 (Swissmill tower), Sihlquai 296",
+   "sources": [],
+   "notes": "118 m concrete grain silo, the tallest in the city: bare light grey concrete.",
+   "wall": {
+    "material": "concrete",
+    "colour": [
+     0.42,
+     0.41,
+     0.39
+    ]
+   },
+   "remove": [
+    "window_classic",
+    "window_plain",
+    "curtain_panel",
+    "shutters",
+    "balcony",
+    "awning",
+    "cornice",
+    "band"
+   ]
+  },
+  "z56b1f2a5c42f002e": {
+   "name": "Löwenbräu brewery building, Limmatstrasse 266",
+   "sources": [
+    "https://commons.wikimedia.org/wiki/File:Escher_Wyss_Quartier_-_L%C3%B6wenbr%C3%A4u-Areal_2_-_2014-04-23.JPG"
+   ],
+   "notes": "Red brick brewery of the 1890s, converted 2013: yellow brick pilasters at the corners and between the bays, round-headed windows with grey granite block surrounds, tall arched gallery and shop windows on the ground floor over a grey stone plinth (Commons photo of 2014, looked at only). The yellow brick pilasters are left out: on these split walls they came out as short stubs.",
+   "wall": {
+    "material": "brick",
+    "colour": [
+     0.26,
+     0.07,
+     0.04
+    ]
+   },
+   "colours": {
+    "trim": [
+     0.2,
+     0.2,
+     0.19
+    ],
+    "frame": [
+     0.05,
+     0.05,
+     0.05
+    ]
+   },
+   "window": {
+    "component": "window_arched",
+    "size": [
+     1.25,
+     2.3
+    ],
+    "every": 2
+   },
+   "remove": [
+    "shutters",
+    "balcony",
+    "awning"
+   ],
+   "ground": {
+    "component": "window_arched",
+    "size": [
+     1.9,
+     3.0
+    ],
+    "sill": 0.9
+   },
+   "base": {
+    "height": 0.8,
+    "colour": [
+     0.3,
+     0.3,
+     0.28
+    ]
+   }
+  },
+  "z56b1dbd7c42f0025": {
+   "name": "Löwenbräu brewery building, Limmatstrasse 268",
+   "sources": [
+    "https://commons.wikimedia.org/wiki/File:Escher_Wyss_Quartier_-_L%C3%B6wenbr%C3%A4u-Areal_2_-_2014-04-23.JPG"
+   ],
+   "notes": "Red brick brewery of the 1890s, converted 2013: yellow brick pilasters at the corners and between the bays, round-headed windows with grey granite block surrounds, tall arched gallery and shop windows on the ground floor over a grey stone plinth (Commons photo of 2014, looked at only). The yellow brick pilasters are left out: on these split walls they came out as short stubs.",
+   "wall": {
+    "material": "brick",
+    "colour": [
+     0.26,
+     0.07,
+     0.04
+    ]
+   },
+   "colours": {
+    "trim": [
+     0.2,
+     0.2,
+     0.19
+    ],
+    "frame": [
+     0.05,
+     0.05,
+     0.05
+    ]
+   },
+   "window": {
+    "component": "window_arched",
+    "size": [
+     1.25,
+     2.3
+    ],
+    "every": 2
+   },
+   "remove": [
+    "shutters",
+    "balcony",
+    "awning"
+   ],
+   "ground": {
+    "component": "window_arched",
+    "size": [
+     1.9,
+     3.0
+    ],
+    "sill": 0.9
+   },
+   "base": {
+    "height": 0.8,
+    "colour": [
+     0.3,
+     0.3,
+     0.28
+    ]
+   }
+  },
+  "z41acfcf900040813": {
+   "name": "Limmathaus, Limmatstrasse 118",
+   "sources": [
+    "https://commons.wikimedia.org/wiki/File:Limmathaus_1.jpg"
+   ],
+   "notes": "Modernist block of 1931 (Steger und Egender): white plaster, long rows of grey-framed windows with blinds, shop and restaurant fronts on the ground floor, flat roof.",
+   "style": "modern",
+   "wall": {
+    "material": "plaster",
+    "colour": [
+     0.74,
+     0.74,
+     0.72
+    ]
+   },
+   "colours": {
+    "frame": [
+     0.2,
+     0.21,
+     0.22
+    ],
+    "trim": [
+     0.62,
+     0.62,
+     0.6
+    ]
+   },
+   "window": {
+    "component": "window_plain",
+    "size": [
+     1.6,
+     1.45
+    ]
+   },
+   "remove": [
+    "shutters",
+    "balcony",
+    "awning",
+    "cornice"
+   ]
+  },
+  "z45b11adf00003cee": {
+   "name": "Johanneskirche, Limmatstrasse 114",
+   "sources": [
+    "https://commons.wikimedia.org/wiki/File:Zuerich_Johannes-Kirche.jpg"
+   ],
+   "notes": "Neo-Gothic church of 1899: rock-faced grey-brown ashlar with smooth light sandstone at the corners, pilasters and cornices; twin tall arched belfry openings, blue clock faces under gables, green copper spire; slate roofs (Commons photo, looked at only).",
+   "style": "church",
+   "wall": {
+    "material": "stone",
+    "colour": [
+     0.24,
+     0.22,
+     0.18
+    ]
+   },
+   "colours": {
+    "trim": [
+     0.55,
+     0.5,
+     0.4
+    ],
+    "frame": [
+     0.1,
+     0.1,
+     0.1
+    ]
+   },
+   "window": {
+    "component": "window_arched",
+    "size": [
+     1.2,
+     3.2
+    ],
+    "rows": "single",
+    "sill": 3.0
+   },
+   "remove": [
+    "shutters",
+    "balcony",
+    "awning",
+    "shopfront",
+    "band"
+   ],
+   "tower": {
+    "min_height": 25.0,
+    "sill": 21.5,
+    "size": [
+     0.85,
+     4.4
+    ],
+    "pair_from": 3.5,
+    "clock": true
+   },
+   "stripes": {
+    "colour": [
+     0.52,
+     0.48,
+     0.38
+    ],
+    "height": 0.35
+   },
+   "quoins": {
+    "colour": [
+     0.52,
+     0.48,
+     0.38
+    ],
+    "width": 0.8
+   }
+  },
+  "z4756d98c000007fe": {
+   "name": "Migros tower, Limmatplatz (Limmatstrasse 152)",
+   "sources": [
+    "https://commons.wikimedia.org/wiki/File:Migros-Hochhaus_am_Z%C3%BCrich-Limmatplatz.jpg",
+    "Google Street View at Limmatplatz 6, September 2024 (looked at only)",
+    "https://commons.wikimedia.org/wiki/File:Z%C3%BCrich_Migros_Hochhaus_1K4A8222.jpg"
+   ],
+   "notes": "Office tower of the Migros cooperative federation (1981, 69 m): light grey concrete parapets alternate with continuous dark window bands on every floor; plant room on the roof. Seen close up the concrete bands are light, nearly white, and the glass has a blue cast. The bands run round all four sides (2023 Commons photo); walls the measurement left blank get the same bands. The company sign on the roof is left out.",
+   "wall": {
+    "material": "concrete",
+    "colour": [
+     0.52,
+     0.52,
+     0.5
+    ]
+   },
+   "colours": {
+    "frame": [
+     0.55,
+     0.56,
+     0.57
+    ],
+    "glass": [
+     0.05,
+     0.07,
+     0.11
+    ]
+   },
+   "window": {
+    "component": "curtain_panel",
+    "size": [
+     1.5,
+     1.65
+    ],
+    "ribbon": true,
+    "pane": 1.5
+   },
+   "remove": [
+    "shutters",
+    "balcony",
+    "awning",
+    "cornice",
+    "band"
+   ],
+   "fill_bands": true
+  },
+  "z41acfcf900040d0d": {
+   "name": "Limmatplatz east block (1934), Limmatplatz 9",
+   "sources": [
+    "https://commons.wikimedia.org/wiki/File:Limmatplatz-2009.jpg",
+    "Google Street View photosphere at Limmatplatz, July 2024 (looked at for colours and window types only, not copied)"
+   ],
+   "notes": "Housing and shops built by the city in 1934 on the east side of Limmatplatz (Limmatplatz 9, Kornhausbrücke 2-6, Ausstellungsstrasse 110-114): one block in a single warm off-white plaster, square windows with light frames and roller blinds, no balconies or shutters on the street, the ground floor clad in grey granite with large dark shop windows.",
+   "style": "modern",
+   "wall": {
+    "material": "plaster",
+    "colour": [
+     0.66,
+     0.62,
+     0.51
+    ]
+   },
+   "colours": {
+    "frame": [
+     0.56,
+     0.56,
+     0.54
+    ],
+    "trim": [
+     0.6,
+     0.58,
+     0.5
+    ],
+    "shop": [
+     0.04,
+     0.04,
+     0.045
+    ]
+   },
+   "window": {
+    "component": "window_plain",
+    "size": [
+     1.3,
+     1.45
+    ]
+   },
+   "base": {
+    "height": 3.6,
+    "colour": [
+     0.3,
+     0.29,
+     0.27
+    ]
+   },
+   "remove": [
+    "shutters",
+    "balcony",
+    "cornice"
+   ]
+  },
+  "z41acfcf900040d0e": {
+   "name": "Limmatplatz east block (1934), Kornhausbrücke 2",
+   "sources": [
+    "https://commons.wikimedia.org/wiki/File:Limmatplatz-2009.jpg",
+    "Google Street View photosphere at Limmatplatz, July 2024 (looked at for colours and window types only, not copied)"
+   ],
+   "notes": "Housing and shops built by the city in 1934 on the east side of Limmatplatz (Limmatplatz 9, Kornhausbrücke 2-6, Ausstellungsstrasse 110-114): one block in a single warm off-white plaster, square windows with light frames and roller blinds, no balconies or shutters on the street, the ground floor clad in grey granite with large dark shop windows.",
+   "style": "modern",
+   "wall": {
+    "material": "plaster",
+    "colour": [
+     0.66,
+     0.62,
+     0.51
+    ]
+   },
+   "colours": {
+    "frame": [
+     0.56,
+     0.56,
+     0.54
+    ],
+    "trim": [
+     0.6,
+     0.58,
+     0.5
+    ],
+    "shop": [
+     0.04,
+     0.04,
+     0.045
+    ]
+   },
+   "window": {
+    "component": "window_plain",
+    "size": [
+     1.3,
+     1.45
+    ]
+   },
+   "base": {
+    "height": 3.6,
+    "colour": [
+     0.3,
+     0.29,
+     0.27
+    ]
+   },
+   "remove": [
+    "shutters",
+    "balcony",
+    "cornice"
+   ]
+  },
+  "z41acfcf900040d0f": {
+   "name": "Limmatplatz east block (1934), Kornhausbrücke 4",
+   "sources": [
+    "https://commons.wikimedia.org/wiki/File:Limmatplatz-2009.jpg",
+    "Google Street View photosphere at Limmatplatz, July 2024 (looked at for colours and window types only, not copied)"
+   ],
+   "notes": "Housing and shops built by the city in 1934 on the east side of Limmatplatz (Limmatplatz 9, Kornhausbrücke 2-6, Ausstellungsstrasse 110-114): one block in a single warm off-white plaster, square windows with light frames and roller blinds, no balconies or shutters on the street, the ground floor clad in grey granite with large dark shop windows.",
+   "style": "modern",
+   "wall": {
+    "material": "plaster",
+    "colour": [
+     0.66,
+     0.62,
+     0.51
+    ]
+   },
+   "colours": {
+    "frame": [
+     0.56,
+     0.56,
+     0.54
+    ],
+    "trim": [
+     0.6,
+     0.58,
+     0.5
+    ],
+    "shop": [
+     0.04,
+     0.04,
+     0.045
+    ]
+   },
+   "window": {
+    "component": "window_plain",
+    "size": [
+     1.3,
+     1.45
+    ]
+   },
+   "base": {
+    "height": 3.6,
+    "colour": [
+     0.3,
+     0.29,
+     0.27
+    ]
+   },
+   "remove": [
+    "shutters",
+    "balcony",
+    "cornice"
+   ]
+  },
+  "z41acfcf900040d10": {
+   "name": "Limmatplatz east block (1934), Kornhausbrücke 6",
+   "sources": [
+    "https://commons.wikimedia.org/wiki/File:Limmatplatz-2009.jpg",
+    "Google Street View photosphere at Limmatplatz, July 2024 (looked at for colours and window types only, not copied)"
+   ],
+   "notes": "Housing and shops built by the city in 1934 on the east side of Limmatplatz (Limmatplatz 9, Kornhausbrücke 2-6, Ausstellungsstrasse 110-114): one block in a single warm off-white plaster, square windows with light frames and roller blinds, no balconies or shutters on the street, the ground floor clad in grey granite with large dark shop windows.",
+   "style": "modern",
+   "wall": {
+    "material": "plaster",
+    "colour": [
+     0.66,
+     0.62,
+     0.51
+    ]
+   },
+   "colours": {
+    "frame": [
+     0.56,
+     0.56,
+     0.54
+    ],
+    "trim": [
+     0.6,
+     0.58,
+     0.5
+    ],
+    "shop": [
+     0.04,
+     0.04,
+     0.045
+    ]
+   },
+   "window": {
+    "component": "window_plain",
+    "size": [
+     1.3,
+     1.45
+    ]
+   },
+   "base": {
+    "height": 3.6,
+    "colour": [
+     0.3,
+     0.29,
+     0.27
+    ]
+   },
+   "remove": [
+    "shutters",
+    "balcony",
+    "cornice"
+   ]
+  },
+  "z41acfcf900040d0c": {
+   "name": "Limmatplatz east block (1934), Ausstellungsstrasse 114",
+   "sources": [
+    "https://commons.wikimedia.org/wiki/File:Limmatplatz-2009.jpg",
+    "Google Street View photosphere at Limmatplatz, July 2024 (looked at for colours and window types only, not copied)"
+   ],
+   "notes": "Housing and shops built by the city in 1934 on the east side of Limmatplatz (Limmatplatz 9, Kornhausbrücke 2-6, Ausstellungsstrasse 110-114): one block in a single warm off-white plaster, square windows with light frames and roller blinds, no balconies or shutters on the street, the ground floor clad in grey granite with large dark shop windows.",
+   "style": "modern",
+   "wall": {
+    "material": "plaster",
+    "colour": [
+     0.66,
+     0.62,
+     0.51
+    ]
+   },
+   "colours": {
+    "frame": [
+     0.56,
+     0.56,
+     0.54
+    ],
+    "trim": [
+     0.6,
+     0.58,
+     0.5
+    ],
+    "shop": [
+     0.04,
+     0.04,
+     0.045
+    ]
+   },
+   "window": {
+    "component": "window_plain",
+    "size": [
+     1.3,
+     1.45
+    ]
+   },
+   "base": {
+    "height": 3.6,
+    "colour": [
+     0.3,
+     0.29,
+     0.27
+    ]
+   },
+   "remove": [
+    "shutters",
+    "balcony",
+    "cornice"
+   ]
+  },
+  "z41acfcf900040d0b": {
+   "name": "Limmatplatz east block (1934), Ausstellungsstrasse 112",
+   "sources": [
+    "https://commons.wikimedia.org/wiki/File:Limmatplatz-2009.jpg",
+    "Google Street View photosphere at Limmatplatz, July 2024 (looked at for colours and window types only, not copied)"
+   ],
+   "notes": "Housing and shops built by the city in 1934 on the east side of Limmatplatz (Limmatplatz 9, Kornhausbrücke 2-6, Ausstellungsstrasse 110-114): one block in a single warm off-white plaster, square windows with light frames and roller blinds, no balconies or shutters on the street, the ground floor clad in grey granite with large dark shop windows.",
+   "style": "modern",
+   "wall": {
+    "material": "plaster",
+    "colour": [
+     0.66,
+     0.62,
+     0.51
+    ]
+   },
+   "colours": {
+    "frame": [
+     0.56,
+     0.56,
+     0.54
+    ],
+    "trim": [
+     0.6,
+     0.58,
+     0.5
+    ],
+    "shop": [
+     0.04,
+     0.04,
+     0.045
+    ]
+   },
+   "window": {
+    "component": "window_plain",
+    "size": [
+     1.3,
+     1.45
+    ]
+   },
+   "base": {
+    "height": 3.6,
+    "colour": [
+     0.3,
+     0.29,
+     0.27
+    ]
+   },
+   "remove": [
+    "shutters",
+    "balcony",
+    "cornice"
+   ]
+  },
+  "z41acfcf900040d11": {
+   "name": "Limmatplatz east block (1934), Ausstellungsstrasse 110",
+   "sources": [
+    "https://commons.wikimedia.org/wiki/File:Limmatplatz-2009.jpg",
+    "Google Street View photosphere at Limmatplatz, July 2024 (looked at for colours and window types only, not copied)"
+   ],
+   "notes": "Housing and shops built by the city in 1934 on the east side of Limmatplatz (Limmatplatz 9, Kornhausbrücke 2-6, Ausstellungsstrasse 110-114): one block in a single warm off-white plaster, square windows with light frames and roller blinds, no balconies or shutters on the street, the ground floor clad in grey granite with large dark shop windows.",
+   "style": "modern",
+   "wall": {
+    "material": "plaster",
+    "colour": [
+     0.66,
+     0.62,
+     0.51
+    ]
+   },
+   "colours": {
+    "frame": [
+     0.56,
+     0.56,
+     0.54
+    ],
+    "trim": [
+     0.6,
+     0.58,
+     0.5
+    ],
+    "shop": [
+     0.04,
+     0.04,
+     0.045
+    ]
+   },
+   "window": {
+    "component": "window_plain",
+    "size": [
+     1.3,
+     1.45
+    ]
+   },
+   "base": {
+    "height": 3.6,
+    "colour": [
+     0.3,
+     0.29,
+     0.27
+    ]
+   },
+   "remove": [
+    "shutters",
+    "balcony",
+    "cornice"
+   ]
+  },
+  "z45b11ae100003d15": {
+   "name": "Limmatplatz north block (1930), Limmatplatz 7",
+   "sources": [
+    "https://commons.wikimedia.org/wiki/File:Kreis5_Limmatplatz7.JPG"
+   ],
+   "notes": "Block of 1930 at Limmatplatz 7 / Kornhausbrücke 1-3 with the Migros tower behind it: light grey-white plaster, four storeys of square windows with dark frames and white glazing bars over a mezzanine, hipped roof; ground floor and mezzanine clad in grey granite, shop windows in dark frames.",
+   "style": "modern",
+   "wall": {
+    "material": "plaster",
+    "colour": [
+     0.63,
+     0.63,
+     0.61
+    ]
+   },
+   "colours": {
+    "frame": [
+     0.05,
+     0.05,
+     0.05
+    ],
+    "trim": [
+     0.7,
+     0.7,
+     0.68
+    ],
+    "shop": [
+     0.04,
+     0.04,
+     0.045
+    ]
+   },
+   "window": {
+    "component": "window_plain",
+    "size": [
+     1.25,
+     1.4
+    ]
+   },
+   "base": {
+    "height": 4.8,
+    "colour": [
+     0.27,
+     0.26,
+     0.24
+    ]
+   },
+   "remove": [
+    "shutters",
+    "balcony",
+    "cornice"
+   ]
+  },
+  "z45b11ae100003d16": {
+   "name": "Limmatplatz north block (1930), Kornhausbrücke 1",
+   "sources": [
+    "https://commons.wikimedia.org/wiki/File:Kreis5_Limmatplatz7.JPG"
+   ],
+   "notes": "Block of 1930 at Limmatplatz 7 / Kornhausbrücke 1-3 with the Migros tower behind it: light grey-white plaster, four storeys of square windows with dark frames and white glazing bars over a mezzanine, hipped roof; ground floor and mezzanine clad in grey granite, shop windows in dark frames.",
+   "style": "modern",
+   "wall": {
+    "material": "plaster",
+    "colour": [
+     0.63,
+     0.63,
+     0.61
+    ]
+   },
+   "colours": {
+    "frame": [
+     0.05,
+     0.05,
+     0.05
+    ],
+    "trim": [
+     0.7,
+     0.7,
+     0.68
+    ],
+    "shop": [
+     0.04,
+     0.04,
+     0.045
+    ]
+   },
+   "window": {
+    "component": "window_plain",
+    "size": [
+     1.25,
+     1.4
+    ]
+   },
+   "base": {
+    "height": 4.8,
+    "colour": [
+     0.27,
+     0.26,
+     0.24
+    ]
+   },
+   "remove": [
+    "shutters",
+    "balcony",
+    "cornice"
+   ]
+  },
+  "z41acfcf900041acd": {
+   "name": "Limmatplatz north block (1930), Kornhausbrücke 3",
+   "sources": [
+    "https://commons.wikimedia.org/wiki/File:Kreis5_Limmatplatz7.JPG"
+   ],
+   "notes": "Block of 1930 at Limmatplatz 7 / Kornhausbrücke 1-3 with the Migros tower behind it: light grey-white plaster, four storeys of square windows with dark frames and white glazing bars over a mezzanine, hipped roof; ground floor and mezzanine clad in grey granite, shop windows in dark frames.",
+   "style": "modern",
+   "wall": {
+    "material": "plaster",
+    "colour": [
+     0.63,
+     0.63,
+     0.61
+    ]
+   },
+   "colours": {
+    "frame": [
+     0.05,
+     0.05,
+     0.05
+    ],
+    "trim": [
+     0.7,
+     0.7,
+     0.68
+    ],
+    "shop": [
+     0.04,
+     0.04,
+     0.045
+    ]
+   },
+   "window": {
+    "component": "window_plain",
+    "size": [
+     1.25,
+     1.4
+    ]
+   },
+   "base": {
+    "height": 4.8,
+    "colour": [
+     0.27,
+     0.26,
+     0.24
+    ]
+   },
+   "remove": [
+    "shutters",
+    "balcony",
+    "cornice"
+   ]
+  },
+  "z45b11adc00003c98": {
+   "name": "Houses facing Limmatplatz stop, Limmatstrasse 123",
+   "sources": [
+    "Google Street View photosphere at Limmatplatz, July 2024 (looked at for colours and window types only, not copied)"
+   ],
+   "notes": "Long row of 1896-98 houses facing the stop (Limmatstrasse 123, 125): light grey-beige plaster, five storeys of tall windows in white frames, small balconies with dark iron rails on the middle axes, mansard roof with dormers; the ground floor painted dark grey with shop windows and awnings.",
+   "wall": {
+    "material": "plaster",
+    "colour": [
+     0.56,
+     0.55,
+     0.5
+    ]
+   },
+   "colours": {
+    "frame": [
+     0.7,
+     0.7,
+     0.68
+    ],
+    "trim": [
+     0.64,
+     0.63,
+     0.59
+    ],
+    "rail": [
+     0.03,
+     0.03,
+     0.03
+    ],
+    "shop": [
+     0.04,
+     0.04,
+     0.045
+    ]
+   },
+   "base": {
+    "height": 3.9,
+    "colour": [
+     0.08,
+     0.08,
+     0.085
+    ]
+   },
+   "remove": [
+    "shutters"
+   ]
+  },
+  "z45b11adc00003c96": {
+   "name": "Houses facing Limmatplatz stop, Limmatstrasse 125",
+   "sources": [
+    "Google Street View photosphere at Limmatplatz, July 2024 (looked at for colours and window types only, not copied)"
+   ],
+   "notes": "Long row of 1896-98 houses facing the stop (Limmatstrasse 123, 125): light grey-beige plaster, five storeys of tall windows in white frames, small balconies with dark iron rails on the middle axes, mansard roof with dormers; the ground floor painted dark grey with shop windows and awnings.",
+   "wall": {
+    "material": "plaster",
+    "colour": [
+     0.56,
+     0.55,
+     0.5
+    ]
+   },
+   "colours": {
+    "frame": [
+     0.7,
+     0.7,
+     0.68
+    ],
+    "trim": [
+     0.64,
+     0.63,
+     0.59
+    ],
+    "rail": [
+     0.03,
+     0.03,
+     0.03
+    ],
+    "shop": [
+     0.04,
+     0.04,
+     0.045
+    ]
+   },
+   "base": {
+    "height": 3.9,
+    "colour": [
+     0.08,
+     0.08,
+     0.085
+    ]
+   },
+   "remove": [
+    "shutters"
+   ]
+  },
+  "z41acfcf900040bdb": {
+   "name": "Limmatstrasse 199 (Quellenstrasse stop)",
+   "sources": [
+    "https://commons.wikimedia.org/wiki/File:Industriequartier_Limmatstr_199.JPG",
+    "Google Street View at Limmatstrasse 184 (Quellenstrasse stop), September 2014 (looked at only, not copied)"
+   ],
+   "notes": "House of 1906 with diamond-pointed rustication in grey-brown render on the first to third floors, cream window surrounds and quoins, a cream top floor under a mansard with dormers, a stack of balconies on the middle axis, and a red-brown sandstone ground floor with round-headed shop windows.",
+   "wall": {
+    "material": "plaster",
+    "colour": [
+     0.17,
+     0.16,
+     0.14
+    ]
+   },
+   "colours": {
+    "trim": [
+     0.62,
+     0.57,
+     0.46
+    ],
+    "frame": [
+     0.7,
+     0.7,
+     0.68
+    ],
+    "rail": [
+     0.03,
+     0.03,
+     0.03
+    ]
+   },
+   "base": {
+    "height": 4.0,
+    "colour": [
+     0.2,
+     0.1,
+     0.06
+    ]
+   },
+   "balconies": "middle",
+   "remove": [
+    "shutters",
+    "awning"
+   ]
+  },
+  "z41acfcf900040457": {
+   "name": "Brick corner block, Limmatstrasse 204",
+   "sources": [
+    "Google Street View at Limmatstrasse 184 (Quellenstrasse stop), September 2014 (looked at only, not copied)"
+   ],
+   "notes": "Red-brown brick block of 1896-97 at the corner of Limmatstrasse and Fabrikstrasse: cream stone window surrounds and quoins, iron balconies, slate mansard with dormers, ground floor in grey stone with shops.",
+   "wall": {
+    "material": "brick",
+    "colour": [
+     0.25,
+     0.08,
+     0.045
+    ]
+   },
+   "colours": {
+    "trim": [
+     0.6,
+     0.56,
+     0.46
+    ],
+    "frame": [
+     0.7,
+     0.7,
+     0.68
+    ],
+    "rail": [
+     0.03,
+     0.03,
+     0.03
+    ]
+   },
+   "base": {
+    "height": 4.0,
+    "colour": [
+     0.3,
+     0.28,
+     0.25
+    ]
+   },
+   "remove": [
+    "shutters"
+   ]
+  },
+  "z41acfcf900040456": {
+   "name": "Brick corner block, Fabrikstrasse 12",
+   "sources": [
+    "Google Street View at Limmatstrasse 184 (Quellenstrasse stop), September 2014 (looked at only, not copied)"
+   ],
+   "notes": "Red-brown brick block of 1896-97 at the corner of Limmatstrasse and Fabrikstrasse: cream stone window surrounds and quoins, iron balconies, slate mansard with dormers, ground floor in grey stone with shops.",
+   "wall": {
+    "material": "brick",
+    "colour": [
+     0.25,
+     0.08,
+     0.045
+    ]
+   },
+   "colours": {
+    "trim": [
+     0.6,
+     0.56,
+     0.46
+    ],
+    "frame": [
+     0.7,
+     0.7,
+     0.68
+    ],
+    "rail": [
+     0.03,
+     0.03,
+     0.03
+    ]
+   },
+   "base": {
+    "height": 4.0,
+    "colour": [
+     0.3,
+     0.28,
+     0.25
+    ]
+   },
+   "remove": [
+    "shutters"
+   ]
+  },
+  "z45b11acd00003ae1": {
+   "name": "Tile-clad housing (1985), Limmatstrasse 184",
+   "sources": [
+    "Google Street View at Limmatstrasse 184 (Quellenstrasse stop), September 2014 (looked at only, not copied)"
+   ],
+   "notes": "Housing of 1985 around the Quellenstrasse stop: walls hung with large terracotta-coloured clay tiles, small square windows with beige roller blinds, glass balcony fronts, an arcade of square pillars along the pavement.",
+   "style": "modern",
+   "wall": {
+    "material": "tile",
+    "colour": [
+     0.3,
+     0.11,
+     0.055
+    ]
+   },
+   "colours": {
+    "frame": [
+     0.62,
+     0.6,
+     0.54
+    ],
+    "trim": [
+     0.3,
+     0.12,
+     0.06
+    ]
+   },
+   "window": {
+    "component": "window_plain",
+    "size": [
+     1.2,
+     1.3
+    ]
+   },
+   "remove": [
+    "shutters",
+    "cornice",
+    "awning"
+   ]
+  },
+  "z45b11acd00003ad2": {
+   "name": "Tile-clad housing (1985), Limmatstrasse 182",
+   "sources": [
+    "Google Street View at Limmatstrasse 184 (Quellenstrasse stop), September 2014 (looked at only, not copied)"
+   ],
+   "notes": "Housing of 1985 around the Quellenstrasse stop: walls hung with large terracotta-coloured clay tiles, small square windows with beige roller blinds, glass balcony fronts, an arcade of square pillars along the pavement.",
+   "style": "modern",
+   "wall": {
+    "material": "tile",
+    "colour": [
+     0.3,
+     0.11,
+     0.055
+    ]
+   },
+   "colours": {
+    "frame": [
+     0.62,
+     0.6,
+     0.54
+    ],
+    "trim": [
+     0.3,
+     0.12,
+     0.06
+    ]
+   },
+   "window": {
+    "component": "window_plain",
+    "size": [
+     1.2,
+     1.3
+    ]
+   },
+   "remove": [
+    "shutters",
+    "cornice",
+    "awning"
+   ]
+  },
+  "z45b11ad400003bb1": {
+   "name": "Tile-clad housing (1985), Limmatstrasse 180",
+   "sources": [
+    "Google Street View at Limmatstrasse 184 (Quellenstrasse stop), September 2014 (looked at only, not copied)"
+   ],
+   "notes": "Housing of 1985 around the Quellenstrasse stop: walls hung with large terracotta-coloured clay tiles, small square windows with beige roller blinds, glass balcony fronts, an arcade of square pillars along the pavement.",
+   "style": "modern",
+   "wall": {
+    "material": "tile",
+    "colour": [
+     0.3,
+     0.11,
+     0.055
+    ]
+   },
+   "colours": {
+    "frame": [
+     0.62,
+     0.6,
+     0.54
+    ],
+    "trim": [
+     0.3,
+     0.12,
+     0.06
+    ]
+   },
+   "window": {
+    "component": "window_plain",
+    "size": [
+     1.2,
+     1.3
+    ]
+   },
+   "remove": [
+    "shutters",
+    "cornice",
+    "awning"
+   ]
+  },
+  "z45b11acd00003adf": {
+   "name": "Tile-clad housing (1985), Fabrikstrasse 7",
+   "sources": [
+    "Google Street View at Limmatstrasse 184 (Quellenstrasse stop), September 2014 (looked at only, not copied)"
+   ],
+   "notes": "Housing of 1985 around the Quellenstrasse stop: walls hung with large terracotta-coloured clay tiles, small square windows with beige roller blinds, glass balcony fronts, an arcade of square pillars along the pavement.",
+   "style": "modern",
+   "wall": {
+    "material": "tile",
+    "colour": [
+     0.3,
+     0.11,
+     0.055
+    ]
+   },
+   "colours": {
+    "frame": [
+     0.62,
+     0.6,
+     0.54
+    ],
+    "trim": [
+     0.3,
+     0.12,
+     0.06
+    ]
+   },
+   "window": {
+    "component": "window_plain",
+    "size": [
+     1.2,
+     1.3
+    ]
+   },
+   "remove": [
+    "shutters",
+    "cornice",
+    "awning"
+   ]
+  },
+  "z41acfcf900040b42": {
+   "name": "Limmatstrasse 189 (Quellenstrasse stop)",
+   "sources": [
+    "Google Street View at Limmatstrasse 184 (Quellenstrasse stop), September 2014 (looked at only, not copied)"
+   ],
+   "notes": "Tan brick house of 1897 with cream window surrounds, opposite the stop. Seen only from a distance: colour and material are certain, the details are not.",
+   "wall": {
+    "material": "brick",
+    "colour": [
+     0.34,
+     0.19,
+     0.1
+    ]
+   },
+   "colours": {
+    "trim": [
+     0.6,
+     0.56,
+     0.46
+    ],
+    "frame": [
+     0.7,
+     0.7,
+     0.68
+    ]
+   },
+   "remove": [
+    "shutters"
+   ]
+  },
+  "z45b11adc00003c8b": {
+   "name": "Houses facing Limmatplatz stop, Limmatplatz 1",
+   "sources": [
+    "Google Street View photosphere at Limmatplatz, July 2024 (looked at for colours and window types only, not copied)"
+   ],
+   "notes": "Long row of 1896-98 houses facing the stop (Limmatstrasse 123, 125 and Limmatplatz 1 at the corner): light grey-beige plaster, five storeys of tall windows in white frames, small balconies with dark iron rails on the middle axes, mansard roof with dormers; the ground floor painted dark grey with shop windows and awnings.",
+   "wall": {
+    "material": "plaster",
+    "colour": [
+     0.56,
+     0.55,
+     0.5
+    ]
+   },
+   "colours": {
+    "frame": [
+     0.7,
+     0.7,
+     0.68
+    ],
+    "trim": [
+     0.64,
+     0.63,
+     0.59
+    ],
+    "rail": [
+     0.03,
+     0.03,
+     0.03
+    ],
+    "shop": [
+     0.04,
+     0.04,
+     0.045
+    ]
+   },
+   "base": {
+    "height": 3.9,
+    "colour": [
+     0.08,
+     0.08,
+     0.085
+    ]
+   },
+   "remove": [
+    "shutters"
+   ]
+  },
+  "z41acfcf900040446": {
+   "name": "Limmatstrasse 257 (Löwenbräu stop)",
+   "sources": [
+    "Google Street View at the Löwenbräu stop (Limmatstrasse 231-257 and Dammweg), September 2024 (looked at only, not copied)"
+   ],
+   "notes": "Corner house of 1893 at the Löwenbräu stop: pale yellow plaster, grey rusticated quoins and grey window surrounds, light grey folding shutters, iron-railed balconies on the corner, slate mansard with dormers; ground floor in white plaster with large gallery windows.",
+   "wall": {
+    "material": "plaster",
+    "colour": [
+     0.7,
+     0.62,
+     0.38
+    ]
+   },
+   "colours": {
+    "trim": [
+     0.33,
+     0.33,
+     0.31
+    ],
+    "frame": [
+     0.75,
+     0.75,
+     0.73
+    ],
+    "shutter": [
+     0.27,
+     0.29,
+     0.29
+    ],
+    "rail": [
+     0.03,
+     0.03,
+     0.03
+    ]
+   },
+   "base": {
+    "height": 3.8,
+    "colour": [
+     0.72,
+     0.72,
+     0.7
+    ]
+   },
+   "shutters": true,
+   "remove": [
+    "awning"
+   ]
+  },
+  "z56b0a199023d0017": {
+   "name": "Löwenbräu Red (2013), Limmatstrasse 264",
+   "sources": [
+    "Google Street View at the Löwenbräu stop (Limmatstrasse 231-257 and Dammweg), September 2024 (looked at only, not copied)",
+    "https://commons.wikimedia.org/wiki/File:L%C3%B6wenbr%C3%A4u-Areal_-_2014-09-29_-_Bild_1.JPG",
+    "Google Street View photosphere in the Löwenbräu courtyard, February 2020 (looked at only)"
+   ],
+   "notes": "Office and housing block of 2013 clad in dark red profiled cladding (vertical ribs, glossy), large square windows in light frames set in a regular grid, cantilevered upper floors.",
+   "style": "modern",
+   "wall": {
+    "material": "panel",
+    "colour": [
+     0.3,
+     0.03,
+     0.03
+    ]
+   },
+   "colours": {
+    "frame": [
+     0.5,
+     0.5,
+     0.49
+    ],
+    "glass": [
+     0.05,
+     0.06,
+     0.07
+    ]
+   },
+   "window": {
+    "component": "window_deep",
+    "size": [
+     2.3,
+     2.3
+    ]
+   },
+   "remove": [
+    "shutters",
+    "balcony",
+    "awning",
+    "cornice",
+    "band"
+   ]
+  },
+  "z45b11acd00003ad1": {
+   "name": "Tile-clad housing (1985), Limmatstrasse 182a",
+   "sources": [
+    "Google Street View at Limmatstrasse 184 (Quellenstrasse stop), September 2014 (looked at only, not copied)"
+   ],
+   "notes": "Housing of 1985 around the Quellenstrasse stop: walls hung with large terracotta-coloured clay tiles, small square windows with beige roller blinds, glass balcony fronts, an arcade of square pillars along the pavement.",
+   "style": "modern",
+   "wall": {
+    "material": "tile",
+    "colour": [
+     0.3,
+     0.11,
+     0.055
+    ]
+   },
+   "colours": {
+    "frame": [
+     0.62,
+     0.6,
+     0.54
+    ],
+    "trim": [
+     0.3,
+     0.12,
+     0.06
+    ]
+   },
+   "window": {
+    "component": "window_plain",
+    "size": [
+     1.2,
+     1.3
+    ]
+   },
+   "remove": [
+    "shutters",
+    "cornice",
+    "awning"
+   ]
+  },
+  "z45b11ad400003bb0": {
+   "name": "Tile-clad housing (1985), Limmatstrasse 180b",
+   "sources": [
+    "Google Street View at Limmatstrasse 184 (Quellenstrasse stop), September 2014 (looked at only, not copied)"
+   ],
+   "notes": "Housing of 1985 around the Quellenstrasse stop: walls hung with large terracotta-coloured clay tiles, small square windows with beige roller blinds, glass balcony fronts, an arcade of square pillars along the pavement.",
+   "style": "modern",
+   "wall": {
+    "material": "tile",
+    "colour": [
+     0.3,
+     0.11,
+     0.055
+    ]
+   },
+   "colours": {
+    "frame": [
+     0.62,
+     0.6,
+     0.54
+    ],
+    "trim": [
+     0.3,
+     0.12,
+     0.06
+    ]
+   },
+   "window": {
+    "component": "window_plain",
+    "size": [
+     1.2,
+     1.3
+    ]
+   },
+   "remove": [
+    "shutters",
+    "cornice",
+    "awning"
+   ]
+  },
+  "z41acfcf900040814": {
+   "name": "Tile-clad housing (1985), Limmatstrasse 186",
+   "sources": [
+    "Google Street View at Limmatstrasse 184 (Quellenstrasse stop), September 2014 (looked at only, not copied)"
+   ],
+   "notes": "Housing of 1985 around the Quellenstrasse stop: walls hung with large terracotta-coloured clay tiles, small square windows with beige roller blinds, glass balcony fronts, an arcade of square pillars along the pavement.",
+   "style": "modern",
+   "wall": {
+    "material": "tile",
+    "colour": [
+     0.3,
+     0.11,
+     0.055
+    ]
+   },
+   "colours": {
+    "frame": [
+     0.62,
+     0.6,
+     0.54
+    ],
+    "trim": [
+     0.3,
+     0.12,
+     0.06
+    ]
+   },
+   "window": {
+    "component": "window_plain",
+    "size": [
+     1.2,
+     1.3
+    ]
+   },
+   "remove": [
+    "shutters",
+    "cornice",
+    "awning"
+   ]
+  },
+  "z41acfcf9000407cb": {
+   "name": "Tile-clad housing (1985), courtyard block",
+   "sources": [
+    "Google Street View at Limmatstrasse 184 (Quellenstrasse stop), September 2014 (looked at only, not copied)"
+   ],
+   "notes": "Housing of 1985 around the Quellenstrasse stop: walls hung with large terracotta-coloured clay tiles, small square windows with beige roller blinds, glass balcony fronts, an arcade of square pillars along the pavement.",
+   "style": "modern",
+   "wall": {
+    "material": "tile",
+    "colour": [
+     0.3,
+     0.11,
+     0.055
+    ]
+   },
+   "colours": {
+    "frame": [
+     0.62,
+     0.6,
+     0.54
+    ],
+    "trim": [
+     0.3,
+     0.12,
+     0.06
+    ]
+   },
+   "window": {
+    "component": "window_plain",
+    "size": [
+     1.2,
+     1.3
+    ]
+   },
+   "remove": [
+    "shutters",
+    "cornice",
+    "awning"
+   ]
+  },
+  "z45b11acd00003ae0": {
+   "name": "Tile-clad housing (1985), Limmatstrasse 184b",
+   "sources": [
+    "Google Street View at Limmatstrasse 184 (Quellenstrasse stop), September 2014 (looked at only, not copied)"
+   ],
+   "notes": "Housing of 1985 around the Quellenstrasse stop: walls hung with large terracotta-coloured clay tiles, small square windows with beige roller blinds, glass balcony fronts, an arcade of square pillars along the pavement.",
+   "style": "modern",
+   "wall": {
+    "material": "tile",
+    "colour": [
+     0.3,
+     0.11,
+     0.055
+    ]
+   },
+   "colours": {
+    "frame": [
+     0.62,
+     0.6,
+     0.54
+    ],
+    "trim": [
+     0.3,
+     0.12,
+     0.06
+    ]
+   },
+   "window": {
+    "component": "window_plain",
+    "size": [
+     1.2,
+     1.3
+    ]
+   },
+   "remove": [
+    "shutters",
+    "cornice",
+    "awning"
+   ]
+  },
+  "z41acfcf900040422": {
+   "name": "Yellow brick houses at Escher-Wyss-Platz (040422)",
+   "sources": [
+    "https://commons.wikimedia.org/wiki/File:Escher-Wyss-Platz_-_Richtung_Kino_Abaton_Z%C3%BCrich.JPG",
+    "https://commons.wikimedia.org/wiki/File:Escher-Wyss-Platz-HDR.jpg"
+   ],
+   "notes": "Row of 1897-1900 houses on the north-west side of Escher-Wyss-Platz: yellow clinker brick with red brick bands and red arches over the windows, white window surrounds, ornate cast-iron balconies on carved stone brackets, corner bay windows, ground floor in grey rusticated stone with shops and red awnings.",
+   "wall": {
+    "material": "brick",
+    "colour": [
+     0.55,
+     0.33,
+     0.1
+    ]
+   },
+   "colours": {
+    "trim": [
+     0.7,
+     0.69,
+     0.65
+    ],
+    "frame": [
+     0.72,
+     0.72,
+     0.7
+    ],
+    "rail": [
+     0.02,
+     0.02,
+     0.02
+    ],
+    "awning": [
+     0.5,
+     0.05,
+     0.04
+    ]
+   },
+   "base": {
+    "height": 4.0,
+    "colour": [
+     0.25,
+     0.24,
+     0.22
+    ]
+   },
+   "remove": [
+    "shutters"
+   ],
+   "stripes": {
+    "colour": [
+     0.3,
+     0.07,
+     0.04
+    ],
+    "height": 0.3
+   }
+  },
+  "z41acfcf900040423": {
+   "name": "Yellow brick houses at Escher-Wyss-Platz (040423)",
+   "sources": [
+    "https://commons.wikimedia.org/wiki/File:Escher-Wyss-Platz_-_Richtung_Kino_Abaton_Z%C3%BCrich.JPG",
+    "https://commons.wikimedia.org/wiki/File:Escher-Wyss-Platz-HDR.jpg"
+   ],
+   "notes": "Row of 1897-1900 houses on the north-west side of Escher-Wyss-Platz: yellow clinker brick with red brick bands and red arches over the windows, white window surrounds, ornate cast-iron balconies on carved stone brackets, corner bay windows, ground floor in grey rusticated stone with shops and red awnings.",
+   "wall": {
+    "material": "brick",
+    "colour": [
+     0.55,
+     0.33,
+     0.1
+    ]
+   },
+   "colours": {
+    "trim": [
+     0.7,
+     0.69,
+     0.65
+    ],
+    "frame": [
+     0.72,
+     0.72,
+     0.7
+    ],
+    "rail": [
+     0.02,
+     0.02,
+     0.02
+    ],
+    "awning": [
+     0.5,
+     0.05,
+     0.04
+    ]
+   },
+   "base": {
+    "height": 4.0,
+    "colour": [
+     0.25,
+     0.24,
+     0.22
+    ]
+   },
+   "remove": [
+    "shutters"
+   ],
+   "stripes": {
+    "colour": [
+     0.3,
+     0.07,
+     0.04
+    ],
+    "height": 0.3
+   }
+  },
+  "z41acfcf900040424": {
+   "name": "Yellow brick houses at Escher-Wyss-Platz (040424)",
+   "sources": [
+    "https://commons.wikimedia.org/wiki/File:Escher-Wyss-Platz_-_Richtung_Kino_Abaton_Z%C3%BCrich.JPG",
+    "https://commons.wikimedia.org/wiki/File:Escher-Wyss-Platz-HDR.jpg"
+   ],
+   "notes": "Row of 1897-1900 houses on the north-west side of Escher-Wyss-Platz: yellow clinker brick with red brick bands and red arches over the windows, white window surrounds, ornate cast-iron balconies on carved stone brackets, corner bay windows, ground floor in grey rusticated stone with shops and red awnings.",
+   "wall": {
+    "material": "brick",
+    "colour": [
+     0.55,
+     0.33,
+     0.1
+    ]
+   },
+   "colours": {
+    "trim": [
+     0.7,
+     0.69,
+     0.65
+    ],
+    "frame": [
+     0.72,
+     0.72,
+     0.7
+    ],
+    "rail": [
+     0.02,
+     0.02,
+     0.02
+    ],
+    "awning": [
+     0.5,
+     0.05,
+     0.04
+    ]
+   },
+   "base": {
+    "height": 4.0,
+    "colour": [
+     0.25,
+     0.24,
+     0.22
+    ]
+   },
+   "remove": [
+    "shutters"
+   ],
+   "stripes": {
+    "colour": [
+     0.3,
+     0.07,
+     0.04
+    ],
+    "height": 0.3
+   }
+  },
+  "z41acfcf900040425": {
+   "name": "Yellow brick houses at Escher-Wyss-Platz (040425)",
+   "sources": [
+    "https://commons.wikimedia.org/wiki/File:Escher-Wyss-Platz_-_Richtung_Kino_Abaton_Z%C3%BCrich.JPG",
+    "https://commons.wikimedia.org/wiki/File:Escher-Wyss-Platz-HDR.jpg"
+   ],
+   "notes": "Row of 1897-1900 houses on the north-west side of Escher-Wyss-Platz: yellow clinker brick with red brick bands and red arches over the windows, white window surrounds, ornate cast-iron balconies on carved stone brackets, corner bay windows, ground floor in grey rusticated stone with shops and red awnings.",
+   "wall": {
+    "material": "brick",
+    "colour": [
+     0.55,
+     0.33,
+     0.1
+    ]
+   },
+   "colours": {
+    "trim": [
+     0.7,
+     0.69,
+     0.65
+    ],
+    "frame": [
+     0.72,
+     0.72,
+     0.7
+    ],
+    "rail": [
+     0.02,
+     0.02,
+     0.02
+    ],
+    "awning": [
+     0.5,
+     0.05,
+     0.04
+    ]
+   },
+   "base": {
+    "height": 4.0,
+    "colour": [
+     0.25,
+     0.24,
+     0.22
+    ]
+   },
+   "remove": [
+    "shutters"
+   ],
+   "stripes": {
+    "colour": [
+     0.3,
+     0.07,
+     0.04
+    ],
+    "height": 0.3
+   }
+  },
+  "z41acfcf900040426": {
+   "name": "Yellow brick houses at Escher-Wyss-Platz (040426)",
+   "sources": [
+    "https://commons.wikimedia.org/wiki/File:Escher-Wyss-Platz_-_Richtung_Kino_Abaton_Z%C3%BCrich.JPG",
+    "https://commons.wikimedia.org/wiki/File:Escher-Wyss-Platz-HDR.jpg"
+   ],
+   "notes": "Row of 1897-1900 houses on the north-west side of Escher-Wyss-Platz: yellow clinker brick with red brick bands and red arches over the windows, white window surrounds, ornate cast-iron balconies on carved stone brackets, corner bay windows, ground floor in grey rusticated stone with shops and red awnings.",
+   "wall": {
+    "material": "brick",
+    "colour": [
+     0.55,
+     0.33,
+     0.1
+    ]
+   },
+   "colours": {
+    "trim": [
+     0.7,
+     0.69,
+     0.65
+    ],
+    "frame": [
+     0.72,
+     0.72,
+     0.7
+    ],
+    "rail": [
+     0.02,
+     0.02,
+     0.02
+    ],
+    "awning": [
+     0.5,
+     0.05,
+     0.04
+    ]
+   },
+   "base": {
+    "height": 4.0,
+    "colour": [
+     0.25,
+     0.24,
+     0.22
+    ]
+   },
+   "remove": [
+    "shutters"
+   ],
+   "stripes": {
+    "colour": [
+     0.3,
+     0.07,
+     0.04
+    ],
+    "height": 0.3
+   }
+  },
+  "z41acfcf900040432": {
+   "name": "KV Zürich Wirtschaftsschule, Limmatstrasse 310",
+   "sources": [
+    "https://commons.wikimedia.org/wiki/File:Schulhaus_Limmatstrasse_.jpg"
+   ],
+   "notes": "Business school of 1974, refurbished: dark navy panel facade with continuous window bands in light grey frames, slim light grey vertical fins, a glazed ground floor behind pillars. (Corrected after the Commons photo; the first recipe guessed a light concrete grid.)",
+   "style": "modern",
+   "wall": {
+    "material": "panel",
+    "colour": [
+     0.018,
+     0.025,
+     0.05
+    ]
+   },
+   "colours": {
+    "frame": [
+     0.42,
+     0.44,
+     0.47
+    ],
+    "glass": [
+     0.03,
+     0.04,
+     0.06
+    ]
+   },
+   "window": {
+    "component": "window_plain",
+    "size": [
+     1.5,
+     1.6
+    ],
+    "ribbon": true,
+    "pane": 1.5
+   },
+   "remove": [
+    "shutters",
+    "balcony",
+    "awning",
+    "cornice",
+    "band"
+   ]
+  },
+  "z56b0be29b7960008": {
+   "name": "Löwenbräu silo, Limmatstrasse 254",
+   "sources": [
+    "https://commons.wikimedia.org/wiki/File:Limmatstrasse_254.JPG"
+   ],
+   "notes": "The brewery's old grain silo: a cluster of concrete cylinders painted dark blue-grey, LÖWENBRÄU ZÜRICH in large letters near the top, no windows along the shaft.",
+   "wall": {
+    "material": "concrete",
+    "colour": [
+     0.1,
+     0.11,
+     0.13
+    ]
+   },
+   "remove": [
+    "window_classic",
+    "window_plain",
+    "curtain_panel",
+    "shutters",
+    "balcony",
+    "awning",
+    "cornice",
+    "band"
+   ]
+  },
+  "z41acfcf90004045e": {
+   "name": "Limmatstrasse 213",
+   "sources": [
+    "Google Street View at Limmatstrasse 213-215, September 2024 (looked at only, not copied)"
+   ],
+   "notes": "House of 1923 in light grey rough-cast render, grey window surrounds and light grey folding shutters, balconies with dark iron rails on one axis, a glazed attic storey.",
+   "wall": {
+    "material": "plaster",
+    "colour": [
+     0.58,
+     0.58,
+     0.56
+    ]
+   },
+   "colours": {
+    "trim": [
+     0.38,
+     0.38,
+     0.37
+    ],
+    "frame": [
+     0.75,
+     0.75,
+     0.74
+    ],
+    "shutter": [
+     0.42,
+     0.42,
+     0.41
+    ],
+    "rail": [
+     0.03,
+     0.03,
+     0.03
+    ]
+   },
+   "shutters": true,
+   "remove": [
+    "awning"
+   ]
+  },
+  "z41acfcf90004045f": {
+   "name": "Limmatstrasse 215",
+   "sources": [
+    "Google Street View at Limmatstrasse 213-215, September 2024 (looked at only, not copied)"
+   ],
+   "notes": "House of 1901 in red brick with light sandstone window surrounds and quoins, iron balconies, a stone ground floor.",
+   "wall": {
+    "material": "brick",
+    "colour": [
+     0.27,
+     0.075,
+     0.04
+    ]
+   },
+   "colours": {
+    "trim": [
+     0.58,
+     0.55,
+     0.48
+    ],
+    "frame": [
+     0.72,
+     0.72,
+     0.7
+    ],
+    "rail": [
+     0.03,
+     0.03,
+     0.03
+    ]
+   },
+   "base": {
+    "height": 3.8,
+    "colour": [
+     0.45,
+     0.42,
+     0.37
+    ]
+   },
+   "remove": [
+    "shutters"
+   ]
+  },
+  "z41acfcf900040468": {
+   "name": "Industriehof, Limmatstrasse 214 (040468)",
+   "sources": [
+    "Google Street View at Limmatstrasse 213-215, September 2024 (looked at only, not copied)"
+   ],
+   "notes": "Industriehof, Limmatstrasse 214 (1930): white modernist block with continuous window bands on three floors, large shop windows behind slim pillars, the name in raised letters above them, set-back attic floors with balconies.",
+   "style": "modern",
+   "wall": {
+    "material": "plaster",
+    "colour": [
+     0.72,
+     0.72,
+     0.7
+    ]
+   },
+   "colours": {
+    "frame": [
+     0.55,
+     0.56,
+     0.57
+    ],
+    "trim": [
+     0.7,
+     0.7,
+     0.68
+    ],
+    "shop": [
+     0.05,
+     0.05,
+     0.055
+    ]
+   },
+   "window": {
+    "component": "window_plain",
+    "size": [
+     1.6,
+     1.5
+    ],
+    "ribbon": true,
+    "pane": 1.6
+   },
+   "remove": [
+    "shutters",
+    "balcony",
+    "cornice",
+    "awning"
+   ]
+  },
+  "z41acfcf900040459": {
+   "name": "Industriehof, Limmatstrasse 214 (040459)",
+   "sources": [
+    "Google Street View at Limmatstrasse 213-215, September 2024 (looked at only, not copied)"
+   ],
+   "notes": "Industriehof, Limmatstrasse 214 (1930): white modernist block with continuous window bands on three floors, large shop windows behind slim pillars, the name in raised letters above them, set-back attic floors with balconies.",
+   "style": "modern",
+   "wall": {
+    "material": "plaster",
+    "colour": [
+     0.72,
+     0.72,
+     0.7
+    ]
+   },
+   "colours": {
+    "frame": [
+     0.55,
+     0.56,
+     0.57
+    ],
+    "trim": [
+     0.7,
+     0.7,
+     0.68
+    ],
+    "shop": [
+     0.05,
+     0.05,
+     0.055
+    ]
+   },
+   "window": {
+    "component": "window_plain",
+    "size": [
+     1.6,
+     1.5
+    ],
+    "ribbon": true,
+    "pane": 1.6
+   },
+   "remove": [
+    "shutters",
+    "balcony",
+    "cornice",
+    "awning"
+   ]
+  },
+  "z41acfcf900040d78": {
+   "name": "Industriehof, Limmatstrasse 214 (040d78)",
+   "sources": [
+    "Google Street View at Limmatstrasse 213-215, September 2024 (looked at only, not copied)"
+   ],
+   "notes": "Industriehof, Limmatstrasse 214 (1930): white modernist block with continuous window bands on three floors, large shop windows behind slim pillars, the name in raised letters above them, set-back attic floors with balconies.",
+   "style": "modern",
+   "wall": {
+    "material": "plaster",
+    "colour": [
+     0.72,
+     0.72,
+     0.7
+    ]
+   },
+   "colours": {
+    "frame": [
+     0.55,
+     0.56,
+     0.57
+    ],
+    "trim": [
+     0.7,
+     0.7,
+     0.68
+    ],
+    "shop": [
+     0.05,
+     0.05,
+     0.055
+    ]
+   },
+   "window": {
+    "component": "window_plain",
+    "size": [
+     1.6,
+     1.5
+    ],
+    "ribbon": true,
+    "pane": 1.6
+   },
+   "remove": [
+    "shutters",
+    "balcony",
+    "cornice",
+    "awning"
+   ]
+  },
+  "z45b11ad700003bf6": {
+   "name": "Wohnkolonie Limmat I (1909), Limmatstrasse 179",
+   "sources": [
+    "Google Street View photosphere at Limmatstrasse 175-181, July 2024 (looked at only, not copied)"
+   ],
+   "notes": "City housing of 1908-09 along Limmatstrasse: ochre-yellow render, white window frames with dark red shutters, steep gables with a central bay, dark red house doors.",
+   "wall": {
+    "material": "plaster",
+    "colour": [
+     0.52,
+     0.3,
+     0.09
+    ]
+   },
+   "colours": {
+    "frame": [
+     0.75,
+     0.74,
+     0.7
+    ],
+    "trim": [
+     0.5,
+     0.33,
+     0.14
+    ],
+    "shutter": [
+     0.28,
+     0.025,
+     0.025
+    ],
+    "door": [
+     0.25,
+     0.02,
+     0.02
+    ]
+   },
+   "shutters": true,
+   "remove": [
+    "awning",
+    "balcony"
+   ]
+  },
+  "z45b11ad700003c04": {
+   "name": "Wohnkolonie Limmat I (1909), Motorenstrasse 4",
+   "sources": [
+    "Google Street View photosphere at Limmatstrasse 175-181, July 2024 (looked at only, not copied)"
+   ],
+   "notes": "City housing of 1908-09 along Limmatstrasse: ochre-yellow render, white window frames with dark red shutters, steep gables with a central bay, dark red house doors.",
+   "wall": {
+    "material": "plaster",
+    "colour": [
+     0.52,
+     0.3,
+     0.09
+    ]
+   },
+   "colours": {
+    "frame": [
+     0.75,
+     0.74,
+     0.7
+    ],
+    "trim": [
+     0.5,
+     0.33,
+     0.14
+    ],
+    "shutter": [
+     0.28,
+     0.025,
+     0.025
+    ],
+    "door": [
+     0.25,
+     0.02,
+     0.02
+    ]
+   },
+   "shutters": true,
+   "remove": [
+    "awning",
+    "balcony"
+   ]
+  },
+  "z45b11ae100003d21": {
+   "name": "Wohnkolonie Limmat I (1909), Limmatstrasse 165",
+   "sources": [
+    "Google Street View photosphere at Limmatstrasse 175-181, July 2024 (looked at only, not copied)"
+   ],
+   "notes": "City housing of 1908-09 along Limmatstrasse: ochre-yellow render, white window frames with dark red shutters, steep gables with a central bay, dark red house doors.",
+   "wall": {
+    "material": "plaster",
+    "colour": [
+     0.52,
+     0.3,
+     0.09
+    ]
+   },
+   "colours": {
+    "frame": [
+     0.75,
+     0.74,
+     0.7
+    ],
+    "trim": [
+     0.5,
+     0.33,
+     0.14
+    ],
+    "shutter": [
+     0.28,
+     0.025,
+     0.025
+    ],
+    "door": [
+     0.25,
+     0.02,
+     0.02
+    ]
+   },
+   "shutters": true,
+   "remove": [
+    "awning",
+    "balcony"
+   ]
+  },
+  "z45b11ae200003d38": {
+   "name": "Wohnkolonie Limmat I (1909), Gasometerstrasse 40",
+   "sources": [
+    "Google Street View photosphere at Limmatstrasse 175-181, July 2024 (looked at only, not copied)"
+   ],
+   "notes": "City housing of 1908-09 along Limmatstrasse: ochre-yellow render, white window frames with dark red shutters, steep gables with a central bay, dark red house doors.",
+   "wall": {
+    "material": "plaster",
+    "colour": [
+     0.52,
+     0.3,
+     0.09
+    ]
+   },
+   "colours": {
+    "frame": [
+     0.75,
+     0.74,
+     0.7
+    ],
+    "trim": [
+     0.5,
+     0.33,
+     0.14
+    ],
+    "shutter": [
+     0.28,
+     0.025,
+     0.025
+    ],
+    "door": [
+     0.25,
+     0.02,
+     0.02
+    ]
+   },
+   "shutters": true,
+   "remove": [
+    "awning",
+    "balcony"
+   ]
+  },
+  "z45b11ad800003c1f": {
+   "name": "Wohnkolonie Limmat I (1909), Motorenstrasse 1",
+   "sources": [
+    "Google Street View photosphere at Limmatstrasse 175-181, July 2024 (looked at only, not copied)"
+   ],
+   "notes": "City housing of 1908-09 along Limmatstrasse: ochre-yellow render, white window frames with dark red shutters, steep gables with a central bay, dark red house doors.",
+   "wall": {
+    "material": "plaster",
+    "colour": [
+     0.52,
+     0.3,
+     0.09
+    ]
+   },
+   "colours": {
+    "frame": [
+     0.75,
+     0.74,
+     0.7
+    ],
+    "trim": [
+     0.5,
+     0.33,
+     0.14
+    ],
+    "shutter": [
+     0.28,
+     0.025,
+     0.025
+    ],
+    "door": [
+     0.25,
+     0.02,
+     0.02
+    ]
+   },
+   "shutters": true,
+   "remove": [
+    "awning",
+    "balcony"
+   ]
+  },
+  "z45b11ad700003c02": {
+   "name": "Wohnkolonie Limmat I (1909), Limmatstrasse 181",
+   "sources": [
+    "Google Street View photosphere at Limmatstrasse 175-181, July 2024 (looked at only, not copied)"
+   ],
+   "notes": "City housing of 1908-09 along Limmatstrasse: ochre-yellow render, white window frames with dark red shutters, steep gables with a central bay, dark red house doors.",
+   "wall": {
+    "material": "plaster",
+    "colour": [
+     0.52,
+     0.3,
+     0.09
+    ]
+   },
+   "colours": {
+    "frame": [
+     0.75,
+     0.74,
+     0.7
+    ],
+    "trim": [
+     0.5,
+     0.33,
+     0.14
+    ],
+    "shutter": [
+     0.28,
+     0.025,
+     0.025
+    ],
+    "door": [
+     0.25,
+     0.02,
+     0.02
+    ]
+   },
+   "shutters": true,
+   "remove": [
+    "awning",
+    "balcony"
+   ]
+  },
+  "z45b11ae100003d17": {
+   "name": "Wohnkolonie Limmat I (1909), Limmatstrasse 163",
+   "sources": [
+    "Google Street View photosphere at Limmatstrasse 175-181, July 2024 (looked at only, not copied)"
+   ],
+   "notes": "City housing of 1908-09 along Limmatstrasse: ochre-yellow render, white window frames with dark red shutters, steep gables with a central bay, dark red house doors.",
+   "wall": {
+    "material": "plaster",
+    "colour": [
+     0.52,
+     0.3,
+     0.09
+    ]
+   },
+   "colours": {
+    "frame": [
+     0.75,
+     0.74,
+     0.7
+    ],
+    "trim": [
+     0.5,
+     0.33,
+     0.14
+    ],
+    "shutter": [
+     0.28,
+     0.025,
+     0.025
+    ],
+    "door": [
+     0.25,
+     0.02,
+     0.02
+    ]
+   },
+   "shutters": true,
+   "remove": [
+    "awning",
+    "balcony"
+   ]
+  },
+  "z45b11ad800003c21": {
+   "name": "Wohnkolonie Limmat I (1909), Motorenstrasse 5",
+   "sources": [
+    "Google Street View photosphere at Limmatstrasse 175-181, July 2024 (looked at only, not copied)"
+   ],
+   "notes": "City housing of 1908-09 along Limmatstrasse: ochre-yellow render, white window frames with dark red shutters, steep gables with a central bay, dark red house doors.",
+   "wall": {
+    "material": "plaster",
+    "colour": [
+     0.52,
+     0.3,
+     0.09
+    ]
+   },
+   "colours": {
+    "frame": [
+     0.75,
+     0.74,
+     0.7
+    ],
+    "trim": [
+     0.5,
+     0.33,
+     0.14
+    ],
+    "shutter": [
+     0.28,
+     0.025,
+     0.025
+    ],
+    "door": [
+     0.25,
+     0.02,
+     0.02
+    ]
+   },
+   "shutters": true,
+   "remove": [
+    "awning",
+    "balcony"
+   ]
+  },
+  "z45b11ae300003d5c": {
+   "name": "Wohnkolonie Limmat I (1909), Gasometerstrasse 45",
+   "sources": [
+    "Google Street View photosphere at Limmatstrasse 175-181, July 2024 (looked at only, not copied)"
+   ],
+   "notes": "City housing of 1908-09 along Limmatstrasse: ochre-yellow render, white window frames with dark red shutters, steep gables with a central bay, dark red house doors.",
+   "wall": {
+    "material": "plaster",
+    "colour": [
+     0.52,
+     0.3,
+     0.09
+    ]
+   },
+   "colours": {
+    "frame": [
+     0.75,
+     0.74,
+     0.7
+    ],
+    "trim": [
+     0.5,
+     0.33,
+     0.14
+    ],
+    "shutter": [
+     0.28,
+     0.025,
+     0.025
+    ],
+    "door": [
+     0.25,
+     0.02,
+     0.02
+    ]
+   },
+   "shutters": true,
+   "remove": [
+    "awning",
+    "balcony"
+   ]
+  },
+  "z45b11ae300003d5d": {
+   "name": "Wohnkolonie Limmat I (1909), Gasometerstrasse 43",
+   "sources": [
+    "Google Street View photosphere at Limmatstrasse 175-181, July 2024 (looked at only, not copied)"
+   ],
+   "notes": "City housing of 1908-09 along Limmatstrasse: ochre-yellow render, white window frames with dark red shutters, steep gables with a central bay, dark red house doors.",
+   "wall": {
+    "material": "plaster",
+    "colour": [
+     0.52,
+     0.3,
+     0.09
+    ]
+   },
+   "colours": {
+    "frame": [
+     0.75,
+     0.74,
+     0.7
+    ],
+    "trim": [
+     0.5,
+     0.33,
+     0.14
+    ],
+    "shutter": [
+     0.28,
+     0.025,
+     0.025
+    ],
+    "door": [
+     0.25,
+     0.02,
+     0.02
+    ]
+   },
+   "shutters": true,
+   "remove": [
+    "awning",
+    "balcony"
+   ]
+  },
+  "z45b11ad700003c03": {
+   "name": "Wohnkolonie Limmat I (1909), Motorenstrasse 2",
+   "sources": [
+    "Google Street View photosphere at Limmatstrasse 175-181, July 2024 (looked at only, not copied)"
+   ],
+   "notes": "City housing of 1908-09 along Limmatstrasse: ochre-yellow render, white window frames with dark red shutters, steep gables with a central bay, dark red house doors.",
+   "wall": {
+    "material": "plaster",
+    "colour": [
+     0.52,
+     0.3,
+     0.09
+    ]
+   },
+   "colours": {
+    "frame": [
+     0.75,
+     0.74,
+     0.7
+    ],
+    "trim": [
+     0.5,
+     0.33,
+     0.14
+    ],
+    "shutter": [
+     0.28,
+     0.025,
+     0.025
+    ],
+    "door": [
+     0.25,
+     0.02,
+     0.02
+    ]
+   },
+   "shutters": true,
+   "remove": [
+    "awning",
+    "balcony"
+   ]
+  },
+  "z45b11ae300003d4e": {
+   "name": "Wohnkolonie Limmat I (1909), Gasometerstrasse 41",
+   "sources": [
+    "Google Street View photosphere at Limmatstrasse 175-181, July 2024 (looked at only, not copied)"
+   ],
+   "notes": "City housing of 1908-09 along Limmatstrasse: ochre-yellow render, white window frames with dark red shutters, steep gables with a central bay, dark red house doors.",
+   "wall": {
+    "material": "plaster",
+    "colour": [
+     0.52,
+     0.3,
+     0.09
+    ]
+   },
+   "colours": {
+    "frame": [
+     0.75,
+     0.74,
+     0.7
+    ],
+    "trim": [
+     0.5,
+     0.33,
+     0.14
+    ],
+    "shutter": [
+     0.28,
+     0.025,
+     0.025
+    ],
+    "door": [
+     0.25,
+     0.02,
+     0.02
+    ]
+   },
+   "shutters": true,
+   "remove": [
+    "awning",
+    "balcony"
+   ]
+  },
+  "z45b11ae300003d50": {
+   "name": "Wohnkolonie Limmat I (1909), Limmatstrasse 175",
+   "sources": [
+    "Google Street View photosphere at Limmatstrasse 175-181, July 2024 (looked at only, not copied)"
+   ],
+   "notes": "City housing of 1908-09 along Limmatstrasse: ochre-yellow render, white window frames with dark red shutters, steep gables with a central bay, dark red house doors.",
+   "wall": {
+    "material": "plaster",
+    "colour": [
+     0.52,
+     0.3,
+     0.09
+    ]
+   },
+   "colours": {
+    "frame": [
+     0.75,
+     0.74,
+     0.7
+    ],
+    "trim": [
+     0.5,
+     0.33,
+     0.14
+    ],
+    "shutter": [
+     0.28,
+     0.025,
+     0.025
+    ],
+    "door": [
+     0.25,
+     0.02,
+     0.02
+    ]
+   },
+   "shutters": true,
+   "remove": [
+    "awning",
+    "balcony"
+   ]
+  },
+  "z45b11ae100003d22": {
+   "name": "Wohnkolonie Limmat I (1909), Gasometerstrasse 42",
+   "sources": [
+    "Google Street View photosphere at Limmatstrasse 175-181, July 2024 (looked at only, not copied)"
+   ],
+   "notes": "City housing of 1908-09 along Limmatstrasse: ochre-yellow render, white window frames with dark red shutters, steep gables with a central bay, dark red house doors.",
+   "wall": {
+    "material": "plaster",
+    "colour": [
+     0.52,
+     0.3,
+     0.09
+    ]
+   },
+   "colours": {
+    "frame": [
+     0.75,
+     0.74,
+     0.7
+    ],
+    "trim": [
+     0.5,
+     0.33,
+     0.14
+    ],
+    "shutter": [
+     0.28,
+     0.025,
+     0.025
+    ],
+    "door": [
+     0.25,
+     0.02,
+     0.02
+    ]
+   },
+   "shutters": true,
+   "remove": [
+    "awning",
+    "balcony"
+   ]
+  },
+  "z45b11ae200003d39": {
+   "name": "Wohnkolonie Limmat I (1909), Limmatstrasse 161",
+   "sources": [
+    "Google Street View photosphere at Limmatstrasse 175-181, July 2024 (looked at only, not copied)"
+   ],
+   "notes": "City housing of 1908-09 along Limmatstrasse: ochre-yellow render, white window frames with dark red shutters, steep gables with a central bay, dark red house doors.",
+   "wall": {
+    "material": "plaster",
+    "colour": [
+     0.52,
+     0.3,
+     0.09
+    ]
+   },
+   "colours": {
+    "frame": [
+     0.75,
+     0.74,
+     0.7
+    ],
+    "trim": [
+     0.5,
+     0.33,
+     0.14
+    ],
+    "shutter": [
+     0.28,
+     0.025,
+     0.025
+    ],
+    "door": [
+     0.25,
+     0.02,
+     0.02
+    ]
+   },
+   "shutters": true,
+   "remove": [
+    "awning",
+    "balcony"
+   ]
+  },
+  "z45b11ad700003c11": {
+   "name": "Wohnkolonie Limmat I (1909), Motorenstrasse 6",
+   "sources": [
+    "Google Street View photosphere at Limmatstrasse 175-181, July 2024 (looked at only, not copied)"
+   ],
+   "notes": "City housing of 1908-09 along Limmatstrasse: ochre-yellow render, white window frames with dark red shutters, steep gables with a central bay, dark red house doors.",
+   "wall": {
+    "material": "plaster",
+    "colour": [
+     0.52,
+     0.3,
+     0.09
+    ]
+   },
+   "colours": {
+    "frame": [
+     0.75,
+     0.74,
+     0.7
+    ],
+    "trim": [
+     0.5,
+     0.33,
+     0.14
+    ],
+    "shutter": [
+     0.28,
+     0.025,
+     0.025
+    ],
+    "door": [
+     0.25,
+     0.02,
+     0.02
+    ]
+   },
+   "shutters": true,
+   "remove": [
+    "awning",
+    "balcony"
+   ]
+  },
+  "z45b11ad800003c20": {
+   "name": "Wohnkolonie Limmat I (1909), Motorenstrasse 3",
+   "sources": [
+    "Google Street View photosphere at Limmatstrasse 175-181, July 2024 (looked at only, not copied)"
+   ],
+   "notes": "City housing of 1908-09 along Limmatstrasse: ochre-yellow render, white window frames with dark red shutters, steep gables with a central bay, dark red house doors.",
+   "wall": {
+    "material": "plaster",
+    "colour": [
+     0.52,
+     0.3,
+     0.09
+    ]
+   },
+   "colours": {
+    "frame": [
+     0.75,
+     0.74,
+     0.7
+    ],
+    "trim": [
+     0.5,
+     0.33,
+     0.14
+    ],
+    "shutter": [
+     0.28,
+     0.025,
+     0.025
+    ],
+    "door": [
+     0.25,
+     0.02,
+     0.02
+    ]
+   },
+   "shutters": true,
+   "remove": [
+    "awning",
+    "balcony"
+   ]
+  },
+  "z41acfcf90004044f": {
+   "name": "Limmatstrasse 273 (corner of Roggenstrasse)",
+   "sources": [
+    "Google Street View at Limmatstrasse/Roggenstrasse, 2024 (looked at only, not copied)"
+   ],
+   "notes": "House of 1911: salmon-pink render, grey shutters, a ground floor in light grey rusticated stone.",
+   "wall": {
+    "material": "plaster",
+    "colour": [
+     0.6,
+     0.38,
+     0.29
+    ]
+   },
+   "colours": {
+    "trim": [
+     0.52,
+     0.5,
+     0.46
+    ],
+    "frame": [
+     0.72,
+     0.72,
+     0.7
+    ],
+    "shutter": [
+     0.4,
+     0.41,
+     0.41
+    ]
+   },
+   "base": {
+    "height": 3.6,
+    "colour": [
+     0.5,
+     0.49,
+     0.46
+    ]
+   },
+   "shutters": true,
+   "remove": [
+    "awning"
+   ]
+  },
+  "z45b11ad500003bba": {
+   "name": "Limmatstrasse 119",
+   "sources": [
+    "Google Street View at Limmatplatz, 2024 (looked at only, not copied)"
+   ],
+   "notes": "House of 1899 next to Limmatplatz: ochre-yellow render with light window surrounds, an iron balcony, the ground floor painted near black with a red awning over the bar.",
+   "wall": {
+    "material": "plaster",
+    "colour": [
+     0.55,
+     0.4,
+     0.16
+    ]
+   },
+   "colours": {
+    "trim": [
+     0.62,
+     0.58,
+     0.48
+    ],
+    "frame": [
+     0.72,
+     0.72,
+     0.7
+    ],
+    "awning": [
+     0.4,
+     0.03,
+     0.03
+    ],
+    "rail": [
+     0.03,
+     0.03,
+     0.03
+    ]
+   },
+   "base": {
+    "height": 3.8,
+    "colour": [
+     0.035,
+     0.032,
+     0.03
+    ]
+   },
+   "remove": [
+    "shutters"
+   ]
+  },
+  "z45b11ac700003a32": {
+   "name": "Löwenbräu brewery building (1925), Limmatstrasse, street front at Escher-Wyss side",
+   "sources": [
+    "Stadt Zürich 3D-Mesh 2025 (CC0), seen in the game with -PhotoWalls",
+    "same brewery style as Limmatstrasse 266/268"
+   ],
+   "notes": "Red brick with yellow brick pilasters between the bays and an arcaded ground floor, as the photo mesh shows; built like the neighbouring brewery buildings (their recipe), pilasters left out as there.",
+   "wall": {
+    "material": "brick",
+    "colour": [
+     0.26,
+     0.07,
+     0.04
+    ]
+   },
+   "colours": {
+    "trim": [
+     0.2,
+     0.2,
+     0.19
+    ],
+    "frame": [
+     0.05,
+     0.05,
+     0.05
+    ]
+   },
+   "window": {
+    "component": "window_plain",
+    "size": [
+     1.1,
+     1.5
+    ]
+   },
+   "remove": [
+    "shutters",
+    "balcony",
+    "awning"
+   ],
+   "base": {
+    "height": 0.8,
+    "colour": [
+     0.3,
+     0.3,
+     0.28
+    ]
+   }
+  },
+  "z45b11ae400003d64": {
+   "name": "Office block (1986), Limmatstrasse, north-west of the Swisscom house",
+   "sources": [
+    "Street View user panorama, Limmatstrasse at Löwenbräu, Dec 2021 (looked at only)"
+   ],
+   "notes": "1980s office block: grid of slim blue-grey metal pilasters and mullions over light grey spandrels, tall windows between them.",
+   "style": "modern",
+   "wall": {
+    "material": "panel",
+    "colour": [
+     0.5,
+     0.53,
+     0.56
+    ]
+   },
+   "colours": {
+    "frame": [
+     0.25,
+     0.32,
+     0.42
+    ],
+    "glass": [
+     0.05,
+     0.06,
+     0.08
+    ]
+   },
+   "window": {
+    "component": "window_plain",
+    "size": [
+     1.3,
+     1.8
+    ]
+   },
+   "remove": [
+    "shutters",
+    "balcony",
+    "awning",
+    "cornice"
+   ]
+  },
+  "z45b11ae400003d65": {
+   "name": "Swisscom house (1952), Limmatstrasse",
+   "sources": [
+    "Street View user panorama, Limmatstrasse at Löwenbräu, Dec 2021 (looked at only)"
+   ],
+   "notes": "Postwar office house: light grey-white rendered front, narrow windows in pairs with grey frames, a closed ground floor with light roller shutters in a regular grid.",
+   "style": "postwar",
+   "wall": {
+    "material": "plaster",
+    "colour": [
+     0.64,
+     0.64,
+     0.62
+    ]
+   },
+   "colours": {
+    "frame": [
+     0.32,
+     0.33,
+     0.34
+    ],
+    "trim": [
+     0.66,
+     0.66,
+     0.64
+    ]
+   },
+   "window": {
+    "component": "window_plain",
+    "size": [
+     0.85,
+     1.6
+    ]
+   },
+   "base": {
+    "height": 4.0,
+    "colour": [
+     0.62,
+     0.62,
+     0.6
+    ]
+   },
+   "remove": [
+    "shutters",
+    "balcony",
+    "awning",
+    "cornice"
+   ]
+  },
+  "z41acfcf900040445": {
+   "name": "Postwar house (1948), Limmatstrasse, Panasia Gallery",
+   "sources": [
+    "Street View user panorama, Limmatstrasse at Löwenbräu, Dec 2021 (looked at only)"
+   ],
+   "notes": "Cream plaster with regular windows in white frames, a glazed stair strip, gallery and shop windows on the ground floor.",
+   "style": "postwar",
+   "wall": {
+    "material": "plaster",
+    "colour": [
+     0.62,
+     0.56,
+     0.44
+    ]
+   },
+   "colours": {
+    "frame": [
+     0.72,
+     0.72,
+     0.7
+    ],
+    "trim": [
+     0.64,
+     0.6,
+     0.5
+    ],
+    "shop": [
+     0.04,
+     0.04,
+     0.045
+    ]
+   },
+   "window": {
+    "component": "window_plain",
+    "size": [
+     1.1,
+     1.5
+    ]
+   },
+   "remove": [
+    "shutters",
+    "balcony",
+    "awning"
+   ]
+  },
+  "z41acfcf900040444": {
+   "name": "Office block (1958), Limmatstrasse, beside the Panasia Gallery",
+   "sources": [
+    "Street View user panorama, Limmatstrasse at Löwenbräu, Dec 2021 (looked at only)"
+   ],
+   "notes": "1950s office block: light grey concrete frame with continuous window bands in grey frames, a recessed glazed ground floor with a passage to the courtyard.",
+   "style": "modern",
+   "wall": {
+    "material": "concrete",
+    "colour": [
+     0.6,
+     0.6,
+     0.58
+    ]
+   },
+   "colours": {
+    "frame": [
+     0.35,
+     0.36,
+     0.37
+    ],
+    "shop": [
+     0.05,
+     0.05,
+     0.055
+    ]
+   },
+   "window": {
+    "component": "window_plain",
+    "size": [
+     1.5,
+     1.4
+    ],
+    "ribbon": true,
+    "pane": 1.5
+   },
+   "remove": [
+    "shutters",
+    "balcony",
+    "awning",
+    "cornice"
+   ]
+  },
+  "z41acfcf900040448": {
+   "name": "Corner house (1894), Limmatstrasse / Röntgenstrasse, Costa Brava",
+   "sources": [
+    "Street View, 254 Limmatstrasse, Sep 2024 (looked at only)"
+   ],
+   "notes": "Salmon-pink plaster with grey-green louvred shutters and plain stone window surrounds; ground floor in grey rusticated stone with a red-framed restaurant front.",
+   "wall": {
+    "material": "plaster",
+    "colour": [
+     0.56,
+     0.31,
+     0.22
+    ]
+   },
+   "colours": {
+    "trim": [
+     0.55,
+     0.5,
+     0.42
+    ],
+    "shutter": [
+     0.28,
+     0.31,
+     0.27
+    ],
+    "shop": [
+     0.45,
+     0.06,
+     0.04
+    ]
+   },
+   "base": {
+    "height": 3.8,
+    "colour": [
+     0.36,
+     0.35,
+     0.32
+    ]
+   },
+   "remove": [
+    "balcony",
+    "awning"
+   ]
+  },
+  "z41acfcf90004045d": {
+   "name": "Corner house (1902), Limmatstrasse / Röntgenstrasse, Restaurant Limmathof",
+   "sources": [
+    "Street View, 87 Röntgenstrasse, Sep 2024 (looked at only)"
+   ],
+   "notes": "Red brick with light sandstone window surrounds and corner quoins, tall arched restaurant windows on the ground floor. The flight saw it in shadow (0.2) and the shadow rule would have made it grey plaster.",
+   "wall": {
+    "material": "brick",
+    "colour": [
+     0.3,
+     0.09,
+     0.05
+    ]
+   },
+   "colours": {
+    "trim": [
+     0.6,
+     0.56,
+     0.48
+    ],
+    "frame": [
+     0.7,
+     0.7,
+     0.68
+    ]
+   },
+   "base": {
+    "height": 3.8,
+    "colour": [
+     0.4,
+     0.37,
+     0.32
+    ]
+   },
+   "remove": [
+    "shutters",
+    "awning"
+   ]
+  },
+  "z41acfcf900040465": {
+   "name": "Apartment house (1926), Röntgenstrasse",
+   "sources": [
+    "Street View, 87 Röntgenstrasse, Sep 2024 (looked at only)"
+   ],
+   "notes": "Pale grey-green plaster, grey-green louvred shutters, small balconies with black railings, plain door surround.",
+   "wall": {
+    "material": "plaster",
+    "colour": [
+     0.53,
+     0.54,
+     0.48
+    ]
+   },
+   "colours": {
+    "shutter": [
+     0.3,
+     0.33,
+     0.28
+    ],
+    "trim": [
+     0.58,
+     0.58,
+     0.54
+    ],
+    "rail": [
+     0.03,
+     0.03,
+     0.03
+    ]
+   },
+   "remove": [
+    "awning",
+    "shopfront"
+   ]
+  },
+  "z41acfcf900040460": {
+   "name": "Apartment house (1923), Limmatstrasse, south-east end of the row",
+   "sources": [
+    "Street View, 210 Limmatstrasse, Sep 2024 (looked at only)"
+   ],
+   "notes": "Light grey plaster with dark green louvred shutters, no shops, a plain gable end towards the gap.",
+   "wall": {
+    "material": "plaster",
+    "colour": [
+     0.52,
+     0.53,
+     0.5
+    ]
+   },
+   "colours": {
+    "shutter": [
+     0.06,
+     0.16,
+     0.08
+    ],
+    "trim": [
+     0.56,
+     0.56,
+     0.53
+    ]
+   },
+   "remove": [
+    "awning",
+    "shopfront",
+    "balcony"
+   ]
+  },
+  "z41acfcf900040458": {
+   "name": "Apartment house (1897), Limmatstrasse, beside the Industriehof",
+   "sources": [
+    "Street View, 210 Limmatstrasse, Sep 2024 (looked at only)"
+   ],
+   "notes": "White plaster, stacked balconies with black railings in the middle bays, mansard roof with dormers; no shutters on the street.",
+   "wall": {
+    "material": "plaster",
+    "colour": [
+     0.72,
+     0.71,
+     0.68
+    ]
+   },
+   "colours": {
+    "frame": [
+     0.75,
+     0.75,
+     0.73
+    ],
+    "rail": [
+     0.03,
+     0.03,
+     0.03
+    ],
+    "trim": [
+     0.7,
+     0.7,
+     0.67
+    ]
+   },
+   "remove": [
+    "shutters",
+    "awning"
+   ]
+  },
+  "z41acfcf900040ba1": {
+   "name": "Apartment house (1908), Fabrikstrasse 11",
+   "sources": [
+    "Street View, 11 Fabrikstrasse, Sep 2024 (looked at only)"
+   ],
+   "notes": "Ochre-yellow clinker brick with white stone window surrounds and sills, ornate cast-iron balconies on carved stone brackets, ground floor in grey rusticated stone with arched openings.",
+   "wall": {
+    "material": "brick",
+    "colour": [
+     0.55,
+     0.37,
+     0.14
+    ]
+   },
+   "colours": {
+    "trim": [
+     0.68,
+     0.66,
+     0.6
+    ],
+    "frame": [
+     0.72,
+     0.72,
+     0.7
+    ],
+    "rail": [
+     0.02,
+     0.02,
+     0.02
+    ]
+   },
+   "base": {
+    "height": 4.0,
+    "colour": [
+     0.4,
+     0.39,
+     0.36
+    ]
+   },
+   "remove": [
+    "shutters",
+    "awning"
+   ]
+  },
+  "z41acfcf900040bdd": {
+   "name": "Apartment house (1906), Fabrikstrasse, north of number 11",
+   "sources": [
+    "Street View, 11 Fabrikstrasse, Sep 2024 (looked at only)"
+   ],
+   "notes": "Buff clinker brick with red brick window surrounds and bands, white stone sills, a projecting balcony bay with iron railings; grey rusticated stone ground floor with shops under black awnings.",
+   "wall": {
+    "material": "brick",
+    "colour": [
+     0.5,
+     0.38,
+     0.22
+    ]
+   },
+   "colours": {
+    "trim": [
+     0.66,
+     0.64,
+     0.58
+    ],
+    "frame": [
+     0.72,
+     0.72,
+     0.7
+    ],
+    "rail": [
+     0.02,
+     0.02,
+     0.02
+    ],
+    "awning": [
+     0.03,
+     0.03,
+     0.03
+    ]
+   },
+   "base": {
+    "height": 4.0,
+    "colour": [
+     0.4,
+     0.39,
+     0.36
+    ]
+   },
+   "remove": [
+    "shutters"
+   ],
+   "stripes": {
+    "colour": [
+     0.3,
+     0.08,
+     0.04
+    ],
+    "height": 0.3
+   }
+  },
+  "z41acfcf900040b43": {
+   "name": "Apartment house (1899), Quellenstrasse, south of La Puri",
+   "sources": [
+    "Street View, 49 Quellenstrasse, Sep 2024 (looked at only)"
+   ],
+   "notes": "Cream-yellow plaster with ornate moulded window heads in a lighter tone, white frames and roller blinds, an iron balcony, mansard with dormers; plain ground floor with a door and windows.",
+   "wall": {
+    "material": "plaster",
+    "colour": [
+     0.66,
+     0.58,
+     0.4
+    ]
+   },
+   "colours": {
+    "trim": [
+     0.75,
+     0.72,
+     0.62
+    ],
+    "frame": [
+     0.75,
+     0.75,
+     0.73
+    ],
+    "rail": [
+     0.02,
+     0.02,
+     0.02
+    ]
+   },
+   "remove": [
+    "shutters",
+    "awning",
+    "shopfront"
+   ]
+  },
+  "z41acfcf900040d1b": {
+   "name": "Low commercial block (1941), Limmatstrasse, north-east side",
+   "sources": [
+    "Street View user panorama, Limmatstrasse, Jul 2024 (looked at only)"
+   ],
+   "notes": "Three-storey block in light grey-white roughcast, wide windows in olive-grey frames under salmon fabric sun blinds, a deep brown timber eave; the ground floor was fenced off for building work in 2024.",
+   "style": "modern",
+   "wall": {
+    "material": "plaster",
+    "colour": [
+     0.64,
+     0.64,
+     0.62
+    ]
+   },
+   "colours": {
+    "frame": [
+     0.32,
+     0.32,
+     0.27
+    ],
+    "awning": [
+     0.62,
+     0.44,
+     0.4
+    ],
+    "trim": [
+     0.2,
+     0.12,
+     0.07
+    ]
+   },
+   "window": {
+    "component": "window_plain",
+    "size": [
+     1.9,
+     1.4
+    ]
+   },
+   "remove": [
+    "shutters",
+    "balcony",
+    "cornice"
+   ]
+  },
+  "z41acfcf900040d13": {
+   "name": "Office and shop block (1933), Limmatplatz 3",
+   "sources": [
+    "Street View, 3 Limmatplatz, Sep 2024 (looked at only)"
+   ],
+   "notes": "Modernist block of 1933: light grey-white plaster with continuous window bands in grey frames set in shallow recessed strips, a glazed stair, large shop windows on the ground floor.",
+   "style": "modern",
+   "wall": {
+    "material": "plaster",
+    "colour": [
+     0.7,
+     0.7,
+     0.68
+    ]
+   },
+   "colours": {
+    "frame": [
+     0.4,
+     0.41,
+     0.42
+    ],
+    "trim": [
+     0.66,
+     0.66,
+     0.64
+    ],
+    "shop": [
+     0.05,
+     0.05,
+     0.055
+    ]
+   },
+   "window": {
+    "component": "window_plain",
+    "size": [
+     1.5,
+     1.45
+    ],
+    "ribbon": true,
+    "pane": 1.5
+   },
+   "remove": [
+    "shutters",
+    "balcony",
+    "cornice",
+    "awning"
+   ]
+  },
+  "z41acfcf900040c9e": {
+   "name": "Apartment row (1878-82) at Limmatstrasse / Ackerstrasse (040c9e)",
+   "sources": [
+    "Street View user panoramas, Limmatstrasse between Limmatplatz and Museum für Gestaltung, Jul 2024 (looked at only)"
+   ],
+   "notes": "Light grey-white plaster with dark red louvred shutters, plain stone window surrounds, a cast-iron balcony over the door; shops on the ground floor.",
+   "wall": {
+    "material": "plaster",
+    "colour": [
+     0.66,
+     0.65,
+     0.61
+    ]
+   },
+   "colours": {
+    "shutter": [
+     0.24,
+     0.04,
+     0.04
+    ],
+    "trim": [
+     0.6,
+     0.59,
+     0.55
+    ],
+    "rail": [
+     0.02,
+     0.02,
+     0.02
+    ]
+   },
+   "remove": [
+    "awning"
+   ]
+  },
+  "z41acfcf900040cbd": {
+   "name": "Apartment row (1878-82) at Limmatstrasse / Ackerstrasse (040cbd)",
+   "sources": [
+    "Street View user panoramas, Limmatstrasse between Limmatplatz and Museum für Gestaltung, Jul 2024 (looked at only)"
+   ],
+   "notes": "Light grey-white plaster with dark red louvred shutters, plain stone window surrounds, a cast-iron balcony over the door; shops on the ground floor.",
+   "wall": {
+    "material": "plaster",
+    "colour": [
+     0.66,
+     0.65,
+     0.61
+    ]
+   },
+   "colours": {
+    "shutter": [
+     0.24,
+     0.04,
+     0.04
+    ],
+    "trim": [
+     0.6,
+     0.59,
+     0.55
+    ],
+    "rail": [
+     0.02,
+     0.02,
+     0.02
+    ]
+   },
+   "remove": [
+    "awning"
+   ]
+  },
+  "z41acfcf900040c9d": {
+   "name": "Apartment row (1878-82) at Limmatstrasse / Ackerstrasse (040c9d)",
+   "sources": [
+    "Street View user panoramas, Limmatstrasse between Limmatplatz and Museum für Gestaltung, Jul 2024 (looked at only)"
+   ],
+   "notes": "Light grey-white plaster with dark red louvred shutters, plain stone window surrounds, a cast-iron balcony over the door; shops on the ground floor.",
+   "wall": {
+    "material": "plaster",
+    "colour": [
+     0.66,
+     0.65,
+     0.61
+    ]
+   },
+   "colours": {
+    "shutter": [
+     0.24,
+     0.04,
+     0.04
+    ],
+    "trim": [
+     0.6,
+     0.59,
+     0.55
+    ],
+    "rail": [
+     0.02,
+     0.02,
+     0.02
+    ]
+   },
+   "remove": [
+    "awning"
+   ]
+  },
+  "z41acfcf900040c9f": {
+   "name": "Apartment row (1878-82) at Limmatstrasse / Ackerstrasse (040c9f)",
+   "sources": [
+    "Street View user panoramas, Limmatstrasse between Limmatplatz and Museum für Gestaltung, Jul 2024 (looked at only)"
+   ],
+   "notes": "Light grey-white plaster with dark red louvred shutters, plain stone window surrounds, a cast-iron balcony over the door; shops on the ground floor.",
+   "wall": {
+    "material": "plaster",
+    "colour": [
+     0.66,
+     0.65,
+     0.61
+    ]
+   },
+   "colours": {
+    "shutter": [
+     0.24,
+     0.04,
+     0.04
+    ],
+    "trim": [
+     0.6,
+     0.59,
+     0.55
+    ],
+    "rail": [
+     0.02,
+     0.02,
+     0.02
+    ]
+   },
+   "remove": [
+    "awning"
+   ]
+  },
+  "z41acfcf900040cbf": {
+   "name": "Corner house (1881), Limmatstrasse / Ackerstrasse, south-east corner",
+   "sources": [
+    "Street View user panoramas, Limmatstrasse between Limmatplatz and Museum für Gestaltung, Jul 2024 (looked at only)"
+   ],
+   "notes": "Cool light grey plaster with dark red louvred shutters, a plain cornice, shops on the ground floor.",
+   "wall": {
+    "material": "plaster",
+    "colour": [
+     0.6,
+     0.61,
+     0.6
+    ]
+   },
+   "colours": {
+    "shutter": [
+     0.25,
+     0.04,
+     0.05
+    ],
+    "trim": [
+     0.62,
+     0.62,
+     0.6
+    ]
+   },
+   "remove": [
+    "awning",
+    "balcony"
+   ]
+  },
+  "z45b11ade00003cc3": {
+   "name": "Apartment house (1890), Limmatstrasse, south-west side",
+   "sources": [
+    "Street View user panoramas, Limmatstrasse between Limmatplatz and Museum für Gestaltung, Jul 2024 (looked at only)"
+   ],
+   "notes": "Ochre-yellow plaster, white window frames and light surrounds, small balconies with iron railings.",
+   "wall": {
+    "material": "plaster",
+    "colour": [
+     0.62,
+     0.46,
+     0.18
+    ]
+   },
+   "colours": {
+    "frame": [
+     0.74,
+     0.74,
+     0.72
+    ],
+    "trim": [
+     0.7,
+     0.66,
+     0.55
+    ],
+    "rail": [
+     0.02,
+     0.02,
+     0.02
+    ]
+   },
+   "remove": [
+    "shutters",
+    "awning"
+   ]
+  },
+  "z5f0d9814319e0000": {
+   "name": "New building (2019), Limmatstrasse, south-west side",
+   "sources": [
+    "Street View user panoramas, Limmatstrasse between Limmatplatz and Museum für Gestaltung, Jul 2024 (looked at only)"
+   ],
+   "notes": "Contemporary block: bands of large windows with green-grey glass between light grey horizontal spandrels, set-back upper floor.",
+   "wall": {
+    "material": "panel",
+    "colour": [
+     0.6,
+     0.6,
+     0.58
+    ]
+   },
+   "colours": {
+    "frame": [
+     0.35,
+     0.36,
+     0.36
+    ],
+    "glass": [
+     0.05,
+     0.07,
+     0.07
+    ]
+   },
+   "remove": [
+    "shutters",
+    "balcony",
+    "awning",
+    "cornice",
+    "band"
+   ],
+   "style": "modern",
+   "window": {
+    "component": "window_deep",
+    "size": [
+     2.4,
+     2.2
+    ]
+   }
+  },
+  "z45b11ad500003bca": {
+   "name": "Low building (1909), Limmatstrasse, north-east side",
+   "sources": [
+    "Street View user panoramas, Limmatstrasse between Limmatplatz and Museum für Gestaltung, Jul 2024 (looked at only)"
+   ],
+   "notes": "Two storeys of cream-yellow plaster with tall arched windows behind ornamental iron grilles.",
+   "wall": {
+    "material": "plaster",
+    "colour": [
+     0.66,
+     0.6,
+     0.42
+    ]
+   },
+   "colours": {
+    "frame": [
+     0.7,
+     0.7,
+     0.68
+    ],
+    "trim": [
+     0.7,
+     0.66,
+     0.55
+    ],
+    "rail": [
+     0.02,
+     0.02,
+     0.02
+    ]
+   },
+   "remove": [
+    "shutters",
+    "balcony",
+    "awning",
+    "shopfront"
+   ],
+   "window": {
+    "component": "window_arched",
+    "size": [
+     1.6,
+     2.6
+    ],
+    "rows": "single"
+   }
+  },
+  "z45b11ad500003bbb": {
+   "name": "Apartment house (1910), Limmatstrasse, north-east side",
+   "sources": [
+    "Street View user panoramas, Limmatstrasse between Limmatplatz and Museum für Gestaltung, Jul 2024 (looked at only)"
+   ],
+   "notes": "Light cream plaster with regular windows in white frames above the arched low building next door.",
+   "wall": {
+    "material": "plaster",
+    "colour": [
+     0.7,
+     0.64,
+     0.44
+    ]
+   },
+   "colours": {
+    "frame": [
+     0.74,
+     0.74,
+     0.72
+    ],
+    "trim": [
+     0.72,
+     0.68,
+     0.56
+    ]
+   },
+   "remove": [
+    "shutters",
+    "awning"
+   ]
+  },
+  "z41acfcf900040cda": {
+   "name": "School building (1917), Limmatstrasse at Museum für Gestaltung",
+   "sources": [
+    "Street View user panoramas, Limmatstrasse between Limmatplatz and Museum für Gestaltung, Jul 2024 (looked at only)"
+   ],
+   "notes": "Off-white plaster with regular windows in light frames, tall arched windows and doors on the ground floor. The flight saw it in shadow.",
+   "wall": {
+    "material": "plaster",
+    "colour": [
+     0.7,
+     0.67,
+     0.58
+    ]
+   },
+   "colours": {
+    "frame": [
+     0.72,
+     0.72,
+     0.7
+    ],
+    "trim": [
+     0.68,
+     0.65,
+     0.56
+    ]
+   },
+   "remove": [
+    "shutters",
+    "balcony",
+    "awning",
+    "shopfront"
+   ]
+  },
+  "z41acfcf900040cd9": {
+   "name": "Apartment house (1916), Limmatstrasse, south-east of the school",
+   "sources": [
+    "Street View user panoramas, Limmatstrasse between Limmatplatz and Museum für Gestaltung, Jul 2024 (looked at only)"
+   ],
+   "notes": "Strong yellow plaster, regular windows in white frames, an arched ground floor.",
+   "wall": {
+    "material": "plaster",
+    "colour": [
+     0.7,
+     0.57,
+     0.24
+    ]
+   },
+   "colours": {
+    "frame": [
+     0.74,
+     0.74,
+     0.72
+    ],
+    "trim": [
+     0.72,
+     0.68,
+     0.55
+    ]
+   },
+   "remove": [
+    "shutters",
+    "awning",
+    "balcony"
+   ]
+  },
+  "z41acfcf900040d54": {
+   "name": "Long block (1972), Limmatstrasse, beyond Museum für Gestaltung",
+   "sources": [
+    "Street View user panoramas, Limmatstrasse between Limmatplatz and Museum für Gestaltung, Jul 2024 (looked at only)"
+   ],
+   "notes": "White concrete grid with continuous window bands, the ground floor on pilotis with a glazed front behind.",
+   "wall": {
+    "material": "concrete",
+    "colour": [
+     0.7,
+     0.7,
+     0.68
+    ]
+   },
+   "colours": {
+    "frame": [
+     0.4,
+     0.41,
+     0.42
+    ],
+    "shop": [
+     0.05,
+     0.05,
+     0.055
+    ]
+   },
+   "remove": [
+    "shutters",
+    "balcony",
+    "awning",
+    "cornice"
+   ],
+   "style": "modern",
+   "window": {
+    "component": "window_plain",
+    "size": [
+     1.5,
+     1.5
+    ],
+    "ribbon": true,
+    "pane": 1.5
+   }
+  },
+  "z65f0364eead80029": {
+   "name": "New housing block (2023), Limmatstrasse near Sihlquai (80029)",
+   "sources": [
+    "Street View, 25 Limmatstrasse, Sep 2024 (looked at only)"
+   ],
+   "notes": "Contemporary block: light grey precast concrete grid, large windows in dark grey frames set deep, recessed loggias on the upper floors, glazed shops on the ground floor.",
+   "style": "modern",
+   "wall": {
+    "material": "concrete",
+    "colour": [
+     0.6,
+     0.6,
+     0.57
+    ]
+   },
+   "colours": {
+    "frame": [
+     0.2,
+     0.21,
+     0.22
+    ],
+    "glass": [
+     0.05,
+     0.06,
+     0.07
+    ],
+    "shop": [
+     0.05,
+     0.05,
+     0.055
+    ]
+   },
+   "window": {
+    "component": "window_deep",
+    "size": [
+     2.0,
+     2.1
+    ]
+   },
+   "remove": [
+    "shutters",
+    "balcony",
+    "awning",
+    "cornice",
+    "band"
+   ]
+  },
+  "z65f0622b2055001c": {
+   "name": "New housing block (2023), Limmatstrasse near Sihlquai (5001c)",
+   "sources": [
+    "Street View, 25 Limmatstrasse, Sep 2024 (looked at only)"
+   ],
+   "notes": "Contemporary block: light grey precast concrete grid, large windows in dark grey frames set deep, recessed loggias on the upper floors, glazed shops on the ground floor.",
+   "style": "modern",
+   "wall": {
+    "material": "concrete",
+    "colour": [
+     0.6,
+     0.6,
+     0.57
+    ]
+   },
+   "colours": {
+    "frame": [
+     0.2,
+     0.21,
+     0.22
+    ],
+    "glass": [
+     0.05,
+     0.06,
+     0.07
+    ],
+    "shop": [
+     0.05,
+     0.05,
+     0.055
+    ]
+   },
+   "window": {
+    "component": "window_deep",
+    "size": [
+     2.0,
+     2.1
+    ]
+   },
+   "remove": [
+    "shutters",
+    "balcony",
+    "awning",
+    "cornice",
+    "band"
+   ]
+  },
+  "z65df4f61f2d5000a": {
+   "name": "New housing block (2020), Limmatstrasse near Sihlquai (5000a)",
+   "sources": [
+    "Street View, 25 Limmatstrasse, Sep 2024 (looked at only)"
+   ],
+   "notes": "Contemporary block: light grey precast concrete grid, large windows in dark grey frames set deep, recessed loggias on the upper floors, glazed shops on the ground floor.",
+   "style": "modern",
+   "wall": {
+    "material": "concrete",
+    "colour": [
+     0.6,
+     0.6,
+     0.57
+    ]
+   },
+   "colours": {
+    "frame": [
+     0.2,
+     0.21,
+     0.22
+    ],
+    "glass": [
+     0.05,
+     0.06,
+     0.07
+    ],
+    "shop": [
+     0.05,
+     0.05,
+     0.055
+    ]
+   },
+   "window": {
+    "component": "window_deep",
+    "size": [
+     2.0,
+     2.1
+    ]
+   },
+   "remove": [
+    "shutters",
+    "balcony",
+    "awning",
+    "cornice",
+    "band"
+   ]
+  },
+  "z65df4cfef2d50005": {
+   "name": "New housing block (2018), Limmatstrasse near Sihlquai",
+   "sources": [
+    "Street View, 25 Limmatstrasse, Sep 2024 (looked at only)"
+   ],
+   "notes": "Light grey-beige concrete front with staggered projecting box balconies in the same concrete, square windows with dark frames.",
+   "style": "modern",
+   "wall": {
+    "material": "concrete",
+    "colour": [
+     0.62,
+     0.6,
+     0.55
+    ]
+   },
+   "colours": {
+    "frame": [
+     0.2,
+     0.2,
+     0.2
+    ],
+    "glass": [
+     0.05,
+     0.06,
+     0.07
+    ]
+   },
+   "window": {
+    "component": "window_deep",
+    "size": [
+     1.6,
+     1.8
+    ]
+   },
+   "remove": [
+    "shutters",
+    "awning",
+    "cornice",
+    "band"
+   ]
+  },
+  "z41acfcf900040819": {
+   "name": "Office building (1992), Limmatstrasse at Sihlquai",
+   "sources": [
+    "Street View, 25 Limmatstrasse, Sep 2024 (looked at only)"
+   ],
+   "notes": "Office block with continuous bands of green-tinted glass between light grey spandrel bands, a planted roof terrace.",
+   "style": "modern",
+   "wall": {
+    "material": "panel",
+    "colour": [
+     0.62,
+     0.63,
+     0.62
+    ]
+   },
+   "colours": {
+    "frame": [
+     0.45,
+     0.47,
+     0.47
+    ],
+    "glass": [
+     0.04,
+     0.07,
+     0.06
+    ]
+   },
+   "window": {
+    "component": "window_plain",
+    "size": [
+     1.6,
+     1.6
+    ],
+    "ribbon": true,
+    "pane": 1.6
+   },
+   "remove": [
+    "shutters",
+    "balcony",
+    "awning",
+    "cornice"
+   ]
+  },
+  "z41ac39cc00001a68": {
+   "name": "Zürich Hauptbahnhof, north front on Museumstrasse",
+   "sources": [
+    "Street View, 2 Museumstrasse, Aug 2024 (looked at only)"
+   ],
+   "notes": "The station's north side: tall grey stone piers with two-storey glazed bays in dark steel frames between them, a deep cornice.",
+   "wall": {
+    "material": "stone",
+    "colour": [
+     0.4,
+     0.39,
+     0.36
+    ]
+   },
+   "colours": {
+    "frame": [
+     0.06,
+     0.06,
+     0.07
+    ],
+    "glass": [
+     0.05,
+     0.06,
+     0.07
+    ],
+    "trim": [
+     0.45,
+     0.44,
+     0.41
+    ]
+   },
+   "window": {
+    "component": "window_deep",
+    "size": [
+     3.4,
+     3.8
+    ],
+    "rows": "single",
+    "sill": 3.0
+   },
+   "remove": [
+    "shutters",
+    "balcony",
+    "awning",
+    "shopfront"
+   ]
+  },
+  "z45b11ba600005385": {
+   "name": "Office building (1943), Stampfenbachstrasse, east side (5385)",
+   "sources": [
+    "Street View, 48 Stampfenbachstrasse, Sep 2024 (looked at only)"
+   ],
+   "notes": "Light grey rendered office front, rows of windows with grey external blinds, a recessed ground floor glazed in green-grey.",
+   "style": "modern",
+   "wall": {
+    "material": "plaster",
+    "colour": [
+     0.56,
+     0.58,
+     0.58
+    ]
+   },
+   "colours": {
+    "frame": [
+     0.35,
+     0.37,
+     0.38
+    ],
+    "shop": [
+     0.06,
+     0.08,
+     0.08
+    ]
+   },
+   "window": {
+    "component": "window_plain",
+    "size": [
+     1.6,
+     1.5
+    ]
+   },
+   "remove": [
+    "shutters",
+    "balcony",
+    "awning",
+    "cornice"
+   ]
+  },
+  "z41af7b9b00000f8a": {
+   "name": "Office building (1929), Stampfenbachstrasse, east side (0f8a)",
+   "sources": [
+    "Street View, 48 Stampfenbachstrasse, Sep 2024 (looked at only)"
+   ],
+   "notes": "Light grey rendered office front, rows of windows with grey external blinds, a recessed ground floor glazed in green-grey.",
+   "style": "modern",
+   "wall": {
+    "material": "plaster",
+    "colour": [
+     0.56,
+     0.58,
+     0.58
+    ]
+   },
+   "colours": {
+    "frame": [
+     0.35,
+     0.37,
+     0.38
+    ],
+    "shop": [
+     0.06,
+     0.08,
+     0.08
+    ]
+   },
+   "window": {
+    "component": "window_plain",
+    "size": [
+     1.6,
+     1.5
+    ]
+   },
+   "remove": [
+    "shutters",
+    "balcony",
+    "awning",
+    "cornice"
+   ]
+  },
+  "z41af7b9b00000fa6": {
+   "name": "Commercial house (1919), Stampfenbachstrasse at Stampfenbachplatz (0fa6)",
+   "sources": [
+    "Street View, 48 Stampfenbachstrasse, Sep 2024 (looked at only)"
+   ],
+   "notes": "Salmon-orange plaster with white window surrounds, stacked balconies with black railings, a light stone ground floor with shop windows. The flight saw part of it in shadow.",
+   "wall": {
+    "material": "plaster",
+    "colour": [
+     0.66,
+     0.42,
+     0.3
+    ]
+   },
+   "colours": {
+    "trim": [
+     0.74,
+     0.72,
+     0.66
+    ],
+    "frame": [
+     0.75,
+     0.75,
+     0.73
+    ],
+    "rail": [
+     0.02,
+     0.02,
+     0.02
+    ],
+    "shop": [
+     0.05,
+     0.05,
+     0.055
+    ]
+   },
+   "base": {
+    "height": 4.2,
+    "colour": [
+     0.62,
+     0.6,
+     0.55
+    ]
+   },
+   "remove": [
+    "shutters",
+    "awning"
+   ]
+  },
+  "z41af7b9b00000fa8": {
+   "name": "Commercial house (1924), Stampfenbachstrasse at Stampfenbachplatz (0fa8)",
+   "sources": [
+    "Street View, 48 Stampfenbachstrasse, Sep 2024 (looked at only)"
+   ],
+   "notes": "Salmon-orange plaster with white window surrounds, stacked balconies with black railings, a light stone ground floor with shop windows. The flight saw part of it in shadow.",
+   "wall": {
+    "material": "plaster",
+    "colour": [
+     0.66,
+     0.42,
+     0.3
+    ]
+   },
+   "colours": {
+    "trim": [
+     0.74,
+     0.72,
+     0.66
+    ],
+    "frame": [
+     0.75,
+     0.75,
+     0.73
+    ],
+    "rail": [
+     0.02,
+     0.02,
+     0.02
+    ],
+    "shop": [
+     0.05,
+     0.05,
+     0.055
+    ]
+   },
+   "base": {
+    "height": 4.2,
+    "colour": [
+     0.62,
+     0.6,
+     0.55
+    ]
+   },
+   "remove": [
+    "shutters",
+    "awning"
+   ]
+  },
+  "z41af7b9b00000fa9": {
+   "name": "Commercial house (1924), Stampfenbachstrasse, west side",
+   "sources": [
+    "Street View, 63 Stampfenbachstrasse, Sep 2024 (looked at only)"
+   ],
+   "notes": "Grey-brown rough stone front with plain window openings, a shop on the ground floor.",
+   "wall": {
+    "material": "stone",
+    "colour": [
+     0.36,
+     0.34,
+     0.31
+    ]
+   },
+   "colours": {
+    "frame": [
+     0.7,
+     0.7,
+     0.68
+    ],
+    "trim": [
+     0.45,
+     0.43,
+     0.4
+    ]
+   },
+   "remove": [
+    "shutters",
+    "awning",
+    "balcony"
+   ]
+  },
+  "z41af7b9b00000faa": {
+   "name": "Commercial and apartment house (1912), Stampfenbachstrasse, west side (0faa)",
+   "sources": [
+    "Street View, 63 Stampfenbachstrasse, Sep 2024 (looked at only)"
+   ],
+   "notes": "Row of early 20th-century houses: greyish-beige render with plain window surrounds, mansards with dormers, shops on the ground floor.",
+   "wall": {
+    "material": "plaster",
+    "colour": [
+     0.56,
+     0.54,
+     0.48
+    ]
+   },
+   "colours": {
+    "frame": [
+     0.7,
+     0.7,
+     0.68
+    ],
+    "trim": [
+     0.6,
+     0.58,
+     0.53
+    ],
+    "shop": [
+     0.05,
+     0.05,
+     0.055
+    ]
+   },
+   "remove": [
+    "shutters",
+    "awning"
+   ]
+  },
+  "z41af7b9b00000fab": {
+   "name": "Commercial and apartment house (1912), Stampfenbachstrasse, west side (0fab)",
+   "sources": [
+    "Street View, 63 Stampfenbachstrasse, Sep 2024 (looked at only)"
+   ],
+   "notes": "Row of early 20th-century houses: greyish-beige render with plain window surrounds, mansards with dormers, shops on the ground floor.",
+   "wall": {
+    "material": "plaster",
+    "colour": [
+     0.6,
+     0.59,
+     0.54
+    ]
+   },
+   "colours": {
+    "frame": [
+     0.7,
+     0.7,
+     0.68
+    ],
+    "trim": [
+     0.6,
+     0.58,
+     0.53
+    ],
+    "shop": [
+     0.05,
+     0.05,
+     0.055
+    ]
+   },
+   "remove": [
+    "shutters",
+    "awning"
+   ]
+  },
+  "z41af7b9b00000fac": {
+   "name": "Commercial and apartment house (1912), Stampfenbachstrasse, west side (0fac)",
+   "sources": [
+    "Street View, 63 Stampfenbachstrasse, Sep 2024 (looked at only)"
+   ],
+   "notes": "Row of early 20th-century houses: greyish-beige render with plain window surrounds, mansards with dormers, shops on the ground floor.",
+   "wall": {
+    "material": "plaster",
+    "colour": [
+     0.54,
+     0.52,
+     0.46
+    ]
+   },
+   "colours": {
+    "frame": [
+     0.7,
+     0.7,
+     0.68
+    ],
+    "trim": [
+     0.6,
+     0.58,
+     0.53
+    ],
+    "shop": [
+     0.05,
+     0.05,
+     0.055
+    ]
+   },
+   "remove": [
+    "shutters",
+    "awning"
+   ]
+  },
+  "z646ca7a3e351005e": {
+   "name": "Hotel building (2022), Stampfenbachstrasse 60",
+   "sources": [
+    "Street View, 63 Stampfenbachstrasse, Sep 2024 (looked at only)"
+   ],
+   "notes": "Hotel block of 2022: light beige precast panels in a regular grid, deep windows with grey louvred panels beside them, a glazed entrance under a projecting canopy.",
+   "style": "modern",
+   "wall": {
+    "material": "concrete",
+    "colour": [
+     0.68,
+     0.64,
+     0.56
+    ]
+   },
+   "colours": {
+    "frame": [
+     0.3,
+     0.3,
+     0.3
+    ],
+    "glass": [
+     0.05,
+     0.06,
+     0.07
+    ],
+    "shop": [
+     0.05,
+     0.05,
+     0.055
+    ]
+   },
+   "window": {
+    "component": "window_deep",
+    "size": [
+     1.6,
+     2.0
+    ]
+   },
+   "remove": [
+    "shutters",
+    "balcony",
+    "awning",
+    "cornice",
+    "band"
+   ]
+  },
+  "z41af7b9b00000e6e": {
+   "name": "Apartment and shop block (1947), Stampfenbachstrasse, east side (0e6e)",
+   "sources": [
+    "Street View, 155 Stampfenbachstrasse, Sep 2024 (looked at only)"
+   ],
+   "notes": "Postwar block: light grey-white plaster, continuous balcony bands with light parapets, grey window frames, shops behind a row of pillars on the ground floor.",
+   "style": "postwar",
+   "wall": {
+    "material": "plaster",
+    "colour": [
+     0.72,
+     0.72,
+     0.7
+    ]
+   },
+   "colours": {
+    "frame": [
+     0.4,
+     0.41,
+     0.42
+    ],
+    "trim": [
+     0.7,
+     0.7,
+     0.68
+    ],
+    "shop": [
+     0.05,
+     0.05,
+     0.055
+    ]
+   },
+   "remove": [
+    "shutters",
+    "awning"
+   ]
+  },
+  "z41af7b9b00000e6f": {
+   "name": "Apartment and shop block (1947), Stampfenbachstrasse, east side (0e6f)",
+   "sources": [
+    "Street View, 155 Stampfenbachstrasse, Sep 2024 (looked at only)"
+   ],
+   "notes": "Postwar block: light grey-white plaster, continuous balcony bands with light parapets, grey window frames, shops behind a row of pillars on the ground floor.",
+   "style": "postwar",
+   "wall": {
+    "material": "plaster",
+    "colour": [
+     0.72,
+     0.72,
+     0.7
+    ]
+   },
+   "colours": {
+    "frame": [
+     0.4,
+     0.41,
+     0.42
+    ],
+    "trim": [
+     0.7,
+     0.7,
+     0.68
+    ],
+    "shop": [
+     0.05,
+     0.05,
+     0.055
+    ]
+   },
+   "remove": [
+    "shutters",
+    "awning"
+   ]
+  },
+  "z41af7b9b00000e79": {
+   "name": "Apartment house (1912), Stampfenbachstrasse, west side",
+   "sources": [
+    "Street View, 155 Stampfenbachstrasse, Sep 2024 (looked at only)"
+   ],
+   "notes": "Salmon-orange plaster above a grey stone ground floor, balconies with black railings, white window frames.",
+   "wall": {
+    "material": "plaster",
+    "colour": [
+     0.64,
+     0.4,
+     0.28
+    ]
+   },
+   "colours": {
+    "frame": [
+     0.74,
+     0.74,
+     0.72
+    ],
+    "trim": [
+     0.66,
+     0.62,
+     0.55
+    ],
+    "rail": [
+     0.02,
+     0.02,
+     0.02
+    ]
+   },
+   "base": {
+    "height": 4.0,
+    "colour": [
+     0.42,
+     0.41,
+     0.38
+    ]
+   },
+   "remove": [
+    "shutters",
+    "awning"
+   ]
+  },
+  "z41af7b9b00000e78": {
+   "name": "Apartment house (1909), Stampfenbachstrasse, west side",
+   "sources": [
+    "Street View, 155 Stampfenbachstrasse, Sep 2024 (looked at only)"
+   ],
+   "notes": "Grey rock-faced sandstone front with projecting bay windows, smooth stone window surrounds, arched openings on the ground floor.",
+   "wall": {
+    "material": "stone",
+    "colour": [
+     0.42,
+     0.41,
+     0.38
+    ]
+   },
+   "colours": {
+    "frame": [
+     0.74,
+     0.74,
+     0.72
+    ],
+    "trim": [
+     0.55,
+     0.54,
+     0.5
+    ]
+   },
+   "remove": [
+    "shutters",
+    "awning"
+   ]
+  },
+  "z41af7b9b00000ea4": {
+   "name": "Curved apartment block (1930), Schaffhauserstrasse, east side (0ea4)",
+   "sources": [
+    "Street View, 40 Schaffhauserstrasse, Sep 2024 (looked at only)"
+   ],
+   "notes": "Interwar block on a curve of the street: salmon-orange plaster, rows of plain windows in grey frames with roller blinds, thin horizontal bands, a stair up to the entrance from the pavement.",
+   "style": "modern",
+   "wall": {
+    "material": "plaster",
+    "colour": [
+     0.62,
+     0.33,
+     0.21
+    ]
+   },
+   "colours": {
+    "frame": [
+     0.45,
+     0.45,
+     0.43
+    ],
+    "trim": [
+     0.56,
+     0.32,
+     0.22
+    ]
+   },
+   "window": {
+    "component": "window_plain",
+    "size": [
+     1.3,
+     1.4
+    ]
+   },
+   "remove": [
+    "shutters",
+    "balcony",
+    "awning",
+    "cornice"
+   ]
+  },
+  "z41af7b9b00000ea5": {
+   "name": "Curved apartment block (1930), Schaffhauserstrasse, east side (0ea5)",
+   "sources": [
+    "Street View, 40 Schaffhauserstrasse, Sep 2024 (looked at only)"
+   ],
+   "notes": "Interwar block on a curve of the street: salmon-orange plaster, rows of plain windows in grey frames with roller blinds, thin horizontal bands, a stair up to the entrance from the pavement.",
+   "style": "modern",
+   "wall": {
+    "material": "plaster",
+    "colour": [
+     0.62,
+     0.33,
+     0.21
+    ]
+   },
+   "colours": {
+    "frame": [
+     0.45,
+     0.45,
+     0.43
+    ],
+    "trim": [
+     0.56,
+     0.32,
+     0.22
+    ]
+   },
+   "window": {
+    "component": "window_plain",
+    "size": [
+     1.3,
+     1.4
+    ]
+   },
+   "remove": [
+    "shutters",
+    "balcony",
+    "awning",
+    "cornice"
+   ]
+  },
+  "z41af7b9b00000ea6": {
+   "name": "Curved apartment block (1930), Schaffhauserstrasse, east side (0ea6)",
+   "sources": [
+    "Street View, 40 Schaffhauserstrasse, Sep 2024 (looked at only)"
+   ],
+   "notes": "Interwar block on a curve of the street: salmon-orange plaster, rows of plain windows in grey frames with roller blinds, thin horizontal bands, a stair up to the entrance from the pavement.",
+   "style": "modern",
+   "wall": {
+    "material": "plaster",
+    "colour": [
+     0.62,
+     0.33,
+     0.21
+    ]
+   },
+   "colours": {
+    "frame": [
+     0.45,
+     0.45,
+     0.43
+    ],
+    "trim": [
+     0.56,
+     0.32,
+     0.22
+    ]
+   },
+   "window": {
+    "component": "window_plain",
+    "size": [
+     1.3,
+     1.4
+    ]
+   },
+   "remove": [
+    "shutters",
+    "balcony",
+    "awning",
+    "cornice"
+   ]
+  },
+  "z41af7b9b00000ef0": {
+   "name": "Apartment block (1941), Schaffhauserstrasse, west side (0ef0)",
+   "sources": [
+    "Street View, 40 Schaffhauserstrasse, Sep 2024 (looked at only)"
+   ],
+   "notes": "Ochre-orange plaster, rounded corner balconies with solid parapets in the same colour, regular windows in white frames with roller blinds.",
+   "style": "modern",
+   "wall": {
+    "material": "plaster",
+    "colour": [
+     0.66,
+     0.42,
+     0.22
+    ]
+   },
+   "colours": {
+    "frame": [
+     0.74,
+     0.74,
+     0.72
+    ],
+    "trim": [
+     0.62,
+     0.4,
+     0.22
+    ]
+   },
+   "window": {
+    "component": "window_plain",
+    "size": [
+     1.2,
+     1.4
+    ]
+   },
+   "remove": [
+    "shutters",
+    "awning",
+    "cornice"
+   ]
+  },
+  "z41af7b9b00000ef1": {
+   "name": "Apartment block (1941), Schaffhauserstrasse, west side (0ef1)",
+   "sources": [
+    "Street View, 40 Schaffhauserstrasse, Sep 2024 (looked at only)"
+   ],
+   "notes": "Ochre-orange plaster, rounded corner balconies with solid parapets in the same colour, regular windows in white frames with roller blinds.",
+   "style": "modern",
+   "wall": {
+    "material": "plaster",
+    "colour": [
+     0.66,
+     0.42,
+     0.22
+    ]
+   },
+   "colours": {
+    "frame": [
+     0.74,
+     0.74,
+     0.72
+    ],
+    "trim": [
+     0.62,
+     0.4,
+     0.22
+    ]
+   },
+   "window": {
+    "component": "window_plain",
+    "size": [
+     1.2,
+     1.4
+    ]
+   },
+   "remove": [
+    "shutters",
+    "awning",
+    "cornice"
+   ]
+  },
+  "z45b11ba500005368": {
+   "name": "Post office block (1957), Schaffhauserplatz",
+   "sources": [
+    "Street View, 5 Hofwiesenstrasse at Schaffhauserplatz, Aug 2024 (looked at only)"
+   ],
+   "notes": "Postwar block with the post office on the ground floor: grey-beige concrete front, rows of windows in grey frames with external blinds, a glazed ground floor.",
+   "style": "postwar",
+   "wall": {
+    "material": "concrete",
+    "colour": [
+     0.52,
+     0.5,
+     0.45
+    ]
+   },
+   "colours": {
+    "frame": [
+     0.38,
+     0.38,
+     0.38
+    ],
+    "shop": [
+     0.05,
+     0.05,
+     0.055
+    ]
+   },
+   "window": {
+    "component": "window_plain",
+    "size": [
+     1.5,
+     1.4
+    ]
+   },
+   "remove": [
+    "shutters",
+    "balcony",
+    "awning",
+    "cornice"
+   ]
+  },
+  "z45b11ba500005372": {
+   "name": "Shop pavilion (1957), Schaffhauserplatz",
+   "sources": [
+    "Street View, 5 Hofwiesenstrasse at Schaffhauserplatz, Aug 2024 (looked at only)"
+   ],
+   "notes": "One-storey shop beside the post office block: white render above a long glazed shop front.",
+   "style": "postwar",
+   "wall": {
+    "material": "plaster",
+    "colour": [
+     0.72,
+     0.72,
+     0.7
+    ]
+   },
+   "colours": {
+    "shop": [
+     0.05,
+     0.05,
+     0.055
+    ]
+   },
+   "remove": [
+    "shutters",
+    "balcony",
+    "cornice"
+   ]
+  },
+  "z41af7b9b00000f4f": {
+   "name": "Apartment house (1937), Hofwiesenstrasse at Schaffhauserplatz",
+   "sources": [
+    "Street View, 5 Hofwiesenstrasse at Schaffhauserplatz, Aug 2024 (looked at only)"
+   ],
+   "notes": "Pale grey-green plaster above a grey ground floor with shop windows, plain windows in light frames.",
+   "wall": {
+    "material": "plaster",
+    "colour": [
+     0.6,
+     0.62,
+     0.55
+    ]
+   },
+   "colours": {
+    "frame": [
+     0.74,
+     0.74,
+     0.72
+    ],
+    "trim": [
+     0.6,
+     0.6,
+     0.56
+    ]
+   },
+   "base": {
+    "height": 3.8,
+    "colour": [
+     0.42,
+     0.42,
+     0.4
+    ]
+   },
+   "remove": [
+    "shutters",
+    "awning",
+    "balcony"
+   ]
+  },
+  "z41af7b9b000018ec": {
+   "name": "Apartment house (1937), Hofwiesenstrasse, north of Schaffhauserplatz",
+   "sources": [
+    "Street View, 5 Hofwiesenstrasse at Schaffhauserplatz, Aug 2024 (looked at only)"
+   ],
+   "notes": "White plaster with red louvred shutters, small balconies on the corner.",
+   "wall": {
+    "material": "plaster",
+    "colour": [
+     0.72,
+     0.72,
+     0.69
+    ]
+   },
+   "colours": {
+    "shutter": [
+     0.4,
+     0.05,
+     0.04
+    ],
+    "frame": [
+     0.74,
+     0.74,
+     0.72
+    ]
+   },
+   "remove": [
+    "awning"
+   ]
+  },
+  "z41acfcf900040d3b": {
+   "name": "Corner house (1879), Limmatstrasse 1 at Sihlquai (040d3b)",
+   "sources": [
+    "Street View, 1 Limmatstrasse, Sep 2024 (looked at only)"
+   ],
+   "notes": "Hotel in a corner house of the 1880s: light grey plaster, dark blue louvred shutters, white frames; the ground floor in sand-coloured render with tall arched café windows.",
+   "wall": {
+    "material": "plaster",
+    "colour": [
+     0.66,
+     0.67,
+     0.66
+    ]
+   },
+   "colours": {
+    "shutter": [
+     0.1,
+     0.14,
+     0.32
+    ],
+    "frame": [
+     0.74,
+     0.74,
+     0.72
+    ],
+    "trim": [
+     0.62,
+     0.62,
+     0.6
+    ]
+   },
+   "base": {
+    "height": 4.2,
+    "colour": [
+     0.6,
+     0.55,
+     0.45
+    ]
+   },
+   "remove": [
+    "awning",
+    "balcony"
+   ]
+  },
+  "z41acfcf900040815": {
+   "name": "Corner house (1882), Limmatstrasse 1 at Sihlquai (040815)",
+   "sources": [
+    "Street View, 1 Limmatstrasse, Sep 2024 (looked at only)"
+   ],
+   "notes": "Hotel in a corner house of the 1880s: light grey plaster, dark blue louvred shutters, white frames; the ground floor in sand-coloured render with tall arched café windows.",
+   "wall": {
+    "material": "plaster",
+    "colour": [
+     0.66,
+     0.67,
+     0.66
+    ]
+   },
+   "colours": {
+    "shutter": [
+     0.1,
+     0.14,
+     0.32
+    ],
+    "frame": [
+     0.74,
+     0.74,
+     0.72
+    ],
+    "trim": [
+     0.62,
+     0.62,
+     0.6
+    ]
+   },
+   "base": {
+    "height": 4.2,
+    "colour": [
+     0.6,
+     0.55,
+     0.45
+    ]
+   },
+   "remove": [
+    "awning",
+    "balcony"
+   ]
+  },
+  "z41af7b9b00000de7": {
+   "name": "Corner house (1888), Stampfenbachstrasse at Laurenzgasse",
+   "sources": [
+    "Street View, 128 Stampfenbachstrasse, Sep 2024 (looked at only)"
+   ],
+   "notes": "Cream plaster with dark red-brown window frames and plain surrounds, a shop on the ground floor; the neighbour to the south was under scaffolding in 2024.",
+   "wall": {
+    "material": "plaster",
+    "colour": [
+     0.72,
+     0.69,
+     0.6
+    ]
+   },
+   "colours": {
+    "frame": [
+     0.3,
+     0.12,
+     0.08
+    ],
+    "trim": [
+     0.66,
+     0.63,
+     0.55
+    ]
+   },
+   "remove": [
+    "shutters",
+    "awning",
+    "balcony"
+   ]
+  },
+  "z45b11ba30000532e": {
+   "name": "Apartment and shop block (1954), Stampfenbachstrasse at Kronenstrasse, east side (532e)",
+   "sources": [
+    "Street View, Stampfenbachstrasse at Kronenstrasse, Aug 2024 (looked at only)"
+   ],
+   "notes": "Postwar block: white plaster, cantilevered balconies with light parapets, grey window frames, shops behind a band of glazing on the ground floor.",
+   "style": "postwar",
+   "wall": {
+    "material": "plaster",
+    "colour": [
+     0.74,
+     0.74,
+     0.72
+    ]
+   },
+   "colours": {
+    "frame": [
+     0.42,
+     0.43,
+     0.44
+    ],
+    "trim": [
+     0.72,
+     0.72,
+     0.7
+    ],
+    "shop": [
+     0.05,
+     0.05,
+     0.055
+    ]
+   },
+   "remove": [
+    "shutters",
+    "awning"
+   ]
+  },
+  "z45b11ba30000532f": {
+   "name": "Apartment and shop block (1954), Stampfenbachstrasse at Kronenstrasse, east side (532f)",
+   "sources": [
+    "Street View, Stampfenbachstrasse at Kronenstrasse, Aug 2024 (looked at only)"
+   ],
+   "notes": "Postwar block: white plaster, cantilevered balconies with light parapets, grey window frames, shops behind a band of glazing on the ground floor.",
+   "style": "postwar",
+   "wall": {
+    "material": "plaster",
+    "colour": [
+     0.74,
+     0.74,
+     0.72
+    ]
+   },
+   "colours": {
+    "frame": [
+     0.42,
+     0.43,
+     0.44
+    ],
+    "trim": [
+     0.72,
+     0.72,
+     0.7
+    ],
+    "shop": [
+     0.05,
+     0.05,
+     0.055
+    ]
+   },
+   "remove": [
+    "shutters",
+    "awning"
+   ]
+  },
+  "z41af7b9b00000e7c": {
+   "name": "Apartment house (1909), Stampfenbachstrasse at Kronenstrasse, west side (0e7c)",
+   "sources": [
+    "Street View, Stampfenbachstrasse at Kronenstrasse, Aug 2024 (looked at only)"
+   ],
+   "notes": "Pale green plaster above two floors of grey rubble stone, iron balconies in the middle bays, bay windows on the sides, a restaurant on the ground floor.",
+   "wall": {
+    "material": "plaster",
+    "colour": [
+     0.6,
+     0.64,
+     0.55
+    ]
+   },
+   "colours": {
+    "frame": [
+     0.74,
+     0.74,
+     0.72
+    ],
+    "trim": [
+     0.62,
+     0.64,
+     0.58
+    ],
+    "rail": [
+     0.02,
+     0.02,
+     0.02
+    ]
+   },
+   "base": {
+    "height": 7.0,
+    "colour": [
+     0.42,
+     0.42,
+     0.4
+    ]
+   },
+   "remove": [
+    "shutters"
+   ]
+  },
+  "z41af7b9b00000e7e": {
+   "name": "Apartment house (1910), Stampfenbachstrasse at Kronenstrasse, west side (0e7e)",
+   "sources": [
+    "Street View, Stampfenbachstrasse at Kronenstrasse, Aug 2024 (looked at only)"
+   ],
+   "notes": "Pale green plaster above two floors of grey rubble stone, iron balconies in the middle bays, bay windows on the sides, a restaurant on the ground floor.",
+   "wall": {
+    "material": "plaster",
+    "colour": [
+     0.6,
+     0.64,
+     0.55
+    ]
+   },
+   "colours": {
+    "frame": [
+     0.74,
+     0.74,
+     0.72
+    ],
+    "trim": [
+     0.62,
+     0.64,
+     0.58
+    ],
+    "rail": [
+     0.02,
+     0.02,
+     0.02
+    ]
+   },
+   "base": {
+    "height": 7.0,
+    "colour": [
+     0.42,
+     0.42,
+     0.4
+    ]
+   },
+   "remove": [
+    "shutters"
+   ]
+  },
+  "z41af7b9b00000ec3": {
+   "name": "Rounded corner block (1931), Schaffhauserplatz, west side",
+   "sources": [
+    "Street View, 10 Schaffhauserplatz, Sep 2024 (looked at only)",
+    "Stadt Zürich 3D mesh 2025 flight photos (CC0), review sheet"
+   ],
+   "notes": "Interwar block on a rounded corner of the square: dark grey-brown render, regular windows in white frames, balconies on the curve, a mansard storey. Flight photos: Grey front in deep shadow with four wide openings per floor (a window column on the left, then three large window/loggia bays), not ten narrow columns. Shop fronts between piers at street level.",
+   "style": "modern",
+   "wall": {
+    "material": "plaster",
+    "colour": [
+     0.4,
+     0.37,
+     0.33
+    ]
+   },
+   "colours": {
+    "frame": [
+     0.74,
+     0.74,
+     0.72
+    ],
+    "trim": [
+     0.45,
+     0.42,
+     0.38
+    ],
+    "rail": [
+     0.02,
+     0.02,
+     0.02
+    ]
+   },
+   "window": {
+    "component": "window_plain",
+    "size": [
+     1.2,
+     1.4
+    ]
+   },
+   "remove": [
+    "shutters",
+    "awning"
+   ],
+   "street_columns": [
+    0.1,
+    0.36,
+    0.61,
+    0.87
+   ],
+   "street_window": [
+    2.0,
+    1.7
+   ]
+  },
+  "z41ac39cc0000189a": {
+   "name": "House with restaurant (1894), on the tram route",
+   "sources": [
+    "Stadt Zürich 3D mesh 2025 flight photos (CC0), review sheet"
+   ],
+   "notes": "Off-white plaster, two storeys, only two window axes: upper floor has two wide four-light band windows, lower floor two narrower arched-head windows on the same axes; lettering on the wall at left. The game draws 2+3 narrow columns and its rows sit about half a storey too high.",
+   "street_columns": [
+    0.29,
+    0.69
+   ],
+   "street_window": [
+    1.8,
+    1.4
+   ]
+  },
+  "z41ac39cc00001f8a": {
+   "name": "Commercial block (1934), on the tram route",
+   "sources": [
+    "Stadt Zürich 3D mesh 2025 flight photos (CC0), review sheet"
+   ],
+   "notes": "Beige-grey plaster, 14 identical wide four-light windows per floor on a strictly even grid, three upper floors only (the game draws a fourth row on the blank wall strip above the shops), light roller blinds, no shutters. Ground floor is seven full-width glazed shop bays between concrete piers, which the game does not draw.",
+   "street_columns": [
+    0.035,
+    0.107,
+    0.18,
+    0.251,
+    0.323,
+    0.394,
+    0.466,
+    0.538,
+    0.61,
+    0.682,
+    0.754,
+    0.825,
+    0.897,
+    0.969
+   ],
+   "street_window": [
+    2.7,
+    1.45
+   ]
+  },
+  "z41ac39cc00001f8b": {
+   "name": "Commercial block (1934), on the tram route",
+   "sources": [
+    "Stadt Zürich 3D mesh 2025 flight photos (CC0), review sheet"
+   ],
+   "notes": "Plaster wall with a regular grid of 12 wide four-light windows per floor on four upper floors, separated by slim piers, some with yellowish blinds; no shutters. The game draws only about 8 narrow, irregularly placed columns. Twelve ground-floor openings match the game's shop fronts. Wall is in shadow, colour not judged.",
+   "street_columns": [
+    0.042,
+    0.123,
+    0.206,
+    0.288,
+    0.369,
+    0.451,
+    0.534,
+    0.614,
+    0.697,
+    0.777,
+    0.861,
+    0.943
+   ],
+   "street_window": [
+    2.7,
+    1.5
+   ]
+  },
+  "z41acfcf900040cb3": {
+   "name": "Apartment house (1926), on the tram route",
+   "sources": [
+    "Stadt Zürich 3D mesh 2025 flight photos (CC0), review sheet"
+   ],
+   "notes": "Grey-brown plaster front with four evenly spaced single window axes on every upper floor (lower left hidden by a tree); the game builds only one column. Shop window with door at ground floor right; ground floor left is occluded.",
+   "street_columns": [
+    0.17,
+    0.39,
+    0.61,
+    0.83
+   ],
+   "street_window": [
+    1.2,
+    1.7
+   ]
+  },
+  "z41acfcf900040cc0": {
+   "name": "Apartment house (1881), on the tram route",
+   "sources": [
+    "Stadt Zürich 3D mesh 2025 flight photos (CC0), review sheet"
+   ],
+   "notes": "Three window axes per floor, each window flanked by dark open shutters (window plus shutters reads about 2.2 m wide), light plaster with pilaster strips between the axes; one small balcony or flower box under the middle window of the first floor. The game draws six columns. Ground floor left shows an ordinary window with a sill rather than a shop front, the rest is hidden.",
+   "street_columns": [
+    0.18,
+    0.52,
+    0.86
+   ],
+   "street_window": [
+    1.1,
+    1.8
+   ]
+  },
+  "z41af7b9b00000d8c": {
+   "name": "Town house (1863), on the tram route",
+   "sources": [
+    "Stadt Zürich 3D mesh 2025 flight photos (CC0), review sheet"
+   ],
+   "notes": "Plain plaster front in shadow with three window axes on four levels, the outer two axes reading as coupled (two-light) windows; the lowest level is a raised ground floor with the same windows, not shop fronts. A small canopy sits over the middle of the ground floor; no balconies are visible. The game puts its left column at the wall edge and adds balconies, shop fronts and awnings.",
+   "street_columns": [
+    0.23,
+    0.5,
+    0.77
+   ],
+   "street_window": [
+    1.3,
+    1.6
+   ],
+   "remove": [
+    "balcony",
+    "shopfront",
+    "awning"
+   ]
+  },
+  "z41af7b9b00000d92": {
+   "name": "Apartment and office house (1993), on the tram route",
+   "sources": [
+    "Stadt Zürich 3D mesh 2025 flight photos (CC0), review sheet"
+   ],
+   "notes": "Smooth white plaster, four upper floors with just two wide three-light windows per floor (several with light blinds down), no shutters or balconies; ground floor has five evenly spaced openings. The game draws four small columns shifted to the right and about half a window too low.",
+   "street_columns": [
+    0.26,
+    0.63
+   ],
+   "street_window": [
+    2.4,
+    1.5
+   ]
+  },
+  "z41af7b9b00000daa": {
+   "name": "Office building (1968), on the tram route",
+   "sources": [
+    "Stadt Zürich 3D mesh 2025 flight photos (CC0), review sheet"
+   ],
+   "notes": "Ribbon-window office: four upper floors of continuous glazing bands separated by white spandrel bands with a dark shadow strip, mullions on a roughly 3.5 m module (one wide pane plus one narrow pane per module). The game draws three rows of eleven small punched windows instead. Ground floor is hidden by trees.",
+   "wall": {
+    "material": "panel",
+    "colour": [
+     0.72,
+     0.72,
+     0.7
+    ]
+   },
+   "street_columns": [
+    0.065,
+    0.161,
+    0.257,
+    0.355,
+    0.451,
+    0.549,
+    0.645,
+    0.743,
+    0.838,
+    0.936
+   ],
+   "street_window": [
+    3.2,
+    1.8
+   ]
+  },
+  "z41af7b9b00000dde": {
+   "name": "Apartment house (1881), on the tram route",
+   "sources": [
+    "Stadt Zürich 3D mesh 2025 flight photos (CC0), review sheet"
+   ],
+   "notes": "Plain plaster front in deep shadow with three evenly spaced single window axes on every floor; the same windows continue on the lowest full storey, where the game draws two large shop fronts. The game has only one window column, at the right.",
+   "street_columns": [
+    0.17,
+    0.5,
+    0.81
+   ],
+   "street_window": [
+    1.0,
+    1.6
+   ],
+   "remove": [
+    "shopfront",
+    "awning"
+   ]
+  },
+  "z41af7b9b00000def": {
+   "name": "Apartment house (1965), on the tram route",
+   "sources": [
+    "Stadt Zürich 3D mesh 2025 flight photos (CC0), review sheet"
+   ],
+   "notes": "Plain grey front in shadow with two wide multi-light window bands per floor (left one near the edge, right one right of centre); the game builds a single narrow column at the far left.",
+   "street_columns": [
+    0.18,
+    0.67
+   ],
+   "street_window": [
+    2.8,
+    1.2
+   ]
+  },
+  "z41af7b9b00000df5": {
+   "name": "Apartment house (1911), on the tram route",
+   "sources": [
+    "Stadt Zürich 3D mesh 2025 flight photos (CC0), review sheet"
+   ],
+   "notes": "Three tall window axes per floor with moulded surrounds and panels above the windows; the top floor has blue-green shutters. Ground floor has three arched openings on the same axes. The game draws no windows, only four columns of white balcony boxes in positions that do not match; no balconies are visible in the photo.",
+   "street_columns": [
+    0.22,
+    0.5,
+    0.775
+   ],
+   "street_window": [
+    1.4,
+    2.0
+   ],
+   "remove": [
+    "balcony"
+   ]
+  },
+  "z41af7b9b00000e05": {
+   "name": "Town house (1878), on the tram route",
+   "sources": [
+    "Stadt Zürich 3D mesh 2025 flight photos (CC0), review sheet"
+   ],
+   "notes": "Three wide window axes per floor separated by narrow piers, the middle window of the first floor with an arched head, and a string course below the first floor; the ground floor has three large openings on the same axes. The game draws only two narrow columns, sitting on the piers between the real windows.",
+   "street_columns": [
+    0.22,
+    0.54,
+    0.86
+   ],
+   "street_window": [
+    1.8,
+    2.0
+   ]
+  },
+  "z41af7b9b00000e16": {
+   "name": "Apartment house (1912), on the tram route",
+   "sources": [
+    "Stadt Zürich 3D mesh 2025 flight photos (CC0), review sheet"
+   ],
+   "notes": "Ochre plaster Jugendstil front with two bays of triple windows (grouped 3+3, plain wall strip between them), not seven even columns; the right fifth of the wall is a stack of balconies/loggias. Shops with awnings at street level.",
+   "wall": {
+    "material": "plaster",
+    "colour": [
+     0.62,
+     0.46,
+     0.18
+    ]
+   },
+   "colours": {
+    "trim": [
+     0.6,
+     0.52,
+     0.36
+    ]
+   },
+   "street_columns": [
+    0.14,
+    0.23,
+    0.32,
+    0.53,
+    0.62,
+    0.71
+   ],
+   "street_window": [
+    0.9,
+    1.6
+   ]
+  },
+  "z41af7b9b00000e75": {
+   "name": "Apartment house (1911), on the tram route",
+   "sources": [
+    "Stadt Zürich 3D mesh 2025 flight photos (CC0), review sheet"
+   ],
+   "notes": "White plaster, three window columns with pale lilac-grey shutters; the left column sits in a projecting bay (distorted in the mesh). The game draws a balcony stack on the middle column and no windows at all: the real middle and right columns are plain shuttered windows. Shops with teal awnings at street level.",
+   "wall": {
+    "material": "plaster",
+    "colour": [
+     0.72,
+     0.72,
+     0.72
+    ]
+   },
+   "colours": {
+    "shutter": [
+     0.5,
+     0.52,
+     0.62
+    ],
+    "frame": [
+     0.75,
+     0.75,
+     0.75
+    ]
+   },
+   "street_columns": [
+    0.2,
+    0.59,
+    0.89
+   ],
+   "street_window": [
+    1.1,
+    1.5
+   ],
+   "remove": [
+    "balcony"
+   ]
+  },
+  "z41af7b9b00000e77": {
+   "name": "Apartment house (1911), on the tram route",
+   "sources": [
+    "Stadt Zürich 3D mesh 2025 flight photos (CC0), review sheet"
+   ],
+   "notes": "Narrow dark grey-brown front with two window columns, bright red shutters/blinds and white window surrounds. The game draws a balcony stack on the right column and no windows; the right column is plain windows (any balcony is on the left column, where the mesh is torn).",
+   "wall": {
+    "material": "plaster",
+    "colour": [
+     0.24,
+     0.22,
+     0.22
+    ]
+   },
+   "colours": {
+    "shutter": [
+     0.55,
+     0.08,
+     0.08
+    ],
+    "frame": [
+     0.75,
+     0.75,
+     0.75
+    ],
+    "trim": [
+     0.72,
+     0.72,
+     0.7
+    ]
+   },
+   "street_columns": [
+    0.27,
+    0.71
+   ],
+   "street_window": [
+    1.1,
+    1.5
+   ]
+  },
+  "z41af7b9b00000e97": {
+   "name": "Block (1900), on the tram route",
+   "sources": [
+    "Stadt Zürich 3D mesh 2025 flight photos (CC0), review sheet"
+   ],
+   "notes": "Pale pinkish-grey masonry front with four columns of wide, low windows on every floor including the ground floor (a hedge hides the base). Window columns are right; the game's shop fronts and door bay replace what is really a fourth row of the same windows.",
+   "remove": [
+    "shopfront",
+    "awning"
+   ]
+  },
+  "z41af7b9b00000eb4": {
+   "name": "Apartment house (1903), on the tram route",
+   "sources": [
+    "Stadt Zürich 3D mesh 2025 flight photos (CC0), review sheet"
+   ],
+   "notes": "Light grey-white plaster, symmetrical: one window column near each edge and a central pair of balcony doors behind a stack of balconies. The game misses the right-hand column entirely and draws three windows in the centre instead of two (and no balconies there).",
+   "street_columns": [
+    0.14,
+    0.45,
+    0.54,
+    0.86
+   ],
+   "street_window": [
+    1.0,
+    1.6
+   ]
+  },
+  "z41af7b9b00000eb6": {
+   "name": "Apartment house (1903), on the tram route",
+   "sources": [
+    "Stadt Zürich 3D mesh 2025 flight photos (CC0), review sheet"
+   ],
+   "notes": "Cream-white plaster with five evenly spaced, narrow window columns (clear on the top floor); wide balconies cover the three middle columns on the floors below. The game draws eight columns in a 5+3 grouping.",
+   "street_columns": [
+    0.11,
+    0.3,
+    0.49,
+    0.68,
+    0.86
+   ],
+   "street_window": [
+    1.0,
+    1.6
+   ]
+  },
+  "z41af7b9b00000fae": {
+   "name": "Apartment and shop house (1914), on the tram route",
+   "sources": [
+    "Stadt Zürich 3D mesh 2025 flight photos (CC0), review sheet"
+   ],
+   "notes": "Plain plastered front, four upper floors: three single window columns on the left and a slightly projecting bay on the right with four closely spaced windows (two pairs) under fabric awnings. The game draws a single column because most of the wall was flagged as hidden. Glazed shop fronts along the whole ground floor.",
+   "street_columns": [
+    0.11,
+    0.29,
+    0.445,
+    0.635,
+    0.705,
+    0.78,
+    0.85
+   ],
+   "street_window": [
+    1.1,
+    1.3
+   ]
+  },
+  "z41af7b9b00000faf": {
+   "name": "Apartment house (1938), on the tram route",
+   "sources": [
+    "Stadt Zürich 3D mesh 2025 flight photos (CC0), review sheet"
+   ],
+   "notes": "Grey plaster modernist front: one wide horizontal window on each side with a heavy light sill, and a central stack of rounded balconies with a wide opening behind. The game draws nine contiguous narrow windows across the wall.",
+   "street_columns": [
+    0.15,
+    0.48,
+    0.8
+   ],
+   "street_window": [
+    2.6,
+    1.3
+   ]
+  },
+  "z41af7b9b00000fbe": {
+   "name": "Apartment house (1897), on the tram route",
+   "sources": [
+    "Stadt Zürich 3D mesh 2025 flight photos (CC0), review sheet"
+   ],
+   "notes": "Strong yellow plaster with light stone window surrounds, four columns (outer singles, a central pair with balconies). Window layout in the game is right; only the colour needs fixing to yellow. Shops with awnings at street level.",
+   "wall": {
+    "material": "plaster",
+    "colour": [
+     0.7,
+     0.55,
+     0.18
+    ]
+   },
+   "colours": {
+    "trim": [
+     0.68,
+     0.66,
+     0.6
+    ]
+   }
+  },
+  "z41af7b9b00000fbf": {
+   "name": "Town house (1862), on the tram route",
+   "sources": [
+    "Stadt Zürich 3D mesh 2025 flight photos (CC0), review sheet"
+   ],
+   "notes": "Cream plaster, four window columns: one near each edge and a central pair with a plain strip between them. The game draws three touching windows in the centre (one too many). Shops at street level.",
+   "wall": {
+    "material": "plaster",
+    "colour": [
+     0.66,
+     0.6,
+     0.46
+    ]
+   },
+   "street_columns": [
+    0.15,
+    0.41,
+    0.565,
+    0.82
+   ],
+   "street_window": [
+    1.2,
+    1.6
+   ]
+  },
+  "z41af7b9b00000fc0": {
+   "name": "Apartment house (1887), on the tram route",
+   "sources": [
+    "Stadt Zürich 3D mesh 2025 flight photos (CC0), review sheet"
+   ],
+   "notes": "Pale grey-white plaster, four evenly spaced window columns, all with dark green shutters and white frames; the second column has balcony doors with small balconies. The game draws only three columns squeezed into the left half. On the right the ground floor has the same shuttered windows, not shop fronts (left ground floor hidden).",
+   "wall": {
+    "material": "plaster",
+    "colour": [
+     0.66,
+     0.66,
+     0.68
+    ]
+   },
+   "colours": {
+    "shutter": [
+     0.08,
+     0.2,
+     0.14
+    ],
+    "frame": [
+     0.75,
+     0.75,
+     0.75
+    ]
+   },
+   "street_columns": [
+    0.14,
+    0.36,
+    0.59,
+    0.82
+   ],
+   "street_window": [
+    1.1,
+    1.5
+   ],
+   "remove": [
+    "shopfront"
+   ]
+  },
+  "z41af7b9b00000ff2": {
+   "name": "Apartment house (1875), on the tram route",
+   "sources": [
+    "Stadt Zürich 3D mesh 2025 flight photos (CC0), review sheet"
+   ],
+   "notes": "Tan/beige plaster, five axes: two window columns each side of a central full-height staircase glazing strip (white glazing bars, half-floor offset). The game misses the leftmost column. The first floor is a normal window row; the game's shop fronts reach up over it, while the real shop zone is only the low base with canopies.",
+   "wall": {
+    "material": "plaster",
+    "colour": [
+     0.55,
+     0.45,
+     0.3
+    ]
+   },
+   "street_columns": [
+    0.115,
+    0.305,
+    0.495,
+    0.69,
+    0.87
+   ],
+   "street_window": [
+    1.2,
+    1.3
+   ]
+  },
+  "z41af7b9b00000ff3": {
+   "name": "Apartment house (1938), on the tram route",
+   "sources": [
+    "Stadt Zürich 3D mesh 2025 flight photos (CC0), review sheet"
+   ],
+   "notes": "Narrow light grey plaster front, two bays: left bay has a wide window with a curved balcony on every floor, right bay a wide three-part window without balcony on every floor. The game only builds the left balcony bay; the right window column is missing.",
+   "street_columns": [
+    0.25,
+    0.72
+   ],
+   "street_window": [
+    2.4,
+    1.5
+   ]
+  },
+  "z41af7b9b00000ff8": {
+   "name": "Apartment house (1918), on the tram route",
+   "sources": [
+    "Stadt Zürich 3D mesh 2025 flight photos (CC0), review sheet"
+   ],
+   "notes": "Pale cream plaster, four evenly spaced single window columns on the upper floors, darker ground floor with three large arched openings. The game has only three columns with a gap where the third real column is.",
+   "street_columns": [
+    0.18,
+    0.41,
+    0.65,
+    0.89
+   ],
+   "street_window": [
+    1.1,
+    1.5
+   ]
+  },
+  "z41af7b9b00000ff9": {
+   "name": "Apartment house (1918), on the tram route",
+   "sources": [
+    "Stadt Zürich 3D mesh 2025 flight photos (CC0), review sheet"
+   ],
+   "notes": "Pale cream plaster above a darker reddish-brown base of two storeys. Upper floors: a coupled pair of windows at the left, then two single windows (three axes, four openings); the two base storeys have four single windows. The game draws eight narrow evenly spaced columns.",
+   "street_columns": [
+    0.15,
+    0.27,
+    0.545,
+    0.82
+   ],
+   "street_window": [
+    1.05,
+    1.5
+   ]
+  },
+  "z41af7b9b00000ffa": {
+   "name": "Apartment house (1916), on the tram route",
+   "sources": [
+    "Stadt Zürich 3D mesh 2025 flight photos (CC0), review sheet"
+   ],
+   "notes": "Plain plaster front (in shadow, colour not judged), three axes on the upper floors: single, single, then a coupled pair at the right. Cornice below the attic floor, dark shop floor at street level. The game draws eight touching columns.",
+   "street_columns": [
+    0.16,
+    0.445,
+    0.725,
+    0.85
+   ],
+   "street_window": [
+    1.1,
+    1.5
+   ]
+  },
+  "z41af7b9b000019ca": {
+   "name": "Office building (1983), on the tram route",
+   "sources": [
+    "Stadt Zürich 3D mesh 2025 flight photos (CC0), review sheet"
+   ],
+   "notes": "Long dark office front with continuous ribbon windows of about 21-22 narrow modules per floor and plain spandrel bands; no balconies anywhere. The window column count is about right, but the two columns of balconies do not exist.",
+   "remove": [
+    "balcony"
+   ]
+  },
+  "z41afa3760002170e": {
+   "name": "Apartment house (1943), on the tram route",
+   "sources": [
+    "Stadt Zürich 3D mesh 2025 flight photos (CC0), review sheet"
+   ],
+   "notes": "Cream-yellow plaster house under a tiled roof, small windows; the left two thirds of the wall are hidden by trees, so only the colour is corrected. Visible window columns sit at about 0.76 and 0.93 of the width.",
+   "wall": {
+    "material": "plaster",
+    "colour": [
+     0.7,
+     0.64,
+     0.44
+    ]
+   }
+  },
+  "z45b11ad500003bcb": {
+   "name": "Public building / school-type house (1910), on the tram route",
+   "sources": [
+    "Stadt Zürich 3D mesh 2025 flight photos (CC0), review sheet"
+   ],
+   "notes": "Cream-yellow plaster with lighter pilaster strips between tall, large windows with green frames, regularly spaced; the same windows continue on the lowest full floor above a plain base (no shops seen). Right 35% of the wall is hidden by a tree: the two right columns are extrapolated from the regular spacing of the three visible ones. The game draws only two columns at the edges.",
+   "wall": {
+    "material": "plaster",
+    "colour": [
+     0.68,
+     0.6,
+     0.38
+    ]
+   },
+   "colours": {
+    "frame": [
+     0.24,
+     0.34,
+     0.27
+    ],
+    "trim": [
+     0.72,
+     0.68,
+     0.56
+    ]
+   },
+   "street_columns": [
+    0.13,
+    0.31,
+    0.49,
+    0.67,
+    0.85
+   ],
+   "street_window": [
+    1.5,
+    2.2
+   ],
+   "remove": [
+    "shopfront",
+    "awning"
+   ]
+  },
+  "z45b11ade00003cd0": {
+   "name": "Apartment house (1942), on the tram route",
+   "sources": [
+    "Stadt Zürich 3D mesh 2025 flight photos (CC0), review sheet"
+   ],
+   "notes": "Yellowish plaster front (in shadow), windows grouped: a triple window at the left, a coupled pair in the middle, and a single window at the right edge that sits half a floor lower (stairwell). Shops at street level. The game draws six evenly spaced columns pushed to the right.",
+   "street_columns": [
+    0.14,
+    0.245,
+    0.35,
+    0.56,
+    0.66,
+    0.915
+   ],
+   "street_window": [
+    0.9,
+    1.4
+   ]
+  },
+  "z45b11ba500005374": {
+   "name": "Office building (1983), on the tram route",
+   "sources": [
+    "Stadt Zürich 3D mesh 2025 flight photos (CC0), review sheet"
+   ],
+   "notes": "Smooth blue-green rendered front with three columns of wide three-part windows with light sills on the left 2/3 and a blank wall on the right third. Window layout matches; the balconies under the middle column do not exist (only projecting sills).",
+   "remove": [
+    "balcony"
+   ]
+  },
+  "z46a4d6d9000004d4": {
+   "name": "Office building (1968), on the tram route",
+   "sources": [
+    "Stadt Zürich 3D mesh 2025 flight photos (CC0), review sheet"
+   ],
+   "notes": "Curtain-wall type front: continuous window bands with white blinds between dark spandrel bands and light slab edges, in a repeating wide+narrow pane module (about 7.5 modules across). Ground floor is recessed behind columns under a continuous canopy edge, no single awnings. The game draws eleven small separate square windows.",
+   "wall": {
+    "material": "panel"
+   },
+   "street_columns": [
+    0.066,
+    0.197,
+    0.329,
+    0.461,
+    0.592,
+    0.724,
+    0.855,
+    0.96
+   ],
+   "street_window": [
+    3.2,
+    1.7
+   ],
+   "remove": [
+    "awning"
+   ]
+  },
+  "z6491bd6f1b570046": {
+   "name": "Residential/commercial building (2022), on the tram route",
+   "sources": [
+    "Stadt Zürich 3D mesh 2025 flight photos (CC0), review sheet"
+   ],
+   "notes": "Dark modern front (in shadow) with five columns of tall narrow windows over four upper floors: three on the left, a blank stretch, two on the right. No balcony seen. The game misses the two left columns, has the third slightly too far left, and adds one balcony.",
+   "street_columns": [
+    0.096,
+    0.267,
+    0.4,
+    0.695,
+    0.83
+   ],
+   "street_window": [
+    1.2,
+    2.1
+   ],
+   "remove": [
+    "balcony"
+   ]
+  }
+ }
+}

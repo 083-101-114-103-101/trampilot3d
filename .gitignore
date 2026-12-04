@@ -1,0 +1,41 @@
+# Unreal Engine generated folders
+Binaries/
+DerivedDataCache/
+Intermediate/
+Saved/
+.vs/
+.vscode/
+.idea/
+Build/
+Plugins/**/Binaries/
+Plugins/**/Intermediate/
+
+# Generated IDE files (recreate with Tools\refresh-ide.ps1)
+*.code-workspace
+compile_commands.json
+.cache/
+
+# Visual Studio / Rider generated files
+*.sln
+*.slnx
+*.suo
+*.sdf
+*.VC.db
+*.opensdf
+*.opendb
+*.ipch
+
+# Blender backups
+*.blend1
+*.blend2
+
+# Python caches
+__pycache__/
+*.pyc
+
+# OS junk
+Thumbs.db
+.DS_Store
+
+# Raw downloaded map data (large, re-downloadable)
+RawData/

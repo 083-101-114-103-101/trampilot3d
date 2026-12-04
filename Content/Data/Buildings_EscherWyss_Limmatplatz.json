@@ -1,0 +1,5317 @@
+{
+ "about": "Detail category of every building of the section (Tools/zurich/classify_buildings.py): 1 landmark, 2 at a stop, 3 on the route, 4 side street, 5 background.",
+ "counts": {
+  "landmark": 45,
+  "at a stop": 0,
+  "on the route": 44,
+  "side street": 209,
+  "background": 291
+ },
+ "also_category_1": [
+  "the railway viaduct over Limmatstrasse with its arches and piers",
+  "every tram stop: platform, shelter, signs, ticket machine, displays, furniture"
+ ],
+ "buildings": {
+  "z41acfcf900040464": {
+   "category": 3,
+   "reason": "faces the track at 31 m",
+   "name": "",
+   "address": "Röntgenstrasse 86",
+   "egid": 150144,
+   "floors": 6,
+   "year": 1926
+  },
+  "z45b11ad500003bca": {
+   "category": 5,
+   "reason": "165 m from the track",
+   "name": "",
+   "address": "Limmatstrasse 84",
+   "egid": 302005304,
+   "floors": 2,
+   "year": 1909
+  },
+  "z41acfcf900040b60": {
+   "category": 4,
+   "reason": "95 m from the track",
+   "name": "",
+   "address": "Heinrichstrasse 97",
+   "egid": 150232,
+   "floors": 5,
+   "year": 1898
+  },
+  "z45b11adc00003c87": {
+   "category": 5,
+   "reason": "164 m from the track",
+   "name": "",
+   "address": "",
+   "egid": 150048,
+   "floors": 6,
+   "year": 1926
+  },
+  "z45b11adc00003c98": {
+   "category": 1,
+   "reason": "at a stop, faces the track 40 m from it",
+   "name": "",
+   "address": "Limmatstrasse 123",
+   "egid": 150428,
+   "floors": 6,
+   "year": 1898
+  },
+  "z41acfcf900040c65": {
+   "category": 5,
+   "reason": "205 m from the track",
+   "name": "",
+   "address": "Mattengasse 22",
+   "egid": 150539,
+   "floors": 5,
+   "year": 1897
+  },
+  "z653bc21948b80009": {
+   "category": 5,
+   "reason": "137 m from the track",
+   "name": "",
+   "address": "Gasometerstrasse 30",
+   "egid": 302065159,
+   "floors": 6,
+   "year": 2022
+  },
+  "z41acfcf900040d5f": {
+   "category": 4,
+   "reason": "88 m from the track",
+   "name": "",
+   "address": "",
+   "egid": 150841,
+   "floors": 6,
+   "year": 1929
+  },
+  "z41acfcf900040cb6": {
+   "category": 5,
+   "reason": "148 m from the track",
+   "name": "",
+   "address": "Luisenstrasse 32",
+   "egid": 150328,
+   "floors": 5,
+   "year": 1894
+  },
+  "z41acfcf900041b81": {
+   "category": 5,
+   "reason": "196 m from the track",
+   "name": "",
+   "address": "Josefstrasse 144",
+   "egid": 150205,
+   "floors": 6,
+   "year": 1889
+  },
+  "z45f1011e0000000c": {
+   "category": 5,
+   "reason": "183 m from the track",
+   "name": "",
+   "address": "",
+   "egid": 302022067,
+   "floors": 7,
+   "year": 2006
+  },
+  "z41acfcf900040d0b": {
+   "category": 4,
+   "reason": "47 m from the track",
+   "name": "",
+   "address": "Ausstellungsstrasse 112",
+   "egid": 150398,
+   "floors": 7,
+   "year": 1934
+  },
+  "z41acfcf900040bac": {
+   "category": 4,
+   "reason": "119 m from the track",
+   "name": "",
+   "address": "Gasometerstrasse 32a",
+   "egid": 302005054,
+   "floors": 2,
+   "year": 1893
+  },
+  "z41acfcf900040c5f": {
+   "category": 5,
+   "reason": "202 m from the track",
+   "name": "",
+   "address": "Mattengasse 20",
+   "egid": 2366333,
+   "floors": 1,
+   "year": 1897
+  },
+  "z45b11ada00003c62": {
+   "category": 5,
+   "reason": "167 m from the track",
+   "name": "",
+   "address": "",
+   "egid": 150179,
+   "floors": 7,
+   "year": 1926
+  },
+  "z41acfcf900040806": {
+   "category": 5,
+   "reason": "150 m from the track",
+   "name": "",
+   "address": "Ausstellungsstrasse 88",
+   "egid": 150409,
+   "floors": 6,
+   "year": 1994
+  },
+  "z41acfcf900040d0a": {
+   "category": 4,
+   "reason": "100 m from the track",
+   "name": "",
+   "address": "Heinrichstrasse 65",
+   "egid": 150324,
+   "floors": 5,
+   "year": 1893
+  },
+  "z41acfcf900040c61": {
+   "category": 5,
+   "reason": "185 m from the track",
+   "name": "",
+   "address": "Josefstrasse 77",
+   "egid": 150534,
+   "floors": 5,
+   "year": 1895
+  },
+  "z41acfcf900040baf": {
+   "category": 4,
+   "reason": "98 m from the track",
+   "name": "",
+   "address": "",
+   "egid": 150150,
+   "floors": 7,
+   "year": 1910
+  },
+  "z45b11ac700003a27": {
+   "category": 5,
+   "reason": "136 m from the track",
+   "name": "",
+   "address": "",
+   "egid": 150370,
+   "floors": 2,
+   "year": 1886
+  },
+  "z41acfcf900040d19": {
+   "category": 4,
+   "reason": "93 m from the track",
+   "name": "iac",
+   "address": "Ausstellungsstrasse 102",
+   "egid": 150401,
+   "floors": 6,
+   "year": 1963
+  },
+  "z41acfcf900040436": {
+   "category": 5,
+   "reason": "137 m from the track",
+   "name": "",
+   "address": "Hardstrasse 305",
+   "egid": 2365929,
+   "floors": 5,
+   "year": 1948
+  },
+  "z41acfcf900040d0c": {
+   "category": 1,
+   "reason": "at a stop, faces the track 38 m from it",
+   "name": "",
+   "address": "Ausstellungsstrasse 114",
+   "egid": 150397,
+   "floors": 7,
+   "year": 1934
+  },
+  "z45b11ae500003d8d": {
+   "category": 5,
+   "reason": "203 m from the track",
+   "name": "",
+   "address": "",
+   "egid": 302005887,
+   "floors": 7,
+   "year": 2002
+  },
+  "z41acfcf900040b8c": {
+   "category": 5,
+   "reason": "218 m from the track",
+   "name": "",
+   "address": "Josefstrasse 137",
+   "egid": 150275,
+   "floors": 8,
+   "year": 1984
+  },
+  "z41acfcf900040bc7": {
+   "category": 4,
+   "reason": "100 m from the track",
+   "name": "",
+   "address": "",
+   "egid": 150151,
+   "floors": 7,
+   "year": 1910
+  },
+  "z45b11bb60000555a": {
+   "category": 5,
+   "reason": "171 m from the track",
+   "name": "Fachschule Viventa, Schulhaus Wipkingen",
+   "address": "Wipkingerplatz 4",
+   "egid": 9011910,
+   "floors": 6,
+   "year": 1965
+  },
+  "z41acfcf90004044b": {
+   "category": 5,
+   "reason": "143 m from the track",
+   "name": "",
+   "address": "",
+   "egid": 150052,
+   "floors": 7,
+   "year": 1928
+  },
+  "z41acfcf900040b7d": {
+   "category": 4,
+   "reason": "116 m from the track",
+   "name": "",
+   "address": "Gasometerstrasse 35",
+   "egid": 150264,
+   "floors": 6,
+   "year": 1895
+  },
+  "z41acfcf900040bd2": {
+   "category": 5,
+   "reason": "211 m from the track",
+   "name": "",
+   "address": "Ottostrasse 17",
+   "egid": 150091,
+   "floors": 6,
+   "year": 1899
+  },
+  "z45f1007800000009": {
+   "category": 5,
+   "reason": "188 m from the track",
+   "name": "",
+   "address": "",
+   "egid": 302022074,
+   "floors": 7,
+   "year": 2006
+  },
+  "z41acfcf900040424": {
+   "category": 1,
+   "reason": "at a stop, faces the track 16 m from it",
+   "name": "",
+   "address": "",
+   "egid": 150865,
+   "floors": 8,
+   "year": 1900
+  },
+  "z41acfcf900040bdd": {
+   "category": 4,
+   "reason": "27 m from the track",
+   "name": "",
+   "address": "Fabrikstrasse 11",
+   "egid": 150166,
+   "floors": 6,
+   "year": 1906
+  },
+  "z45b11ade00003cd0": {
+   "category": 5,
+   "reason": "169 m from the track",
+   "name": "",
+   "address": "",
+   "egid": 2365850,
+   "floors": 5,
+   "year": 1942
+  },
+  "z45b11ae200003d44": {
+   "category": 1,
+   "reason": "at a stop, faces the track 40 m from it",
+   "name": "",
+   "address": "Limmatstrasse 159",
+   "egid": 150313,
+   "floors": 5,
+   "year": 1908
+  },
+  "z41acfcf900040bdf": {
+   "category": 5,
+   "reason": "145 m from the track",
+   "name": "",
+   "address": "Ottostrasse 9",
+   "egid": 150044,
+   "floors": 8,
+   "year": 1900
+  },
+  "z41acfcf900040420": {
+   "category": 4,
+   "reason": "99 m from the track",
+   "name": "",
+   "address": "",
+   "egid": 150843,
+   "floors": 8,
+   "year": 1898
+  },
+  "z45b11ac700003a32": {
+   "category": 3,
+   "reason": "faces the track at 9 m",
+   "name": "",
+   "address": "",
+   "egid": 302063591,
+   "floors": 6,
+   "year": 1925
+  },
+  "z45b11acd00003ad1": {
+   "category": 4,
+   "reason": "59 m from the track",
+   "name": "",
+   "address": "Limmatstrasse 182a",
+   "egid": 302024249,
+   "floors": 6,
+   "year": 1985
+  },
+  "z41acfcf900040c99": {
+   "category": 4,
+   "reason": "80 m from the track",
+   "name": "",
+   "address": "Mattengasse 45",
+   "egid": 150439,
+   "floors": 3,
+   "year": 1873
+  },
+  "z41acfcf900040b7c": {
+   "category": 4,
+   "reason": "102 m from the track",
+   "name": "",
+   "address": "Heinrichstrasse 83",
+   "egid": 150253,
+   "floors": 7,
+   "year": 1895
+  },
+  "z45b11ad500003bc9": {
+   "category": 5,
+   "reason": "194 m from the track",
+   "name": "",
+   "address": "Ausstellungsstrasse 77",
+   "egid": 302005303,
+   "floors": 5,
+   "year": 1910
+  },
+  "z45b11ae000003cfc": {
+   "category": 5,
+   "reason": "137 m from the track",
+   "name": "",
+   "address": "Sihlquai 131",
+   "egid": 2366380,
+   "floors": 4,
+   "year": 1903
+  },
+  "z4756d98c000007fe": {
+   "category": 1,
+   "reason": "Migros-Genossenschafts-Bund",
+   "name": "Migros-Genossenschafts-Bund",
+   "address": "",
+   "egid": 2365823,
+   "floors": 24,
+   "year": 1981
+  },
+  "z41acfcf900040ba9": {
+   "category": 5,
+   "reason": "172 m from the track",
+   "name": "",
+   "address": "Josefstrasse 122",
+   "egid": 150271,
+   "floors": 7,
+   "year": 1895
+  },
+  "z41acfcf900040b4c": {
+   "category": 5,
+   "reason": "135 m from the track",
+   "name": "",
+   "address": "",
+   "egid": 150177,
+   "floors": 7,
+   "year": 1926
+  },
+  "z41acfcf900040be0": {
+   "category": 5,
+   "reason": "133 m from the track",
+   "name": "",
+   "address": "Ottostrasse 7",
+   "egid": 150043,
+   "floors": 8,
+   "year": 1899
+  },
+  "z41acfcf900040ba1": {
+   "category": 1,
+   "reason": "at a stop, faces the track 34 m from it",
+   "name": "",
+   "address": "Fabrikstrasse 15",
+   "egid": 150167,
+   "floors": 6,
+   "year": 1908
+  },
+  "z4fa7c6f72a28003b": {
+   "category": 5,
+   "reason": "207 m from the track",
+   "name": "",
+   "address": "Viaduktstrasse 39",
+   "egid": 302030068,
+   "floors": 2,
+   "year": 2010
+  },
+  "z41acfcf90004043b": {
+   "category": 5,
+   "reason": "207 m from the track",
+   "name": "",
+   "address": "",
+   "egid": 150056,
+   "floors": 7,
+   "year": 1928
+  },
+  "z45b11ac700003a26": {
+   "category": 5,
+   "reason": "144 m from the track",
+   "name": "",
+   "address": "",
+   "egid": 9001802,
+   "floors": 6,
+   "year": 1886
+  },
+  "z45b11adc00003c86": {
+   "category": 5,
+   "reason": "131 m from the track",
+   "name": "",
+   "address": "",
+   "egid": 150038,
+   "floors": 6,
+   "year": 1926
+  },
+  "z41acfcf900040cfe": {
+   "category": 4,
+   "reason": "47 m from the track",
+   "name": "",
+   "address": "Langstrasse 243",
+   "egid": 150323,
+   "floors": 4,
+   "year": 1893
+  },
+  "z41acfcf900040cbf": {
+   "category": 4,
+   "reason": "112 m from the track",
+   "name": "",
+   "address": "Limmatstrasse 93",
+   "egid": 150473,
+   "floors": 5,
+   "year": 1881
+  },
+  "z41acfcf900040cf8": {
+   "category": 5,
+   "reason": "130 m from the track",
+   "name": "",
+   "address": "Langstrasse 227",
+   "egid": 150333,
+   "floors": 6,
+   "year": 1893
+  },
+  "z41acfcf900040b42": {
+   "category": 1,
+   "reason": "at a stop, faces the track 27 m from it",
+   "name": "",
+   "address": "Limmatstrasse 189",
+   "egid": 150239,
+   "floors": 6,
+   "year": 1897
+  },
+  "z41acfcf900041c0f": {
+   "category": 5,
+   "reason": "200 m from the track",
+   "name": "",
+   "address": "Heinrichstrasse 269",
+   "egid": 302004951,
+   "floors": 8,
+   "year": 1956
+  },
+  "z41acfcf900040d0d": {
+   "category": 1,
+   "reason": "at a stop, faces the track 29 m from it",
+   "name": "",
+   "address": "Limmatplatz 9",
+   "egid": 150396,
+   "floors": 7,
+   "year": 1934
+  },
+  "z41acfcf900040b83": {
+   "category": 5,
+   "reason": "172 m from the track",
+   "name": "",
+   "address": "Gasometerstrasse 23",
+   "egid": 150266,
+   "floors": 6,
+   "year": 1898
+  },
+  "z41acfcf900040b79": {
+   "category": 5,
+   "reason": "144 m from the track",
+   "name": "",
+   "address": "Motorenstrasse 19",
+   "egid": 150259,
+   "floors": 5,
+   "year": 1896
+  },
+  "z647dd525c7eb0033": {
+   "category": 5,
+   "reason": "172 m from the track",
+   "name": "",
+   "address": "Quellenstrasse 14",
+   "egid": 302065181,
+   "floors": 6,
+   "year": 2022
+  },
+  "z4f990e0f39590000": {
+   "category": 5,
+   "reason": "156 m from the track",
+   "name": "",
+   "address": "",
+   "egid": 302061437,
+   "floors": 1,
+   "year": 2011
+  },
+  "z41acfcf900040d00": {
+   "category": 4,
+   "reason": "76 m from the track",
+   "name": "",
+   "address": "Langstrasse 237",
+   "egid": 150320,
+   "floors": 6,
+   "year": 1893
+  },
+  "z41acfcf900040d10": {
+   "category": 4,
+   "reason": "66 m from the track",
+   "name": "",
+   "address": "Kornhausbrücke 6",
+   "egid": 150395,
+   "floors": 8,
+   "year": 1934
+  },
+  "z45b11adf00003cee": {
+   "category": 1,
+   "reason": "Johanneskirche",
+   "name": "Johanneskirche",
+   "address": "Limmatstrasse 114",
+   "egid": 150404,
+   "floors": 8,
+   "year": 1898
+  },
+  "z41acfcf900040456": {
+   "category": 1,
+   "reason": "at a stop, faces the track 30 m from it",
+   "name": "",
+   "address": "Fabrikstrasse 12",
+   "egid": 150381,
+   "floors": 8,
+   "year": 1896
+  },
+  "z47dfea6800000005": {
+   "category": 4,
+   "reason": "21 m from the track",
+   "name": "",
+   "address": "",
+   "egid": 302024120,
+   "floors": 1,
+   "year": 2007
+  },
+  "z41acfcf900040b4f": {
+   "category": 5,
+   "reason": "215 m from the track",
+   "name": "",
+   "address": "Röntgenstrasse 56",
+   "egid": 150182,
+   "floors": 7,
+   "year": 1925
+  },
+  "z41acfcf900040b81": {
+   "category": 5,
+   "reason": "181 m from the track",
+   "name": "",
+   "address": "Motorenstrasse 25",
+   "egid": 150262,
+   "floors": 6,
+   "year": 1897
+  },
+  "z45b11add00003cb5": {
+   "category": 5,
+   "reason": "224 m from the track",
+   "name": "",
+   "address": "",
+   "egid": 302022015,
+   "floors": 1,
+   "year": 2002
+  },
+  "z41acfcf900040cc4": {
+   "category": 5,
+   "reason": "123 m from the track",
+   "name": "",
+   "address": "Marstallweg 9",
+   "egid": 150471,
+   "floors": 3,
+   "year": 1880
+  },
+  "z41acfcf900040cb4": {
+   "category": 5,
+   "reason": "145 m from the track",
+   "name": "",
+   "address": "Josefstrasse 84",
+   "egid": 2366076,
+   "floors": 8,
+   "year": 1964
+  },
+  "z45b11ada00003c54": {
+   "category": 4,
+   "reason": "98 m from the track",
+   "name": "",
+   "address": "Heinrichstrasse 121",
+   "egid": 150183,
+   "floors": 5,
+   "year": 1979
+  },
+  "z41acfcf900040b24": {
+   "category": 5,
+   "reason": "227 m from the track",
+   "name": "",
+   "address": "Luisenstrasse 21",
+   "egid": 150290,
+   "floors": 5,
+   "year": 1896
+  },
+  "z45b11ae200003d2d": {
+   "category": 4,
+   "reason": "70 m from the track",
+   "name": "",
+   "address": "Heinrichstrasse 76",
+   "egid": 150318,
+   "floors": 5,
+   "year": 1908
+  },
+  "z41acfcf9000410c9": {
+   "category": 4,
+   "reason": "85 m from the track",
+   "name": "",
+   "address": "Gasometerstrasse 51",
+   "egid": 302005754,
+   "floors": 2,
+   "year": 2000
+  },
+  "z41acfcf900040c62": {
+   "category": 5,
+   "reason": "178 m from the track",
+   "name": "",
+   "address": "Josefstrasse 79",
+   "egid": 150535,
+   "floors": 7,
+   "year": 1894
+  },
+  "z4fa8c5bed75d0004": {
+   "category": 5,
+   "reason": "126 m from the track",
+   "name": "",
+   "address": "Viaduktstrasse 21",
+   "egid": 302030059,
+   "floors": 2,
+   "year": 2010
+  },
+  "z41acfcf900040ca9": {
+   "category": 4,
+   "reason": "79 m from the track",
+   "name": "",
+   "address": "Heinrichstrasse 50",
+   "egid": 150443,
+   "floors": 3,
+   "year": 1873
+  },
+  "z41acfcf900040468": {
+   "category": 3,
+   "reason": "faces the track at 9 m",
+   "name": "",
+   "address": "Limmatstrasse 214",
+   "egid": 150376,
+   "floors": 6,
+   "year": 1930
+  },
+  "z41acfcf900040b82": {
+   "category": 5,
+   "reason": "185 m from the track",
+   "name": "",
+   "address": "Josefstrasse 130",
+   "egid": 150272,
+   "floors": 7,
+   "year": 1897
+  },
+  "z41acfcf900040cb3": {
+   "category": 3,
+   "reason": "faces the track at 22 m",
+   "name": "",
+   "address": "",
+   "egid": 9011206,
+   "floors": 6,
+   "year": 1926
+  },
+  "z41acfcf900040b3b": {
+   "category": 4,
+   "reason": "69 m from the track",
+   "name": "",
+   "address": "Heinrichstrasse 122",
+   "egid": 150171,
+   "floors": 5,
+   "year": 1898
+  },
+  "z41acfcf900040b5e": {
+   "category": 4,
+   "reason": "94 m from the track",
+   "name": "",
+   "address": "Heinrichstrasse 109",
+   "egid": 150230,
+   "floors": 3,
+   "year": 1889
+  },
+  "z45b11adb00003c84": {
+   "category": 4,
+   "reason": "110 m from the track",
+   "name": "",
+   "address": "",
+   "egid": 150041,
+   "floors": 5,
+   "year": 1926
+  },
+  "z41acfcf900040b5c": {
+   "category": 1,
+   "reason": "Quellenhof",
+   "name": "Quellenhof",
+   "address": "",
+   "egid": 150184,
+   "floors": 6,
+   "year": 1948
+  },
+  "z41acfcf900040c91": {
+   "category": 4,
+   "reason": "79 m from the track",
+   "name": "",
+   "address": "Mattengasse 46",
+   "egid": 150447,
+   "floors": 3,
+   "year": 1873
+  },
+  "z45b11adb00003c73": {
+   "category": 5,
+   "reason": "150 m from the track",
+   "name": "",
+   "address": "Luisenstrasse 33",
+   "egid": 150273,
+   "floors": 2,
+   "year": 1895
+  },
+  "z4756d98c000007ff": {
+   "category": 4,
+   "reason": "100 m from the track",
+   "name": "",
+   "address": "",
+   "egid": 302004284,
+   "floors": 8,
+   "year": 1931
+  },
+  "z41acfcf900040b0d": {
+   "category": 5,
+   "reason": "187 m from the track",
+   "name": "",
+   "address": "Josefstrasse 105",
+   "egid": 150341,
+   "floors": 6,
+   "year": 1896
+  },
+  "z41acfcf900040f75": {
+   "category": 4,
+   "reason": "16 m from the track",
+   "name": "",
+   "address": "Limmatstrasse 265",
+   "egid": 150853,
+   "floors": 7,
+   "year": 1898
+  },
+  "z41acfcf900040c68": {
+   "category": 5,
+   "reason": "178 m from the track",
+   "name": "",
+   "address": "Mattengasse 29",
+   "egid": 150507,
+   "floors": 8,
+   "year": 1895
+  },
+  "z41acfcf900040cc1": {
+   "category": 5,
+   "reason": "135 m from the track",
+   "name": "",
+   "address": "Marstallweg 7",
+   "egid": 150470,
+   "floors": 4,
+   "year": 1879
+  },
+  "z45b11ae500003d8c": {
+   "category": 5,
+   "reason": "207 m from the track",
+   "name": "",
+   "address": "",
+   "egid": 302005886,
+   "floors": 7,
+   "year": 2002
+  },
+  "z4fa7cdc62a280041": {
+   "category": 5,
+   "reason": "153 m from the track",
+   "name": "",
+   "address": "Viaduktstrasse 27",
+   "egid": 302030062,
+   "floors": 2,
+   "year": 2010
+  },
+  "z4d64e5f8b6bc0002": {
+   "category": 5,
+   "reason": "236 m from the track",
+   "name": "",
+   "address": "",
+   "egid": 302014806,
+   "floors": 1,
+   "year": 1965
+  },
+  "z41acfcf900040c73": {
+   "category": 5,
+   "reason": "229 m from the track",
+   "name": "",
+   "address": "Langstrasse 206",
+   "egid": 150524,
+   "floors": 5,
+   "year": 1878
+  },
+  "z45f101490000000d": {
+   "category": 5,
+   "reason": "132 m from the track",
+   "name": "",
+   "address": "",
+   "egid": 302021548,
+   "floors": 7,
+   "year": 2006
+  },
+  "z58d3a84fc27d0006": {
+   "category": 5,
+   "reason": "199 m from the track",
+   "name": "",
+   "address": "Hönggerstrasse",
+   "egid": 302061343,
+   "floors": 6,
+   "year": 2015
+  },
+  "z41acfcf900040bbc": {
+   "category": 4,
+   "reason": "102 m from the track",
+   "name": "",
+   "address": "",
+   "egid": 150153,
+   "floors": 5,
+   "year": 1912
+  },
+  "z41acfcf900040cb5": {
+   "category": 5,
+   "reason": "143 m from the track",
+   "name": "",
+   "address": "Josefstrasse 92",
+   "egid": 2366081,
+   "floors": 7,
+   "year": 1964
+  },
+  "z41acfcf900040b45": {
+   "category": 4,
+   "reason": "70 m from the track",
+   "name": "",
+   "address": "Heinrichstrasse 108",
+   "egid": 150224,
+   "floors": 4,
+   "year": 1885
+  },
+  "z45b11ae100003d0e": {
+   "category": 4,
+   "reason": "93 m from the track",
+   "name": "",
+   "address": "Hardturmstrasse 10",
+   "egid": 150816,
+   "floors": 6,
+   "year": 1912
+  },
+  "z41acfcf900040453": {
+   "category": 5,
+   "reason": "153 m from the track",
+   "name": "",
+   "address": "",
+   "egid": 150374,
+   "floors": 7,
+   "year": 1899
+  },
+  "z4fa7cef22a280043": {
+   "category": 5,
+   "reason": "135 m from the track",
+   "name": "",
+   "address": "Viaduktstrasse 23",
+   "egid": 302030060,
+   "floors": 2,
+   "year": 2010
+  },
+  "z41acfcf900040c89": {
+   "category": 4,
+   "reason": "104 m from the track",
+   "name": "",
+   "address": "Heinrichstrasse 32",
+   "egid": 150457,
+   "floors": 4,
+   "year": 1875
+  },
+  "z41acfcf900040d64": {
+   "category": 5,
+   "reason": "230 m from the track",
+   "name": "Looser Bronze",
+   "address": "Josefstrasse 206",
+   "egid": 150832,
+   "floors": 6,
+   "year": 1980
+  },
+  "z41acfcf900040455": {
+   "category": 5,
+   "reason": "154 m from the track",
+   "name": "",
+   "address": "Sihlquai 284",
+   "egid": 302005586,
+   "floors": 1,
+   "year": 1933
+  },
+  "z4756d98b000007ba": {
+   "category": 4,
+   "reason": "69 m from the track",
+   "name": "",
+   "address": "Gasometerstrasse 53",
+   "egid": 302048485,
+   "floors": 3,
+   "year": 1942
+  },
+  "z41acfcf900040b51": {
+   "category": 5,
+   "reason": "213 m from the track",
+   "name": "",
+   "address": "Josefstrasse 162",
+   "egid": 150192,
+   "floors": 7,
+   "year": 1926
+  },
+  "z41acfcf900040d1b": {
+   "category": 3,
+   "reason": "faces the track at 10 m",
+   "name": "",
+   "address": "Gasometerstrasse 47",
+   "egid": 302004292,
+   "floors": 3,
+   "year": 1941
+  },
+  "z41acfcf900040bb2": {
+   "category": 5,
+   "reason": "145 m from the track",
+   "name": "",
+   "address": "",
+   "egid": 150160,
+   "floors": 6,
+   "year": 1909
+  },
+  "z5ef0b4c23b550190": {
+   "category": 4,
+   "reason": "95 m from the track",
+   "name": "",
+   "address": "Heinrichstrasse 242",
+   "egid": 302064145,
+   "floors": 2,
+   "year": 2019
+  },
+  "z45b11adb00003c79": {
+   "category": 5,
+   "reason": "190 m from the track",
+   "name": "",
+   "address": "Mattengasse 27",
+   "egid": 2366294,
+   "floors": 6,
+   "year": 1895
+  },
+  "z41acfcf900040d04": {
+   "category": 4,
+   "reason": "102 m from the track",
+   "name": "Luisenhof",
+   "address": "Luisenstrasse 43",
+   "egid": 150304,
+   "floors": 5,
+   "year": 1895
+  },
+  "z41acfcf900040c84": {
+   "category": 5,
+   "reason": "128 m from the track",
+   "name": "",
+   "address": "Johannesgasse 8",
+   "egid": 150504,
+   "floors": 4,
+   "year": 1876
+  },
+  "z41acfcf900040bc8": {
+   "category": 4,
+   "reason": "119 m from the track",
+   "name": "",
+   "address": "",
+   "egid": 150146,
+   "floors": 5,
+   "year": 1909
+  },
+  "z41acfcf900040ba0": {
+   "category": 4,
+   "reason": "94 m from the track",
+   "name": "",
+   "address": "Heinrichstrasse 99",
+   "egid": 150233,
+   "floors": 5,
+   "year": 1898
+  },
+  "z41acfcf900040b8a": {
+   "category": 5,
+   "reason": "221 m from the track",
+   "name": "",
+   "address": "",
+   "egid": 150195,
+   "floors": 7,
+   "year": 1891
+  },
+  "z45b11adc00003c88": {
+   "category": 4,
+   "reason": "119 m from the track",
+   "name": "",
+   "address": "Langstrasse 230",
+   "egid": 150520,
+   "floors": 3,
+   "year": 1876
+  },
+  "z45b11ae200003d2c": {
+   "category": 4,
+   "reason": "71 m from the track",
+   "name": "",
+   "address": "Heinrichstrasse 78",
+   "egid": 150319,
+   "floors": 4,
+   "year": 1908
+  },
+  "z41acfcf900040b59": {
+   "category": 5,
+   "reason": "184 m from the track",
+   "name": "",
+   "address": "Josefstrasse 152",
+   "egid": 302004990,
+   "floors": 2,
+   "year": 1890
+  },
+  "z41acfcf900040cc3": {
+   "category": 5,
+   "reason": "121 m from the track",
+   "name": "",
+   "address": "Marstallweg 11",
+   "egid": 2366149,
+   "floors": 4,
+   "year": 1881
+  },
+  "z41acfcf900040c85": {
+   "category": 5,
+   "reason": "123 m from the track",
+   "name": "",
+   "address": "Johannesgasse 12",
+   "egid": 150505,
+   "floors": 3,
+   "year": 1876
+  },
+  "z41acfcf900040bdc": {
+   "category": 4,
+   "reason": "15 m from the track",
+   "name": "",
+   "address": "Limmatstrasse 197",
+   "egid": 150163,
+   "floors": 5,
+   "year": 1908
+  },
+  "z41acfcf900040ba2": {
+   "category": 5,
+   "reason": "173 m from the track",
+   "name": "",
+   "address": "Gasometerstrasse 26",
+   "egid": 150267,
+   "floors": 8,
+   "year": 1885
+  },
+  "z41acfcf900040cbd": {
+   "category": 4,
+   "reason": "103 m from the track",
+   "name": "",
+   "address": "Ackerstrasse 56",
+   "egid": 150467,
+   "floors": 6,
+   "year": 1878
+  },
+  "z45b11ada00003c63": {
+   "category": 5,
+   "reason": "184 m from the track",
+   "name": "",
+   "address": "",
+   "egid": 150180,
+   "floors": 7,
+   "year": 1926
+  },
+  "z41acfcf900040cf3": {
+   "category": 5,
+   "reason": "200 m from the track",
+   "name": "Caritas-Hospiz Obdachlosenheim",
+   "address": "Konradstrasse 79",
+   "egid": 150485,
+   "floors": 6,
+   "year": 1897
+  },
+  "z41acfcf900040432": {
+   "category": 1,
+   "reason": "at a stop, faces the track 11 m from it",
+   "name": "KV Zürich Wirtschaftsschule",
+   "address": "Limmatstrasse 310",
+   "egid": 150869,
+   "floors": 7,
+   "year": 1974
+  },
+  "z41acfcf900040b50": {
+   "category": 5,
+   "reason": "216 m from the track",
+   "name": "",
+   "address": "Josefstrasse 164",
+   "egid": 150193,
+   "floors": 6,
+   "year": 1925
+  },
+  "z41acfcf900040d03": {
+   "category": 4,
+   "reason": "99 m from the track",
+   "name": "",
+   "address": "Heinrichstrasse 75",
+   "egid": 150308,
+   "floors": 6,
+   "year": 1895
+  },
+  "z41acfcf900040d0e": {
+   "category": 3,
+   "reason": "faces the track at 31 m",
+   "name": "",
+   "address": "Kornhausbrücke 2",
+   "egid": 150393,
+   "floors": 6,
+   "year": 1934
+  },
+  "z41acfcf900040b56": {
+   "category": 5,
+   "reason": "191 m from the track",
+   "name": "",
+   "address": "Josefstrasse 148",
+   "egid": 150186,
+   "floors": 4,
+   "year": 1887
+  },
+  "z45b11ae000003cfa": {
+   "category": 4,
+   "reason": "60 m from the track",
+   "name": "",
+   "address": "Langstrasse 242",
+   "egid": 2366070,
+   "floors": 3,
+   "year": 1876
+  },
+  "z45b11ae300003d57": {
+   "category": 5,
+   "reason": "225 m from the track",
+   "name": "",
+   "address": "",
+   "egid": 302048557,
+   "floors": 4,
+   "year": 1990
+  },
+  "z41acfcf900040b2e": {
+   "category": 5,
+   "reason": "219 m from the track",
+   "name": "",
+   "address": "Gasometerstrasse 22",
+   "egid": 150295,
+   "floors": 6,
+   "year": 1895
+  },
+  "z56b0a199023d0017": {
+   "category": 1,
+   "reason": "at a stop, faces the track 24 m from it",
+   "name": "Löwenbräu Red",
+   "address": "",
+   "egid": 302030143,
+   "floors": 11,
+   "year": 2013
+  },
+  "z41acfcf900040c7f": {
+   "category": 4,
+   "reason": "120 m from the track",
+   "name": "",
+   "address": "Heinrichstrasse 33",
+   "egid": 150499,
+   "floors": 3,
+   "year": 1875
+  },
+  "z59db4b57b7b10058": {
+   "category": 5,
+   "reason": "162 m from the track",
+   "name": "",
+   "address": "Gasometerstrasse 29a",
+   "egid": 302064321,
+   "floors": 1,
+   "year": 2017
+  },
+  "z41acfcf900040c8b": {
+   "category": 4,
+   "reason": "88 m from the track",
+   "name": "",
+   "address": "Fierzgasse 3",
+   "egid": 150452,
+   "floors": 3,
+   "year": 1876
+  },
+  "z45f100ec0000000b": {
+   "category": 5,
+   "reason": "186 m from the track",
+   "name": "",
+   "address": "",
+   "egid": 302022069,
+   "floors": 7,
+   "year": 2006
+  },
+  "z41acfcf900040c70": {
+   "category": 5,
+   "reason": "221 m from the track",
+   "name": "",
+   "address": "Mattengasse 15",
+   "egid": 150526,
+   "floors": 5,
+   "year": 1895
+  },
+  "z45b11ad700003bf6": {
+   "category": 3,
+   "reason": "faces the track at 11 m",
+   "name": "",
+   "address": "Limmatstrasse 179",
+   "egid": 150237,
+   "floors": 7,
+   "year": 1909
+  },
+  "z41acfcf900040d12": {
+   "category": 4,
+   "reason": "78 m from the track",
+   "name": "",
+   "address": "Heinrichstrasse 68",
+   "egid": 150325,
+   "floors": 7,
+   "year": 1893
+  },
+  "z41acfcf900040c6c": {
+   "category": 5,
+   "reason": "184 m from the track",
+   "name": "",
+   "address": "Langstrasse 214",
+   "egid": 150519,
+   "floors": 5,
+   "year": 1893
+  },
+  "z45b11ae500003d9a": {
+   "category": 4,
+   "reason": "99 m from the track",
+   "name": "",
+   "address": "Sihlquai 305",
+   "egid": 302020178,
+   "floors": 8,
+   "year": 2005
+  },
+  "z45b11ad900003c48": {
+   "category": 5,
+   "reason": "227 m from the track",
+   "name": "",
+   "address": "Neugasse 52",
+   "egid": 150350,
+   "floors": 5,
+   "year": 1932
+  },
+  "z41acfcf900040f74": {
+   "category": 4,
+   "reason": "77 m from the track",
+   "name": "",
+   "address": "Heinrichstrasse 216",
+   "egid": 2366047,
+   "floors": 8,
+   "year": 1956
+  },
+  "z41acfcf900040c79": {
+   "category": 5,
+   "reason": "206 m from the track",
+   "name": "",
+   "address": "Langstrasse 211",
+   "egid": 150346,
+   "floors": 7,
+   "year": 1896
+  },
+  "z41acfcf900040c7e": {
+   "category": 5,
+   "reason": "124 m from the track",
+   "name": "",
+   "address": "Ackerstrasse 39",
+   "egid": 150496,
+   "floors": 3,
+   "year": 1875
+  },
+  "z41acfcf900040cbc": {
+   "category": 4,
+   "reason": "115 m from the track",
+   "name": "",
+   "address": "Langstrasse 229",
+   "egid": 150334,
+   "floors": 5,
+   "year": 1893
+  },
+  "z4756d98c000007db": {
+   "category": 4,
+   "reason": "112 m from the track",
+   "name": "",
+   "address": "Heinrichstrasse 240",
+   "egid": 150844,
+   "floors": 7,
+   "year": 1919
+  },
+  "z41acfcf900040bd6": {
+   "category": 4,
+   "reason": "106 m from the track",
+   "name": "",
+   "address": "",
+   "egid": 150152,
+   "floors": 5,
+   "year": 1911
+  },
+  "z41acfcf900040b63": {
+   "category": 5,
+   "reason": "126 m from the track",
+   "name": "",
+   "address": "",
+   "egid": 150221,
+   "floors": 4,
+   "year": 1886
+  },
+  "z41acfcf900040cab": {
+   "category": 4,
+   "reason": "99 m from the track",
+   "name": "",
+   "address": "Heinrichstrasse 53",
+   "egid": 150511,
+   "floors": 3,
+   "year": 1874
+  },
+  "z41acfcf900040bab": {
+   "category": 5,
+   "reason": "139 m from the track",
+   "name": "",
+   "address": "Gasometerstrasse 30a",
+   "egid": 302005053,
+   "floors": 2,
+   "year": 1893
+  },
+  "z4756d98b000007bb": {
+   "category": 3,
+   "reason": "faces the track at 25 m",
+   "name": "",
+   "address": "Limmatstrasse 176",
+   "egid": 150390,
+   "floors": 2,
+   "year": 1942
+  },
+  "z45b11ae500003d9c": {
+   "category": 4,
+   "reason": "103 m from the track",
+   "name": "",
+   "address": "Sihlquai 297",
+   "egid": 302005616,
+   "floors": 13,
+   "year": 1989
+  },
+  "z41acfcf900040b5f": {
+   "category": 4,
+   "reason": "108 m from the track",
+   "name": "",
+   "address": "",
+   "egid": 150228,
+   "floors": 6,
+   "year": 1892
+  },
+  "z41acfcf900040d14": {
+   "category": 4,
+   "reason": "110 m from the track",
+   "name": "",
+   "address": "Ausstellungsstrasse 90",
+   "egid": 150403,
+   "floors": 3,
+   "year": 1920
+  },
+  "z41afa37600021741": {
+   "category": 5,
+   "reason": "195 m from the track",
+   "name": "",
+   "address": "",
+   "egid": 166957,
+   "floors": 4,
+   "year": 1929
+  },
+  "z41acfcf900040b57": {
+   "category": 5,
+   "reason": "181 m from the track",
+   "name": "",
+   "address": "Josefstrasse 150",
+   "egid": 150187,
+   "floors": 5,
+   "year": 1887
+  },
+  "z45b11bb700005564": {
+   "category": 5,
+   "reason": "198 m from the track",
+   "name": "",
+   "address": "Wipkingerplatz 5",
+   "egid": 166396,
+   "floors": 5,
+   "year": 1965
+  },
+  "z41acfcf900040422": {
+   "category": 1,
+   "reason": "at a stop, faces the track 34 m from it",
+   "name": "",
+   "address": "",
+   "egid": 150859,
+   "floors": 5,
+   "year": 1899
+  },
+  "z41acfcf900040ca2": {
+   "category": 5,
+   "reason": "157 m from the track",
+   "name": "",
+   "address": "Josefstrasse 74",
+   "egid": 150513,
+   "floors": 7,
+   "year": 1979
+  },
+  "z41acfcf900040b41": {
+   "category": 3,
+   "reason": "faces the track at 34 m",
+   "name": "",
+   "address": "Quellenstrasse 49",
+   "egid": 150174,
+   "floors": 4,
+   "year": 1876
+  },
+  "z41acfcf90004045d": {
+   "category": 3,
+   "reason": "faces the track at 9 m",
+   "name": "",
+   "address": "Limmatstrasse 217",
+   "egid": 2366373,
+   "floors": 5,
+   "year": 1902
+  },
+  "z41acfcf90004044a": {
+   "category": 5,
+   "reason": "159 m from the track",
+   "name": "",
+   "address": "",
+   "egid": 150053,
+   "floors": 7,
+   "year": 1928
+  },
+  "z45b11ae000003cf3": {
+   "category": 4,
+   "reason": "110 m from the track",
+   "name": "",
+   "address": "Hardstrasse 327",
+   "egid": 150814,
+   "floors": 6,
+   "year": 1898
+  },
+  "z41acfcf900040b9d": {
+   "category": 5,
+   "reason": "130 m from the track",
+   "name": "",
+   "address": "Fabrikstrasse 31a",
+   "egid": 302004370,
+   "floors": 1,
+   "year": 1942
+  },
+  "z41acfcf90004043a": {
+   "category": 5,
+   "reason": "223 m from the track",
+   "name": "",
+   "address": "",
+   "egid": 150057,
+   "floors": 7,
+   "year": 1928
+  },
+  "z4fa7c6b62a28003a": {
+   "category": 5,
+   "reason": "216 m from the track",
+   "name": "",
+   "address": "Viaduktstrasse 41",
+   "egid": 302030069,
+   "floors": 2,
+   "year": 2010
+  },
+  "z41acfcf900040caa": {
+   "category": 4,
+   "reason": "78 m from the track",
+   "name": "",
+   "address": "Heinrichstrasse 52",
+   "egid": 150444,
+   "floors": 3,
+   "year": 1873
+  },
+  "z41acfcf900040b11": {
+   "category": 5,
+   "reason": "207 m from the track",
+   "name": "",
+   "address": "Josefstrasse 103",
+   "egid": 150347,
+   "floors": 5,
+   "year": 1897
+  },
+  "z41acfcf90004080c": {
+   "category": 5,
+   "reason": "141 m from the track",
+   "name": "",
+   "address": "Langstrasse 225",
+   "egid": 150332,
+   "floors": 5,
+   "year": 1892
+  },
+  "z41acfcf900040b5a": {
+   "category": 5,
+   "reason": "172 m from the track",
+   "name": "",
+   "address": "",
+   "egid": 2365918,
+   "floors": 5,
+   "year": 1948
+  },
+  "z46f2956b00000337": {
+   "category": 5,
+   "reason": "209 m from the track",
+   "name": "",
+   "address": "Hönggerstrasse 35",
+   "egid": 166955,
+   "floors": 6,
+   "year": 1889
+  },
+  "z41acfcf900040be1": {
+   "category": 4,
+   "reason": "119 m from the track",
+   "name": "",
+   "address": "Ottostrasse 5",
+   "egid": 150042,
+   "floors": 8,
+   "year": 1899
+  },
+  "z41acfcf900040bbd": {
+   "category": 4,
+   "reason": "112 m from the track",
+   "name": "Haus Zueflucht",
+   "address": "Fabrikstrasse 28",
+   "egid": 150154,
+   "floors": 6,
+   "year": 1911
+  },
+  "z41acfcf900040465": {
+   "category": 3,
+   "reason": "faces the track at 26 m",
+   "name": "",
+   "address": "Röntgenstrasse 88",
+   "egid": 150143,
+   "floors": 6,
+   "year": 1926
+  },
+  "z41acfcf900040b72": {
+   "category": 5,
+   "reason": "133 m from the track",
+   "name": "",
+   "address": "Motorenstrasse 14",
+   "egid": 150207,
+   "floors": 5,
+   "year": 1897
+  },
+  "z41acfcf900040462": {
+   "category": 4,
+   "reason": "53 m from the track",
+   "name": "",
+   "address": "Röntgenstrasse 84",
+   "egid": 150149,
+   "floors": 6,
+   "year": 1923
+  },
+  "z45b11adc00003c8a": {
+   "category": 3,
+   "reason": "faces the track at 24 m",
+   "name": "",
+   "address": "Fierzgasse 16",
+   "egid": 150432,
+   "floors": 6,
+   "year": 1900
+  },
+  "z45b11ae500003d9b": {
+   "category": 4,
+   "reason": "100 m from the track",
+   "name": "",
+   "address": "Sihlquai 303",
+   "egid": 302005614,
+   "floors": 8,
+   "year": 1975
+  },
+  "z41acfcf900040bce": {
+   "category": 5,
+   "reason": "191 m from the track",
+   "name": "",
+   "address": "Albertstrasse 7",
+   "egid": 150071,
+   "floors": 6,
+   "year": 1900
+  },
+  "z45b11ad400003bb7": {
+   "category": 5,
+   "reason": "191 m from the track",
+   "name": "",
+   "address": "Albertstrasse 5",
+   "egid": 150070,
+   "floors": 6,
+   "year": 1920
+  },
+  "z42a98da800000024": {
+   "category": 5,
+   "reason": "195 m from the track",
+   "name": "",
+   "address": "Sihlquai 101",
+   "egid": 302020164,
+   "floors": 12,
+   "year": 2005
+  },
+  "z45b11ad700003c04": {
+   "category": 3,
+   "reason": "faces the track at 27 m",
+   "name": "",
+   "address": "Motorenstrasse 4",
+   "egid": 150235,
+   "floors": 6,
+   "year": 1909
+  },
+  "z45adec6c00000043": {
+   "category": 5,
+   "reason": "157 m from the track",
+   "name": "",
+   "address": "",
+   "egid": 302022066,
+   "floors": 8,
+   "year": 2006
+  },
+  "z45b11ae300003d4f": {
+   "category": 4,
+   "reason": "65 m from the track",
+   "name": "",
+   "address": "Gasometerstrasse 39",
+   "egid": 150250,
+   "floors": 6,
+   "year": 1909
+  },
+  "z41acfcf900040cb0": {
+   "category": 4,
+   "reason": "79 m from the track",
+   "name": "",
+   "address": "Heinrichstrasse 56",
+   "egid": 150446,
+   "floors": 3,
+   "year": 1873
+  },
+  "z45b11ae100003d21": {
+   "category": 3,
+   "reason": "faces the track at 11 m",
+   "name": "",
+   "address": "Limmatstrasse 165",
+   "egid": 150316,
+   "floors": 7,
+   "year": 1908
+  },
+  "z41acfcf900040d67": {
+   "category": 4,
+   "reason": "100 m from the track",
+   "name": "SfGZ Schule für Gestaltung Zürich",
+   "address": "Ausstellungsstrasse 104",
+   "egid": 150400,
+   "floors": 10,
+   "year": 1978
+  },
+  "z41acfcf900041acd": {
+   "category": 4,
+   "reason": "82 m from the track",
+   "name": "",
+   "address": "Kornhausbrücke 3",
+   "egid": 150391,
+   "floors": 7,
+   "year": 1930
+  },
+  "z41acfcf900040b89": {
+   "category": 5,
+   "reason": "226 m from the track",
+   "name": "",
+   "address": "Quellenstrasse 6",
+   "egid": 150199,
+   "floors": 6,
+   "year": 1891
+  },
+  "z45b11ae200003d45": {
+   "category": 4,
+   "reason": "67 m from the track",
+   "name": "",
+   "address": "Heinrichstrasse 80",
+   "egid": 150317,
+   "floors": 7,
+   "year": 1908
+  },
+  "z41acfcf900040445": {
+   "category": 3,
+   "reason": "faces the track at 10 m",
+   "name": "",
+   "address": "Limmatstrasse 285",
+   "egid": 150856,
+   "floors": 8,
+   "year": 1948
+  },
+  "z45b11adf00003ce0": {
+   "category": 4,
+   "reason": "81 m from the track",
+   "name": "",
+   "address": "Ausstellungsstrasse 91",
+   "egid": 302005210,
+   "floors": 1,
+   "year": 1980
+  },
+  "z41acfcf9000407c3": {
+   "category": 4,
+   "reason": "66 m from the track",
+   "name": "",
+   "address": "Heinrichstrasse 114",
+   "egid": 150226,
+   "floors": 5,
+   "year": 1987
+  },
+  "z41acfcf900040c6a": {
+   "category": 5,
+   "reason": "177 m from the track",
+   "name": "",
+   "address": "Josefstrasse 91",
+   "egid": 2366305,
+   "floors": 8,
+   "year": 1895
+  },
+  "z41acfcf900040450": {
+   "category": 5,
+   "reason": "150 m from the track",
+   "name": "",
+   "address": "",
+   "egid": 9011831,
+   "floors": 3,
+   "year": 1888
+  },
+  "z41acfcf900040b7f": {
+   "category": 5,
+   "reason": "155 m from the track",
+   "name": "",
+   "address": "Gasometerstrasse 27",
+   "egid": 150268,
+   "floors": 7,
+   "year": 1896
+  },
+  "z41acfcf9000407c5": {
+   "category": 5,
+   "reason": "224 m from the track",
+   "name": "",
+   "address": "",
+   "egid": 150086,
+   "floors": 5,
+   "year": 1914
+  },
+  "z41acfcf90004045a": {
+   "category": 4,
+   "reason": "97 m from the track",
+   "name": "",
+   "address": "Limmatstrasse 230",
+   "egid": 9083906,
+   "floors": 3,
+   "year": 1968
+  },
+  "z45b11ae200003d38": {
+   "category": 4,
+   "reason": "52 m from the track",
+   "name": "",
+   "address": "Gasometerstrasse 40",
+   "egid": 150311,
+   "floors": 6,
+   "year": 1908
+  },
+  "z41acfcf900040cae": {
+   "category": 4,
+   "reason": "100 m from the track",
+   "name": "",
+   "address": "Heinrichstrasse 55",
+   "egid": 150512,
+   "floors": 4,
+   "year": 1874
+  },
+  "z41acfcf900040427": {
+   "category": 3,
+   "reason": "faces the track at 34 m",
+   "name": "",
+   "address": "",
+   "egid": 150862,
+   "floors": 8,
+   "year": 1897
+  },
+  "z41afa376000218e4": {
+   "category": 5,
+   "reason": "226 m from the track",
+   "name": "",
+   "address": "Hönggerstrasse 25",
+   "egid": 166952,
+   "floors": 6,
+   "year": 1894
+  },
+  "z41acfcf900040b4e": {
+   "category": 5,
+   "reason": "201 m from the track",
+   "name": "",
+   "address": "",
+   "egid": 150181,
+   "floors": 7,
+   "year": 1929
+  },
+  "z41acfcf90004043c": {
+   "category": 5,
+   "reason": "191 m from the track",
+   "name": "",
+   "address": "",
+   "egid": 150055,
+   "floors": 7,
+   "year": 1928
+  },
+  "z41acfcf900040bad": {
+   "category": 5,
+   "reason": "134 m from the track",
+   "name": "",
+   "address": "Luisenstrasse 37",
+   "egid": 2366288,
+   "floors": 2,
+   "year": 1894
+  },
+  "z41acfcf900040b3a": {
+   "category": 4,
+   "reason": "65 m from the track",
+   "name": "Fabrikhof",
+   "address": "Fabrikstrasse 23",
+   "egid": 150175,
+   "floors": 7,
+   "year": 1898
+  },
+  "z4f02c7683443001c": {
+   "category": 4,
+   "reason": "19 m from the track",
+   "name": "",
+   "address": "Escher-Wyss-Platz 1",
+   "egid": 302061239,
+   "floors": 3,
+   "year": 2011
+  },
+  "z45b11ae000003d00": {
+   "category": 4,
+   "reason": "97 m from the track",
+   "name": "",
+   "address": "Hardstrasse 325",
+   "egid": 150813,
+   "floors": 5,
+   "year": 1912
+  },
+  "z45b11adc00003ca1": {
+   "category": 4,
+   "reason": "81 m from the track",
+   "name": "",
+   "address": "",
+   "egid": 2366465,
+   "floors": 7,
+   "year": 1987
+  },
+  "z41acfcf900040c94": {
+   "category": 4,
+   "reason": "58 m from the track",
+   "name": "",
+   "address": "Mattengasse 49",
+   "egid": 150440,
+   "floors": 4,
+   "year": 1876
+  },
+  "z41acfcf900040cff": {
+   "category": 4,
+   "reason": "67 m from the track",
+   "name": "",
+   "address": "Langstrasse 239",
+   "egid": 150321,
+   "floors": 7,
+   "year": 1893
+  },
+  "z45b11ae000003cfb": {
+   "category": 4,
+   "reason": "66 m from the track",
+   "name": "",
+   "address": "",
+   "egid": 302022649,
+   "floors": 1,
+   "year": 1876
+  },
+  "z41acfcf900041bda": {
+   "category": 5,
+   "reason": "159 m from the track",
+   "name": "",
+   "address": "",
+   "egid": 302005883,
+   "floors": 11,
+   "year": 2002
+  },
+  "z41acfcf900040caf": {
+   "category": 4,
+   "reason": "80 m from the track",
+   "name": "",
+   "address": "Heinrichstrasse 54",
+   "egid": 150445,
+   "floors": 2,
+   "year": 1873
+  },
+  "z4fa7c6082a280039": {
+   "category": 5,
+   "reason": "225 m from the track",
+   "name": "",
+   "address": "Viaduktstrasse 43",
+   "egid": 302030070,
+   "floors": 2,
+   "year": 2010
+  },
+  "z45b11acd00003adf": {
+   "category": 1,
+   "reason": "at a stop, faces the track 14 m from it",
+   "name": "",
+   "address": "Fabrikstrasse 7",
+   "egid": 150379,
+   "floors": 6,
+   "year": 1985
+  },
+  "z41acfcf900040b75": {
+   "category": 4,
+   "reason": "97 m from the track",
+   "name": "",
+   "address": "Heinrichstrasse 87",
+   "egid": 150255,
+   "floors": 5,
+   "year": 1896
+  },
+  "z41acfcf900040457": {
+   "category": 1,
+   "reason": "at a stop, faces the track 43 m from it",
+   "name": "",
+   "address": "Limmatstrasse 204",
+   "egid": 150382,
+   "floors": 8,
+   "year": 1897
+  },
+  "z41acfcf900040cb7": {
+   "category": 5,
+   "reason": "137 m from the track",
+   "name": "",
+   "address": "Luisenstrasse 34",
+   "egid": 150329,
+   "floors": 5,
+   "year": 1894
+  },
+  "z45b11ad500003bbc": {
+   "category": 5,
+   "reason": "176 m from the track",
+   "name": "",
+   "address": "Ausstellungsstrasse 79",
+   "egid": 302005305,
+   "floors": 2,
+   "year": 1909
+  },
+  "z51cbd6d9293d0012": {
+   "category": 5,
+   "reason": "218 m from the track",
+   "name": "",
+   "address": "Ackerstrasse 21",
+   "egid": 302034071,
+   "floors": 7,
+   "year": 2011
+  },
+  "z41acfcf900040b70": {
+   "category": 5,
+   "reason": "182 m from the track",
+   "name": "",
+   "address": "Motorenstrasse 20",
+   "egid": 150210,
+   "floors": 7,
+   "year": 1898
+  },
+  "z41acfcf900040b43": {
+   "category": 1,
+   "reason": "at a stop, faces the track 43 m from it",
+   "name": "",
+   "address": "",
+   "egid": 150240,
+   "floors": 4,
+   "year": 1899
+  },
+  "z45b11ae100003d15": {
+   "category": 1,
+   "reason": "at a stop, faces the track 29 m from it",
+   "name": "",
+   "address": "Limmatplatz 7",
+   "egid": 2366525,
+   "floors": 6,
+   "year": 1930
+  },
+  "z41afacb000023f2e": {
+   "category": 5,
+   "reason": "203 m from the track",
+   "name": "",
+   "address": "Breitensteinstrasse 11b",
+   "egid": 302014805,
+   "floors": 1,
+   "year": 1965
+  },
+  "z58d39b3e536f0087": {
+   "category": 5,
+   "reason": "197 m from the track",
+   "name": "",
+   "address": "Hönggerstrasse 65",
+   "egid": 302061344,
+   "floors": 6,
+   "year": 2015
+  },
+  "z41afa37600021906": {
+   "category": 5,
+   "reason": "227 m from the track",
+   "name": "",
+   "address": "Wasserwerkstrasse 137a",
+   "egid": 302014406,
+   "floors": 1,
+   "year": 1930
+  },
+  "z41acfcf900040d13": {
+   "category": 1,
+   "reason": "at a stop, faces the track 24 m from it",
+   "name": "",
+   "address": "",
+   "egid": 150326,
+   "floors": 6,
+   "year": 1933
+  },
+  "z41acfcf900040b67": {
+   "category": 5,
+   "reason": "138 m from the track",
+   "name": "",
+   "address": "",
+   "egid": 150219,
+   "floors": 4,
+   "year": 1886
+  },
+  "z41acfcf900040441": {
+   "category": 4,
+   "reason": "50 m from the track",
+   "name": "",
+   "address": "",
+   "egid": 150839,
+   "floors": 7,
+   "year": 1927
+  },
+  "z41acfcf900040c81": {
+   "category": 5,
+   "reason": "131 m from the track",
+   "name": "",
+   "address": "Johannesgasse 6",
+   "egid": 3169133,
+   "floors": 4,
+   "year": 1876
+  },
+  "z41acfcf90004033e": {
+   "category": 5,
+   "reason": "192 m from the track",
+   "name": "",
+   "address": "Josefstrasse 60",
+   "egid": 302004462,
+   "floors": 1,
+   "year": 1962
+  },
+  "z45b11adc00003c85": {
+   "category": 4,
+   "reason": "119 m from the track",
+   "name": "",
+   "address": "",
+   "egid": 150039,
+   "floors": 7,
+   "year": 1926
+  },
+  "z41acfcf900040cb8": {
+   "category": 5,
+   "reason": "140 m from the track",
+   "name": "",
+   "address": "Josefstrasse 106",
+   "egid": 2366280,
+   "floors": 3,
+   "year": 1894
+  },
+  "z41acfcf900040c7b": {
+   "category": 5,
+   "reason": "222 m from the track",
+   "name": "",
+   "address": "Mattengasse 19",
+   "egid": 150529,
+   "floors": 2,
+   "year": 1897
+  },
+  "z41acfcf900040b39": {
+   "category": 4,
+   "reason": "51 m from the track",
+   "name": "",
+   "address": "Fabrikstrasse 21",
+   "egid": 150169,
+   "floors": 6,
+   "year": 1892
+  },
+  "z41acfcf900040461": {
+   "category": 3,
+   "reason": "faces the track at 28 m",
+   "name": "",
+   "address": "Limmatstrasse 209",
+   "egid": 150139,
+   "floors": 6,
+   "year": 1923
+  },
+  "z4fa7cd812a280040": {
+   "category": 5,
+   "reason": "162 m from the track",
+   "name": "",
+   "address": "Viaduktstrasse 29",
+   "egid": 302030063,
+   "floors": 2,
+   "year": 2010
+  },
+  "z58d3a83fc27d0005": {
+   "category": 5,
+   "reason": "194 m from the track",
+   "name": "",
+   "address": "Hönggerstrasse",
+   "egid": 302061342,
+   "floors": 6,
+   "year": 2015
+  },
+  "z45b11ad800003c1f": {
+   "category": 3,
+   "reason": "faces the track at 11 m",
+   "name": "",
+   "address": "Motorenstrasse 1",
+   "egid": 150246,
+   "floors": 7,
+   "year": 1909
+  },
+  "z41acfcf900040d02": {
+   "category": 4,
+   "reason": "99 m from the track",
+   "name": "",
+   "address": "Heinrichstrasse 77",
+   "egid": 150310,
+   "floors": 5,
+   "year": 1895
+  },
+  "z41acfcf900040cc0": {
+   "category": 4,
+   "reason": "119 m from the track",
+   "name": "",
+   "address": "Marstallweg 15",
+   "egid": 150472,
+   "floors": 5,
+   "year": 1881
+  },
+  "z45b11ae300003d56": {
+   "category": 5,
+   "reason": "210 m from the track",
+   "name": "",
+   "address": "",
+   "egid": 150066,
+   "floors": 5,
+   "year": 1990
+  },
+  "z560159d659840034": {
+   "category": 5,
+   "reason": "232 m from the track",
+   "name": "Escherterrassen",
+   "address": "",
+   "egid": 302030136,
+   "floors": 9,
+   "year": 2014
+  },
+  "z41acfcf900040c8e": {
+   "category": 4,
+   "reason": "93 m from the track",
+   "name": "",
+   "address": "Heinrichstrasse 36",
+   "egid": 150458,
+   "floors": 2,
+   "year": 1874
+  },
+  "z41acfcf900040d1c": {
+   "category": 4,
+   "reason": "104 m from the track",
+   "name": "",
+   "address": "Gasometerstrasse 55",
+   "egid": 302004296,
+   "floors": 1,
+   "year": 1941
+  },
+  "z45b11ada00003c65": {
+   "category": 5,
+   "reason": "140 m from the track",
+   "name": "",
+   "address": "Gasometerstrasse 29b",
+   "egid": 302024127,
+   "floors": 2,
+   "year": 1896
+  },
+  "z45b11ad900003c4a": {
+   "category": 4,
+   "reason": "99 m from the track",
+   "name": "",
+   "address": "Quellenstrasse 37",
+   "egid": 150227,
+   "floors": 5,
+   "year": 1979
+  },
+  "z41acfcf900040cc2": {
+   "category": 5,
+   "reason": "127 m from the track",
+   "name": "",
+   "address": "",
+   "egid": 150469,
+   "floors": 6,
+   "year": 1986
+  },
+  "z45b11adf00003ce1": {
+   "category": 4,
+   "reason": "65 m from the track",
+   "name": "",
+   "address": "Limmatstrasse 114",
+   "egid": 9083913,
+   "floors": 3,
+   "year": 1980
+  },
+  "z41acfcf900040cac": {
+   "category": 4,
+   "reason": "101 m from the track",
+   "name": "",
+   "address": "Heinrichstrasse 51",
+   "egid": 150510,
+   "floors": 3,
+   "year": 1874
+  },
+  "z41acfcf900040bd3": {
+   "category": 5,
+   "reason": "199 m from the track",
+   "name": "",
+   "address": "Ottostrasse 15",
+   "egid": 150074,
+   "floors": 6,
+   "year": 1899
+  },
+  "z41acfcf900040bc2": {
+   "category": 5,
+   "reason": "175 m from the track",
+   "name": "",
+   "address": "Röntgenstrasse 66",
+   "egid": 150158,
+   "floors": 5,
+   "year": 1923
+  },
+  "z41acfcf900040d72": {
+   "category": 5,
+   "reason": "131 m from the track",
+   "name": "",
+   "address": "",
+   "egid": 2365881,
+   "floors": 4,
+   "year": 1827
+  },
+  "z41acfcf900040c6e": {
+   "category": 5,
+   "reason": "210 m from the track",
+   "name": "",
+   "address": "Langstrasse 210",
+   "egid": 150517,
+   "floors": 5,
+   "year": 1894
+  },
+  "z41acfcf900040b58": {
+   "category": 5,
+   "reason": "192 m from the track",
+   "name": "",
+   "address": "Josefstrasse 154",
+   "egid": 150188,
+   "floors": 5,
+   "year": 1889
+  },
+  "z41acfcf900041b76": {
+   "category": 4,
+   "reason": "99 m from the track",
+   "name": "",
+   "address": "Heinrichstrasse 95",
+   "egid": 150231,
+   "floors": 5,
+   "year": 1897
+  },
+  "z41acfcf90004041c": {
+   "category": 4,
+   "reason": "93 m from the track",
+   "name": "",
+   "address": "Heinrichstrasse 210",
+   "egid": 150833,
+   "floors": 6,
+   "year": 1929
+  },
+  "z41acfcf900040463": {
+   "category": 4,
+   "reason": "51 m from the track",
+   "name": "",
+   "address": "Röntgenstrasse 82",
+   "egid": 150148,
+   "floors": 7,
+   "year": 1923
+  },
+  "z41acfcf900040ba8": {
+   "category": 5,
+   "reason": "150 m from the track",
+   "name": "",
+   "address": "Luisenstrasse 35",
+   "egid": 150302,
+   "floors": 5,
+   "year": 1895
+  },
+  "z41acfcf900040bb6": {
+   "category": 5,
+   "reason": "214 m from the track",
+   "name": "",
+   "address": "",
+   "egid": 150085,
+   "floors": 3,
+   "year": 1914
+  },
+  "z41acfcf900040bae": {
+   "category": 5,
+   "reason": "139 m from the track",
+   "name": "",
+   "address": "Heinrichstrasse 143",
+   "egid": 2366502,
+   "floors": 1,
+   "year": 1926
+  },
+  "z41acfcf900040b44": {
+   "category": 4,
+   "reason": "34 m from the track",
+   "name": "",
+   "address": "Limmatstrasse 183",
+   "egid": 2366055,
+   "floors": 2,
+   "year": 1875
+  },
+  "z41acfcf900040b73": {
+   "category": 5,
+   "reason": "151 m from the track",
+   "name": "",
+   "address": "Motorenstrasse 16",
+   "egid": 150208,
+   "floors": 5,
+   "year": 1896
+  },
+  "z41acfcf900040c63": {
+   "category": 5,
+   "reason": "179 m from the track",
+   "name": "",
+   "address": "Josefstrasse 81",
+   "egid": 150536,
+   "floors": 6,
+   "year": 1894
+  },
+  "z41acfcf900040cc6": {
+   "category": 5,
+   "reason": "168 m from the track",
+   "name": "Berufsschule Mode und Gestaltung",
+   "address": "Ackerstrasse 30",
+   "egid": 150494,
+   "floors": 6,
+   "year": 1963
+  },
+  "z45b11bb700005565": {
+   "category": 5,
+   "reason": "179 m from the track",
+   "name": "",
+   "address": "Wipkingerplatz 1",
+   "egid": 9011909,
+   "floors": 1,
+   "year": 1965
+  },
+  "z41acfcf900040458": {
+   "category": 3,
+   "reason": "faces the track at 9 m",
+   "name": "",
+   "address": "Limmatstrasse 206",
+   "egid": 150383,
+   "floors": 8,
+   "year": 1897
+  },
+  "z41acfcf900040cba": {
+   "category": 5,
+   "reason": "122 m from the track",
+   "name": "",
+   "address": "Heinrichstrasse 69",
+   "egid": 2366257,
+   "floors": 4,
+   "year": 1894
+  },
+  "z56bb42a772840006": {
+   "category": 4,
+   "reason": "71 m from the track",
+   "name": "Wiel Arets Architect",
+   "address": "Limmatstrasse 256",
+   "egid": 302030141,
+   "floors": 7,
+   "year": 2013
+  },
+  "z45b11ad500003bc7": {
+   "category": 5,
+   "reason": "230 m from the track",
+   "name": "",
+   "address": "Josefstrasse 170",
+   "egid": 150075,
+   "floors": 7,
+   "year": 1920
+  },
+  "z45b11ad700003c02": {
+   "category": 3,
+   "reason": "faces the track at 11 m",
+   "name": "",
+   "address": "Limmatstrasse 181",
+   "egid": 150238,
+   "floors": 7,
+   "year": 1909
+  },
+  "z41acfcf90004044f": {
+   "category": 1,
+   "reason": "at a stop, faces the track 36 m from it",
+   "name": "",
+   "address": "Limmatstrasse 273",
+   "egid": 150855,
+   "floors": 6,
+   "year": 1911
+  },
+  "z41acfcf900040433": {
+   "category": 4,
+   "reason": "92 m from the track",
+   "name": "",
+   "address": "Sihlquai 340",
+   "egid": 2366573,
+   "floors": 4,
+   "year": 1938
+  },
+  "z45b11adc00003c8b": {
+   "category": 1,
+   "reason": "at a stop, faces the track 25 m from it",
+   "name": "",
+   "address": "Limmatplatz 1",
+   "egid": 150431,
+   "floors": 5,
+   "year": 1881
+  },
+  "z41acfcf900040ca5": {
+   "category": 4,
+   "reason": "100 m from the track",
+   "name": "",
+   "address": "Heinrichstrasse 47",
+   "egid": 150509,
+   "floors": 3,
+   "year": 1873
+  },
+  "z41acfcf900040cbe": {
+   "category": 4,
+   "reason": "103 m from the track",
+   "name": "",
+   "address": "Ackerstrasse 54",
+   "egid": 150465,
+   "floors": 2,
+   "year": 1879
+  },
+  "z41acfcf900040f79": {
+   "category": 1,
+   "reason": "at a stop, faces the track 40 m from it",
+   "name": "",
+   "address": "",
+   "egid": 150371,
+   "floors": 5,
+   "year": 1986
+  },
+  "z45f0ffb600000005": {
+   "category": 5,
+   "reason": "143 m from the track",
+   "name": "",
+   "address": "",
+   "egid": 302022072,
+   "floors": 7,
+   "year": 2006
+  },
+  "z41acfcf900040c6d": {
+   "category": 5,
+   "reason": "196 m from the track",
+   "name": "",
+   "address": "Langstrasse 212",
+   "egid": 150518,
+   "floors": 5,
+   "year": 1894
+  },
+  "z41acfcf900040d05": {
+   "category": 4,
+   "reason": "118 m from the track",
+   "name": "",
+   "address": "Luisenstrasse 41",
+   "egid": 150303,
+   "floors": 7,
+   "year": 1894
+  },
+  "z41acfcf900040c9a": {
+   "category": 4,
+   "reason": "78 m from the track",
+   "name": "",
+   "address": "Heinrichstrasse 48",
+   "egid": 150442,
+   "floors": 3,
+   "year": 1873
+  },
+  "z45b11ae400003d64": {
+   "category": 3,
+   "reason": "faces the track at 10 m",
+   "name": "",
+   "address": "Limmatstrasse 291a",
+   "egid": 302004497,
+   "floors": 7,
+   "year": 1986
+  },
+  "z41acfcf900040c90": {
+   "category": 4,
+   "reason": "77 m from the track",
+   "name": "",
+   "address": "Fierzgasse 7",
+   "egid": 150453,
+   "floors": 3,
+   "year": 1875
+  },
+  "z41acfcf900040439": {
+   "category": 4,
+   "reason": "94 m from the track",
+   "name": "",
+   "address": "Hardstrasse 319",
+   "egid": 2365931,
+   "floors": 8,
+   "year": 1953
+  },
+  "z41acfcf900040d5e": {
+   "category": 4,
+   "reason": "51 m from the track",
+   "name": "",
+   "address": "Ausstellungsstrasse 103",
+   "egid": 302005705,
+   "floors": 1,
+   "year": 1997
+  },
+  "z41acfcf900040b40": {
+   "category": 4,
+   "reason": "44 m from the track",
+   "name": "",
+   "address": "Heinrichstrasse 118",
+   "egid": 150165,
+   "floors": 4,
+   "year": 1898
+  },
+  "z41acfcf90004041f": {
+   "category": 4,
+   "reason": "117 m from the track",
+   "name": "",
+   "address": "",
+   "egid": 3169167,
+   "floors": 8,
+   "year": 1898
+  },
+  "z41acfcf900040b7b": {
+   "category": 5,
+   "reason": "121 m from the track",
+   "name": "",
+   "address": "Gasometerstrasse 33",
+   "egid": 302005052,
+   "floors": 2,
+   "year": 1895
+  },
+  "z41acfcf900040452": {
+   "category": 5,
+   "reason": "149 m from the track",
+   "name": "",
+   "address": "",
+   "egid": 150373,
+   "floors": 7,
+   "year": 1899
+  },
+  "z41acfcf900040b12": {
+   "category": 5,
+   "reason": "216 m from the track",
+   "name": "",
+   "address": "Langstrasse 209",
+   "egid": 150345,
+   "floors": 5,
+   "year": 1897
+  },
+  "z41acfcf900040c88": {
+   "category": 4,
+   "reason": "103 m from the track",
+   "name": "",
+   "address": "Heinrichstrasse 41",
+   "egid": 150502,
+   "floors": 3,
+   "year": 1873
+  },
+  "z41acfcf90004197f": {
+   "category": 4,
+   "reason": "71 m from the track",
+   "name": "",
+   "address": "",
+   "egid": 150036,
+   "floors": 11,
+   "year": 1967
+  },
+  "z41acfcf900040c9f": {
+   "category": 4,
+   "reason": "74 m from the track",
+   "name": "",
+   "address": "Ackerstrasse 57",
+   "egid": 150468,
+   "floors": 6,
+   "year": 1881
+  },
+  "z5ef0b53c3b550191": {
+   "category": 4,
+   "reason": "99 m from the track",
+   "name": "Quartierzentrum Schütze",
+   "address": "Heinrichstrasse 238",
+   "egid": 302063336,
+   "floors": 8,
+   "year": 2019
+  },
+  "z45b11ae400003d65": {
+   "category": 3,
+   "reason": "faces the track at 9 m",
+   "name": "",
+   "address": "Limmatstrasse 291",
+   "egid": 150857,
+   "floors": 6,
+   "year": 1952
+  },
+  "z45b11adb00003c77": {
+   "category": 4,
+   "reason": "110 m from the track",
+   "name": "",
+   "address": "",
+   "egid": 150040,
+   "floors": 7,
+   "year": 1926
+  },
+  "z41acfcf900040b78": {
+   "category": 5,
+   "reason": "129 m from the track",
+   "name": "",
+   "address": "Motorenstrasse 15",
+   "egid": 150258,
+   "floors": 5,
+   "year": 1897
+  },
+  "z41acfcf900040ba6": {
+   "category": 4,
+   "reason": "114 m from the track",
+   "name": "",
+   "address": "Gasometerstrasse 34",
+   "egid": 150306,
+   "floors": 7,
+   "year": 1894
+  },
+  "z5baa3d7965be0021": {
+   "category": 5,
+   "reason": "141 m from the track",
+   "name": "Stiftung St. Jakob",
+   "address": "Viaduktstrasse 20",
+   "egid": 302062473,
+   "floors": 8,
+   "year": 2018
+  },
+  "z41acfcf900040c9b": {
+   "category": 4,
+   "reason": "74 m from the track",
+   "name": "",
+   "address": "Fierzgasse 4",
+   "egid": 150451,
+   "floors": 6,
+   "year": 1882
+  },
+  "z45b11acd00003ae1": {
+   "category": 1,
+   "reason": "at a stop, faces the track 17 m from it",
+   "name": "",
+   "address": "Limmatstrasse 184",
+   "egid": 150384,
+   "floors": 6,
+   "year": 1985
+  },
+  "z46f2956b00000321": {
+   "category": 5,
+   "reason": "199 m from the track",
+   "name": "",
+   "address": "Hönggerstrasse 39a",
+   "egid": 302014479,
+   "floors": 1,
+   "year": 1878
+  },
+  "z41acfcf900040cc9": {
+   "category": 4,
+   "reason": "104 m from the track",
+   "name": "",
+   "address": "Langstrasse 234",
+   "egid": 150521,
+   "floors": 3,
+   "year": 1874
+  },
+  "z41acfcf900040bb0": {
+   "category": 5,
+   "reason": "128 m from the track",
+   "name": "",
+   "address": "",
+   "egid": 150145,
+   "floors": 5,
+   "year": 1909
+  },
+  "z41acfcf900040c64": {
+   "category": 5,
+   "reason": "191 m from the track",
+   "name": "",
+   "address": "Mattengasse 24",
+   "egid": 150540,
+   "floors": 6,
+   "year": 1895
+  },
+  "z41afa3760002182c": {
+   "category": 5,
+   "reason": "261 m from the track",
+   "name": "",
+   "address": "Breitensteinstrasse 19",
+   "egid": 166391,
+   "floors": 4,
+   "year": 1980
+  },
+  "z41acfcf900040421": {
+   "category": 4,
+   "reason": "93 m from the track",
+   "name": "",
+   "address": "",
+   "egid": 150848,
+   "floors": 6,
+   "year": 1899
+  },
+  "z41acfcf900040ca1": {
+   "category": 5,
+   "reason": "160 m from the track",
+   "name": "",
+   "address": "Ackerstrasse 31",
+   "egid": 150522,
+   "floors": 7,
+   "year": 1974
+  },
+  "z45f1000e00000007": {
+   "category": 5,
+   "reason": "165 m from the track",
+   "name": "",
+   "address": "",
+   "egid": 302022073,
+   "floors": 7,
+   "year": 2006
+  },
+  "z41acfcf900040b37": {
+   "category": 5,
+   "reason": "160 m from the track",
+   "name": "",
+   "address": "Josefstrasse 112",
+   "egid": 150338,
+   "floors": 7,
+   "year": 1894
+  },
+  "z41acfcf900040bbe": {
+   "category": 5,
+   "reason": "125 m from the track",
+   "name": "",
+   "address": "",
+   "egid": 150155,
+   "floors": 6,
+   "year": 1911
+  },
+  "z45b11adb00003c76": {
+   "category": 5,
+   "reason": "166 m from the track",
+   "name": "",
+   "address": "",
+   "egid": 150050,
+   "floors": 7,
+   "year": 1927
+  },
+  "z41acfcf900040b7a": {
+   "category": 5,
+   "reason": "160 m from the track",
+   "name": "",
+   "address": "Motorenstrasse 21",
+   "egid": 150260,
+   "floors": 5,
+   "year": 1897
+  },
+  "z41acfcf900040d07": {
+   "category": 5,
+   "reason": "122 m from the track",
+   "name": "",
+   "address": "Luisenstrasse 38",
+   "egid": 150330,
+   "floors": 6,
+   "year": 1894
+  },
+  "z45b11adc00003c97": {
+   "category": 1,
+   "reason": "at a stop, faces the track 37 m from it",
+   "name": "",
+   "address": "Fierzgasse 22",
+   "egid": 150433,
+   "floors": 5,
+   "year": 1900
+  },
+  "z41acfcf900040d17": {
+   "category": 5,
+   "reason": "140 m from the track",
+   "name": "",
+   "address": "",
+   "egid": 2366475,
+   "floors": 5,
+   "year": 1923
+  },
+  "z45b11ada00003c66": {
+   "category": 5,
+   "reason": "143 m from the track",
+   "name": "",
+   "address": "",
+   "egid": 302022577,
+   "floors": 1,
+   "year": 1895
+  },
+  "z41acfcf900040c96": {
+   "category": 4,
+   "reason": "58 m from the track",
+   "name": "",
+   "address": "Fierzgasse 23",
+   "egid": 150437,
+   "floors": 4,
+   "year": 1876
+  },
+  "z41acfcf900040c77": {
+   "category": 5,
+   "reason": "183 m from the track",
+   "name": "",
+   "address": "Langstrasse 215",
+   "egid": 150348,
+   "floors": 7,
+   "year": 1896
+  },
+  "z41acfcf900040b9e": {
+   "category": 4,
+   "reason": "63 m from the track",
+   "name": "",
+   "address": "Quellenstrasse 40",
+   "egid": 150242,
+   "floors": 6,
+   "year": 1896
+  },
+  "z45b11ac600003a17": {
+   "category": 4,
+   "reason": "75 m from the track",
+   "name": "",
+   "address": "Wilhelmstrasse 10",
+   "egid": 9011510,
+   "floors": 6,
+   "year": 1981
+  },
+  "z41acfcf900040bc0": {
+   "category": 5,
+   "reason": "155 m from the track",
+   "name": "",
+   "address": "",
+   "egid": 150157,
+   "floors": 7,
+   "year": 1910
+  },
+  "z45b11add00003ca2": {
+   "category": 4,
+   "reason": "66 m from the track",
+   "name": "",
+   "address": "",
+   "egid": 2378323,
+   "floors": 2,
+   "year": 1920
+  },
+  "z45b11ae000003cf9": {
+   "category": 4,
+   "reason": "89 m from the track",
+   "name": "",
+   "address": "Ausstellungsstrasse 89",
+   "egid": 3169145,
+   "floors": 3,
+   "year": 1963
+  },
+  "z41acfcf90004042f": {
+   "category": 4,
+   "reason": "70 m from the track",
+   "name": "",
+   "address": "",
+   "egid": 150873,
+   "floors": 6,
+   "year": 1941
+  },
+  "z41acfcf900040ba3": {
+   "category": 5,
+   "reason": "161 m from the track",
+   "name": "",
+   "address": "Gasometerstrasse 28",
+   "egid": 150269,
+   "floors": 6,
+   "year": 1895
+  },
+  "z41acfcf900040b10": {
+   "category": 5,
+   "reason": "220 m from the track",
+   "name": "",
+   "address": "Luisenstrasse 24",
+   "egid": 150343,
+   "floors": 5,
+   "year": 1897
+  },
+  "z41acfcf900040454": {
+   "category": 5,
+   "reason": "151 m from the track",
+   "name": "",
+   "address": "",
+   "egid": 150375,
+   "floors": 7,
+   "year": 1900
+  },
+  "z41acfcf900040448": {
+   "category": 1,
+   "reason": "at a stop, faces the track 13 m from it",
+   "name": "",
+   "address": "Limmatstrasse 267",
+   "egid": 150854,
+   "floors": 5,
+   "year": 1894
+  },
+  "z41acfcf900040c8c": {
+   "category": 4,
+   "reason": "95 m from the track",
+   "name": "",
+   "address": "Ackerstrasse 47",
+   "egid": 150462,
+   "floors": 3,
+   "year": 1876
+  },
+  "z41acfcf900040469": {
+   "category": 1,
+   "reason": "tower, 50 m",
+   "name": "Silo 71",
+   "address": "Limmatstrasse 240",
+   "egid": 302005085,
+   "floors": 13,
+   "year": 1971
+  },
+  "z41acfcf900040c8a": {
+   "category": 4,
+   "reason": "109 m from the track",
+   "name": "",
+   "address": "Ackerstrasse 43",
+   "egid": 150461,
+   "floors": 4,
+   "year": 1875
+  },
+  "z41acfcf900041b77": {
+   "category": 4,
+   "reason": "51 m from the track",
+   "name": "",
+   "address": "Gasometerstrasse 49",
+   "egid": 302005882,
+   "floors": 2,
+   "year": 2002
+  },
+  "z45b11ae600003d9d": {
+   "category": 1,
+   "reason": "Silo 36",
+   "name": "Silo 36",
+   "address": "Sihlquai 293",
+   "egid": 302005617,
+   "floors": 12,
+   "year": 1936
+  },
+  "z4fa7c7352a28003c": {
+   "category": 5,
+   "reason": "198 m from the track",
+   "name": "",
+   "address": "Viaduktstrasse 37",
+   "egid": 302030067,
+   "floors": 2,
+   "year": 2010
+  },
+  "z41acfcf900040b54": {
+   "category": 5,
+   "reason": "207 m from the track",
+   "name": "",
+   "address": "Josefstrasse 156",
+   "egid": 150189,
+   "floors": 4,
+   "year": 1888
+  },
+  "z41afa376000217f8": {
+   "category": 5,
+   "reason": "170 m from the track",
+   "name": "",
+   "address": "Röschibachstrasse 6",
+   "egid": 166961,
+   "floors": 4,
+   "year": 1878
+  },
+  "z41acfcf900040442": {
+   "category": 1,
+   "reason": "at a stop, faces the track 40 m from it",
+   "name": "",
+   "address": "",
+   "egid": 150838,
+   "floors": 7,
+   "year": 1927
+  },
+  "z41acfcf900040423": {
+   "category": 1,
+   "reason": "at a stop, faces the track 14 m from it",
+   "name": "",
+   "address": "",
+   "egid": 150858,
+   "floors": 7,
+   "year": 1899
+  },
+  "z45b11ad400003bb0": {
+   "category": 4,
+   "reason": "54 m from the track",
+   "name": "",
+   "address": "Limmatstrasse 180b",
+   "egid": 302024248,
+   "floors": 6,
+   "year": 1985
+  },
+  "z41acfcf900040ca3": {
+   "category": 4,
+   "reason": "120 m from the track",
+   "name": "",
+   "address": "Mattengasse 37",
+   "egid": 150506,
+   "floors": 3,
+   "year": 1876
+  },
+  "z41acfcf900040b0f": {
+   "category": 5,
+   "reason": "206 m from the track",
+   "name": "",
+   "address": "Luisenstrasse 26",
+   "egid": 150344,
+   "floors": 5,
+   "year": 1897
+  },
+  "z41acfcf900040b49": {
+   "category": 4,
+   "reason": "119 m from the track",
+   "name": "",
+   "address": "",
+   "egid": 150176,
+   "floors": 7,
+   "year": 1926
+  },
+  "z41acfcf9000407c6": {
+   "category": 5,
+   "reason": "214 m from the track",
+   "name": "",
+   "address": "",
+   "egid": 150087,
+   "floors": 4,
+   "year": 1914
+  },
+  "z41afa37600021909": {
+   "category": 5,
+   "reason": "213 m from the track",
+   "name": "",
+   "address": "Hönggerstrasse 31",
+   "egid": 166954,
+   "floors": 7,
+   "year": 1912
+  },
+  "z41acfcf900040b5b": {
+   "category": 5,
+   "reason": "144 m from the track",
+   "name": "",
+   "address": "",
+   "egid": 2365920,
+   "floors": 3,
+   "year": 1948
+  },
+  "z56bb4b1672840009": {
+   "category": 4,
+   "reason": "67 m from the track",
+   "name": "",
+   "address": "Limmatstrasse 258",
+   "egid": 302030140,
+   "floors": 7,
+   "year": 2013
+  },
+  "z41acfcf900040b0e": {
+   "category": 5,
+   "reason": "192 m from the track",
+   "name": "",
+   "address": "Josefstrasse 107",
+   "egid": 150342,
+   "floors": 6,
+   "year": 1897
+  },
+  "z45b11ae600003dba": {
+   "category": 4,
+   "reason": "79 m from the track",
+   "name": "",
+   "address": "Sihlquai 303a",
+   "egid": 302005619,
+   "floors": 8,
+   "year": 1940
+  },
+  "z41acfcf90004042a": {
+   "category": 4,
+   "reason": "71 m from the track",
+   "name": "",
+   "address": "",
+   "egid": 150866,
+   "floors": 5,
+   "year": 1899
+  },
+  "z45b11ac600003a09": {
+   "category": 4,
+   "reason": "96 m from the track",
+   "name": "",
+   "address": "Heinrichstrasse 250",
+   "egid": 150847,
+   "floors": 5,
+   "year": 1981
+  },
+  "z41acfcf9000407c7": {
+   "category": 5,
+   "reason": "134 m from the track",
+   "name": "",
+   "address": "Gasometerstrasse 31",
+   "egid": 150265,
+   "floors": 7,
+   "year": 1896
+  },
+  "z41acfcf900040bbf": {
+   "category": 5,
+   "reason": "135 m from the track",
+   "name": "",
+   "address": "",
+   "egid": 150156,
+   "floors": 5,
+   "year": 1911
+  },
+  "z45b11ad500003bc5": {
+   "category": 5,
+   "reason": "203 m from the track",
+   "name": "",
+   "address": "Röntgenstrasse 61",
+   "egid": 150081,
+   "floors": 7,
+   "year": 1920
+  },
+  "z41acfcf900040c80": {
+   "category": 4,
+   "reason": "111 m from the track",
+   "name": "",
+   "address": "Heinrichstrasse 35",
+   "egid": 150500,
+   "floors": 4,
+   "year": 1874
+  },
+  "z41acfcf900040b6d": {
+   "category": 5,
+   "reason": "179 m from the track",
+   "name": "",
+   "address": "Quellenstrasse 12",
+   "egid": 150212,
+   "floors": 3,
+   "year": 1889
+  },
+  "z41acfcf900040814": {
+   "category": 4,
+   "reason": "98 m from the track",
+   "name": "",
+   "address": "Limmatstrasse 186",
+   "egid": 150387,
+   "floors": 6,
+   "year": 1985
+  },
+  "z46f2956b00000320": {
+   "category": 5,
+   "reason": "202 m from the track",
+   "name": "",
+   "address": "Hönggerstrasse 39",
+   "egid": 166956,
+   "floors": 5,
+   "year": 1878
+  },
+  "z41acfcf900040c7a": {
+   "category": 5,
+   "reason": "184 m from the track",
+   "name": "",
+   "address": "Josefstrasse 101",
+   "egid": 150340,
+   "floors": 6,
+   "year": 1896
+  },
+  "z41acfcf900040b3d": {
+   "category": 1,
+   "reason": "at a stop, faces the track 9 m from it",
+   "name": "",
+   "address": "Limmatstrasse 195",
+   "egid": 150164,
+   "floors": 6,
+   "year": 1876
+  },
+  "z41acfcf900040b68": {
+   "category": 5,
+   "reason": "158 m from the track",
+   "name": "",
+   "address": "Quellenstrasse 18",
+   "egid": 150215,
+   "floors": 4,
+   "year": 1889
+  },
+  "z41acfcf900041c10": {
+   "category": 5,
+   "reason": "222 m from the track",
+   "name": "",
+   "address": "",
+   "egid": 3169155,
+   "floors": 7,
+   "year": 1957
+  },
+  "z41afa37600021690": {
+   "category": 5,
+   "reason": "201 m from the track",
+   "name": "",
+   "address": "Breitensteinstrasse 11a",
+   "egid": 302014805,
+   "floors": 1,
+   "year": 1965
+  },
+  "z41acfcf900040b36": {
+   "category": 5,
+   "reason": "165 m from the track",
+   "name": "Haus zum Hecht",
+   "address": "Luisenstrasse 31",
+   "egid": 150301,
+   "floors": 7,
+   "year": 1895
+  },
+  "z41acfcf900040d24": {
+   "category": 5,
+   "reason": "134 m from the track",
+   "name": "",
+   "address": "Sihlquai 240",
+   "egid": 150368,
+   "floors": 1,
+   "year": 1827
+  },
+  "z41acfcf900040b3e": {
+   "category": 3,
+   "reason": "faces the track at 32 m",
+   "name": "",
+   "address": "Limmatstrasse 195a",
+   "egid": 302004894,
+   "floors": 1,
+   "year": 1927
+  },
+  "z41acfcf900040ba7": {
+   "category": 4,
+   "reason": "100 m from the track",
+   "name": "",
+   "address": "Gasometerstrasse 36",
+   "egid": 150307,
+   "floors": 6,
+   "year": 1894
+  },
+  "z41acfcf90004042c": {
+   "category": 4,
+   "reason": "52 m from the track",
+   "name": "",
+   "address": "Traugottstrasse 6",
+   "egid": 2366361,
+   "floors": 3,
+   "year": 1899
+  },
+  "z41afa376000217fa": {
+   "category": 5,
+   "reason": "238 m from the track",
+   "name": "",
+   "address": "Breitensteinstrasse 11",
+   "egid": 166389,
+   "floors": 2,
+   "year": 1922
+  },
+  "z41acfcf900040b8d": {
+   "category": 5,
+   "reason": "215 m from the track",
+   "name": "",
+   "address": "Josefstrasse 129",
+   "egid": 150274,
+   "floors": 7,
+   "year": 1963
+  },
+  "z41afa376000217fb": {
+   "category": 5,
+   "reason": "225 m from the track",
+   "name": "",
+   "address": "Breitensteinstrasse 9",
+   "egid": 166388,
+   "floors": 3,
+   "year": 1922
+  },
+  "z41acfcf900040cfb": {
+   "category": 4,
+   "reason": "59 m from the track",
+   "name": "",
+   "address": "Fierzgasse 29",
+   "egid": 150438,
+   "floors": 4,
+   "year": 1976
+  },
+  "z41acfcf900040c78": {
+   "category": 5,
+   "reason": "194 m from the track",
+   "name": "",
+   "address": "Langstrasse 213",
+   "egid": 2366068,
+   "floors": 9,
+   "year": 1963
+  },
+  "z41acfcf900040ca7": {
+   "category": 4,
+   "reason": "119 m from the track",
+   "name": "",
+   "address": "Johannesgasse 22",
+   "egid": 150515,
+   "floors": 4,
+   "year": 1873
+  },
+  "z41acfcf900040c9c": {
+   "category": 4,
+   "reason": "82 m from the track",
+   "name": "",
+   "address": "Ackerstrasse 53",
+   "egid": 150464,
+   "floors": 7,
+   "year": 1882
+  },
+  "z41acfcf90004041d": {
+   "category": 5,
+   "reason": "134 m from the track",
+   "name": "",
+   "address": "Heinrichstrasse 262",
+   "egid": 150850,
+   "floors": 8,
+   "year": 1897
+  },
+  "z45b11ad500003bba": {
+   "category": 3,
+   "reason": "faces the track at 9 m",
+   "name": "Six Seasons Money Transfer And Travels (SSMT)",
+   "address": "Limmatstrasse 119",
+   "egid": 150427,
+   "floors": 8,
+   "year": 1899
+  },
+  "z41acfcf900040ca8": {
+   "category": 4,
+   "reason": "119 m from the track",
+   "name": "",
+   "address": "Johannesgasse 24",
+   "egid": 150516,
+   "floors": 3,
+   "year": 1876
+  },
+  "z45b11ad400003bb8": {
+   "category": 5,
+   "reason": "188 m from the track",
+   "name": "",
+   "address": "Albertstrasse 1",
+   "egid": 150068,
+   "floors": 7,
+   "year": 1920
+  },
+  "z41acfcf900040bcc": {
+   "category": 5,
+   "reason": "194 m from the track",
+   "name": "",
+   "address": "Albertstrasse 11",
+   "egid": 150073,
+   "floors": 6,
+   "year": 1899
+  },
+  "z41acfcf900040b47": {
+   "category": 4,
+   "reason": "72 m from the track",
+   "name": "",
+   "address": "Heinrichstrasse 112",
+   "egid": 150225,
+   "floors": 3,
+   "year": 1886
+  },
+  "z41acfcf900040440": {
+   "category": 4,
+   "reason": "67 m from the track",
+   "name": "",
+   "address": "",
+   "egid": 150840,
+   "floors": 7,
+   "year": 1927
+  },
+  "z41acfcf90004042b": {
+   "category": 3,
+   "reason": "faces the track at 34 m",
+   "name": "",
+   "address": "Traugottstrasse 6",
+   "egid": 2366360,
+   "floors": 4,
+   "year": 1961
+  },
+  "z45b11ac600003a16": {
+   "category": 4,
+   "reason": "51 m from the track",
+   "name": "",
+   "address": "",
+   "egid": 2365996,
+   "floors": 5,
+   "year": 1965
+  },
+  "z41acfcf900040bb1": {
+   "category": 5,
+   "reason": "136 m from the track",
+   "name": "",
+   "address": "",
+   "egid": 150161,
+   "floors": 5,
+   "year": 1909
+  },
+  "z45b11ae100003d17": {
+   "category": 3,
+   "reason": "faces the track at 11 m",
+   "name": "",
+   "address": "Limmatstrasse 163",
+   "egid": 150315,
+   "floors": 6,
+   "year": 1908
+  },
+  "z41acfcf900041b1f": {
+   "category": 4,
+   "reason": "81 m from the track",
+   "name": "",
+   "address": "Heinrichstrasse 40",
+   "egid": 150460,
+   "floors": 3,
+   "year": 1873
+  },
+  "z41acfcf900040c9e": {
+   "category": 4,
+   "reason": "66 m from the track",
+   "name": "",
+   "address": "Limmatstrasse 103",
+   "egid": 150450,
+   "floors": 6,
+   "year": 1881
+  },
+  "z41acfcf900040b76": {
+   "category": 4,
+   "reason": "115 m from the track",
+   "name": "",
+   "address": "Motorenstrasse 11",
+   "egid": 150257,
+   "floors": 5,
+   "year": 1896
+  },
+  "z41acfcf900040b85": {
+   "category": 5,
+   "reason": "229 m from the track",
+   "name": "",
+   "address": "Josefstrasse 151",
+   "egid": 150196,
+   "floors": 7,
+   "year": 1894
+  },
+  "z45b11adc00003c96": {
+   "category": 1,
+   "reason": "at a stop, faces the track 25 m from it",
+   "name": "",
+   "address": "Limmatstrasse 125",
+   "egid": 150429,
+   "floors": 6,
+   "year": 1896
+  },
+  "z41acfcf900040c98": {
+   "category": 4,
+   "reason": "60 m from the track",
+   "name": "",
+   "address": "Fierzgasse 19",
+   "egid": 150434,
+   "floors": 3,
+   "year": 1876
+  },
+  "z41acfcf900040b23": {
+   "category": 5,
+   "reason": "211 m from the track",
+   "name": "Heilsarmee Open Heart",
+   "address": "Luisenstrasse 23",
+   "egid": 150297,
+   "floors": 5,
+   "year": 1896
+  },
+  "z41acfcf900040b3f": {
+   "category": 4,
+   "reason": "48 m from the track",
+   "name": "",
+   "address": "Fabrikstrasse 17",
+   "egid": 150168,
+   "floors": 4,
+   "year": 1898
+  },
+  "z45b11ae100003d16": {
+   "category": 4,
+   "reason": "52 m from the track",
+   "name": "",
+   "address": "Kornhausbrücke 1",
+   "egid": 150392,
+   "floors": 7,
+   "year": 1930
+  },
+  "z41acfcf900040ca6": {
+   "category": 4,
+   "reason": "102 m from the track",
+   "name": "",
+   "address": "Mattengasse 41",
+   "egid": 150508,
+   "floors": 3,
+   "year": 1873
+  },
+  "z41acfcf900040b4d": {
+   "category": 5,
+   "reason": "151 m from the track",
+   "name": "",
+   "address": "",
+   "egid": 150178,
+   "floors": 7,
+   "year": 1926
+  },
+  "z41acfcf90004080b": {
+   "category": 5,
+   "reason": "155 m from the track",
+   "name": "",
+   "address": "Josefstrasse 102",
+   "egid": 150339,
+   "floors": 6,
+   "year": 1892
+  },
+  "z41acfcf900040466": {
+   "category": 4,
+   "reason": "70 m from the track",
+   "name": "Pfarreihaus St. Joseph",
+   "address": "Röntgenstrasse 80",
+   "egid": 150147,
+   "floors": 4,
+   "year": 1904
+  },
+  "z41acfcf90004045e": {
+   "category": 3,
+   "reason": "faces the track at 9 m",
+   "name": "",
+   "address": "Limmatstrasse 213",
+   "egid": 150141,
+   "floors": 5,
+   "year": 1923
+  },
+  "z56d831a31b970003": {
+   "category": 4,
+   "reason": "75 m from the track",
+   "name": "",
+   "address": "",
+   "egid": 302063588,
+   "floors": 4,
+   "year": 1940
+  },
+  "z45b11ad800003c21": {
+   "category": 4,
+   "reason": "53 m from the track",
+   "name": "",
+   "address": "Motorenstrasse 5",
+   "egid": 150248,
+   "floors": 6,
+   "year": 1909
+  },
+  "z45b11acd00003ad2": {
+   "category": 1,
+   "reason": "at a stop, faces the track 36 m from it",
+   "name": "",
+   "address": "Limmatstrasse 182",
+   "egid": 150389,
+   "floors": 6,
+   "year": 1985
+  },
+  "z45b11ae000003d02": {
+   "category": 4,
+   "reason": "113 m from the track",
+   "name": "",
+   "address": "Hardturmstrasse 12",
+   "egid": 11515782,
+   "floors": 6,
+   "year": 1898
+  },
+  "z41acfcf900040b22": {
+   "category": 5,
+   "reason": "199 m from the track",
+   "name": "zum Kopf",
+   "address": "Luisenstrasse 29",
+   "egid": 150299,
+   "floors": 7,
+   "year": 1896
+  },
+  "z41acfcf900040b6e": {
+   "category": 5,
+   "reason": "192 m from the track",
+   "name": "",
+   "address": "",
+   "egid": 150204,
+   "floors": 5,
+   "year": 1890
+  },
+  "z41acfcf900040c6f": {
+   "category": 5,
+   "reason": "210 m from the track",
+   "name": "",
+   "address": "Mattengasse 17",
+   "egid": 150528,
+   "floors": 6,
+   "year": 1895
+  },
+  "z45b11adc00003c89": {
+   "category": 5,
+   "reason": "122 m from the track",
+   "name": "",
+   "address": "",
+   "egid": 302022650,
+   "floors": 1,
+   "year": 1876
+  },
+  "z45b11bbe00005626": {
+   "category": 5,
+   "reason": "230 m from the track",
+   "name": "",
+   "address": "Leutholdstrasse 1",
+   "egid": 166979,
+   "floors": 5,
+   "year": 1924
+  },
+  "z4fa7cf342a280044": {
+   "category": 4,
+   "reason": "120 m from the track",
+   "name": "",
+   "address": "Heinrichstrasse 161",
+   "egid": 302030058,
+   "floors": 2,
+   "year": 2010
+  },
+  "z41acfcf900040429": {
+   "category": 4,
+   "reason": "69 m from the track",
+   "name": "",
+   "address": "Hardstrasse 316",
+   "egid": 150860,
+   "floors": 8,
+   "year": 1898
+  },
+  "z41acfcf900040447": {
+   "category": 4,
+   "reason": "14 m from the track",
+   "name": "",
+   "address": "Limmatstrasse 259",
+   "egid": 150852,
+   "floors": 6,
+   "year": 1898
+  },
+  "z41acfcf900040b46": {
+   "category": 4,
+   "reason": "53 m from the track",
+   "name": "",
+   "address": "Quellenstrasse 42",
+   "egid": 150241,
+   "floors": 5,
+   "year": 1896
+  },
+  "z41acfcf900040d06": {
+   "category": 5,
+   "reason": "134 m from the track",
+   "name": "",
+   "address": "Luisenstrasse 39",
+   "egid": 2366287,
+   "floors": 6,
+   "year": 1895
+  },
+  "z41acfcf900040b3c": {
+   "category": 4,
+   "reason": "69 m from the track",
+   "name": "",
+   "address": "Heinrichstrasse 120",
+   "egid": 150170,
+   "floors": 4,
+   "year": 1898
+  },
+  "z41acfcf900040467": {
+   "category": 1,
+   "reason": "at a stop, faces the track 40 m from it",
+   "name": "Pfarrkirche St. Joseph",
+   "address": "Heinrichstrasse 132",
+   "egid": 302005349,
+   "floors": 8,
+   "year": 1913
+  },
+  "z45b11ae800003dd9": {
+   "category": 5,
+   "reason": "152 m from the track",
+   "name": "Swissmill",
+   "address": "Sihlquai 298",
+   "egid": 302005108,
+   "floors": 7,
+   "year": 1894
+  },
+  "z45b11ae800003dda": {
+   "category": 5,
+   "reason": "146 m from the track",
+   "name": "",
+   "address": "Sihlquai 306",
+   "egid": 150870,
+   "floors": 9,
+   "year": 1981
+  },
+  "z45b11ae300003d5c": {
+   "category": 3,
+   "reason": "faces the track at 11 m",
+   "name": "",
+   "address": "Gasometerstrasse 45",
+   "egid": 150243,
+   "floors": 6,
+   "year": 1909
+  },
+  "z41acfcf900040446": {
+   "category": 1,
+   "reason": "at a stop, faces the track 9 m from it",
+   "name": "",
+   "address": "Limmatstrasse 257",
+   "egid": 150851,
+   "floors": 5,
+   "year": 1893
+  },
+  "z41acfcf900040c7d": {
+   "category": 5,
+   "reason": "141 m from the track",
+   "name": "",
+   "address": "Ackerstrasse 35",
+   "egid": 150495,
+   "floors": 3,
+   "year": 1876
+  },
+  "z45b11ae300003d5d": {
+   "category": 3,
+   "reason": "faces the track at 26 m",
+   "name": "",
+   "address": "Gasometerstrasse 43",
+   "egid": 150252,
+   "floors": 6,
+   "year": 1909
+  },
+  "z41acfcf900040b61": {
+   "category": 4,
+   "reason": "120 m from the track",
+   "name": "",
+   "address": "Motorenstrasse 12",
+   "egid": 150206,
+   "floors": 5,
+   "year": 1897
+  },
+  "z41acfcf900040460": {
+   "category": 3,
+   "reason": "faces the track at 9 m",
+   "name": "",
+   "address": "Limmatstrasse 211",
+   "egid": 150140,
+   "floors": 6,
+   "year": 1923
+  },
+  "z56b0be29b7960008": {
+   "category": 4,
+   "reason": "67 m from the track",
+   "name": "",
+   "address": "Limmatstrasse 254",
+   "egid": 302030142,
+   "floors": 10,
+   "year": 2013
+  },
+  "z45b11ad500003bc6": {
+   "category": 5,
+   "reason": "214 m from the track",
+   "name": "",
+   "address": "Röntgenstrasse 59",
+   "egid": 150080,
+   "floors": 7,
+   "year": 1920
+  },
+  "z41acfcf900040c8f": {
+   "category": 4,
+   "reason": "72 m from the track",
+   "name": "",
+   "address": "Fierzgasse 9",
+   "egid": 150454,
+   "floors": 3,
+   "year": 1876
+  },
+  "z4fa7d0312a280045": {
+   "category": 1,
+   "reason": "Markthalle \"Im Viadukt\"",
+   "name": "Markthalle \"Im Viadukt\"",
+   "address": "",
+   "egid": 302030057,
+   "floors": 2,
+   "year": 2010
+  },
+  "z41acfcf900040be2": {
+   "category": 5,
+   "reason": "155 m from the track",
+   "name": "",
+   "address": "Ottostrasse 11",
+   "egid": 150045,
+   "floors": 7,
+   "year": 1901
+  },
+  "z41acfcf900040b64": {
+   "category": 5,
+   "reason": "128 m from the track",
+   "name": "",
+   "address": "",
+   "egid": 150220,
+   "floors": 4,
+   "year": 1886
+  },
+  "z41acfcf900040cb1": {
+   "category": 4,
+   "reason": "49 m from the track",
+   "name": "",
+   "address": "Fierzgasse 10",
+   "egid": 150455,
+   "floors": 5,
+   "year": 1903
+  },
+  "z41acfcf900040b80": {
+   "category": 5,
+   "reason": "172 m from the track",
+   "name": "",
+   "address": "Motorenstrasse 23",
+   "egid": 150261,
+   "floors": 5,
+   "year": 1897
+  },
+  "z594279d07662001d": {
+   "category": 1,
+   "reason": "at a stop, faces the track 12 m from it",
+   "name": "",
+   "address": "Limmatstrasse 313",
+   "egid": 302061182,
+   "floors": 1,
+   "year": 2011
+  },
+  "z45b11ad400003bb9": {
+   "category": 5,
+   "reason": "189 m from the track",
+   "name": "",
+   "address": "Röntgenstrasse 63",
+   "egid": 150082,
+   "floors": 7,
+   "year": 1920
+  },
+  "z45b11ad400003bb1": {
+   "category": 3,
+   "reason": "faces the track at 14 m",
+   "name": "",
+   "address": "Limmatstrasse 180",
+   "egid": 150388,
+   "floors": 5,
+   "year": 1985
+  },
+  "z41acfcf900040d08": {
+   "category": 4,
+   "reason": "105 m from the track",
+   "name": "Freieck",
+   "address": "Luisenstrasse 40",
+   "egid": 150331,
+   "floors": 6,
+   "year": 1894
+  },
+  "z41acfcf90004042e": {
+   "category": 4,
+   "reason": "78 m from the track",
+   "name": "",
+   "address": "",
+   "egid": 150872,
+   "floors": 6,
+   "year": 1941
+  },
+  "z41acfcf900040b25": {
+   "category": 5,
+   "reason": "200 m from the track",
+   "name": "",
+   "address": "Josefstrasse 119",
+   "egid": 150300,
+   "floors": 8,
+   "year": 1895
+  },
+  "z45b11ae000003cf4": {
+   "category": 4,
+   "reason": "101 m from the track",
+   "name": "Tramdepot Hard",
+   "address": "Hardturmstrasse 8a",
+   "egid": 3169165,
+   "floors": 2,
+   "year": 1912
+  },
+  "z41acfcf9000407cb": {
+   "category": 1,
+   "reason": "public",
+   "name": "",
+   "address": "",
+   "egid": 2365945,
+   "floors": 5,
+   "year": 1985
+  },
+  "z41acfcf900040b6b": {
+   "category": 5,
+   "reason": "166 m from the track",
+   "name": "",
+   "address": "Quellenstrasse 16",
+   "egid": 150214,
+   "floors": 3,
+   "year": 1889
+  },
+  "z41acfcf900040cbb": {
+   "category": 4,
+   "reason": "104 m from the track",
+   "name": "",
+   "address": "Langstrasse 231",
+   "egid": 150335,
+   "floors": 8,
+   "year": 1893
+  },
+  "z45f0ff0b00000000": {
+   "category": 5,
+   "reason": "135 m from the track",
+   "name": "",
+   "address": "",
+   "egid": 302022070,
+   "floors": 7,
+   "year": 2006
+  },
+  "z41acfcf900040cc8": {
+   "category": 4,
+   "reason": "105 m from the track",
+   "name": "",
+   "address": "Ackerstrasse 52",
+   "egid": 150463,
+   "floors": 6,
+   "year": 1878
+  },
+  "z45b11adc00003c93": {
+   "category": 5,
+   "reason": "144 m from the track",
+   "name": "",
+   "address": "",
+   "egid": 150037,
+   "floors": 7,
+   "year": 1926
+  },
+  "z45f100a80000000a": {
+   "category": 5,
+   "reason": "187 m from the track",
+   "name": "",
+   "address": "",
+   "egid": 302022071,
+   "floors": 7,
+   "year": 2006
+  },
+  "z41acfcf900040d11": {
+   "category": 4,
+   "reason": "62 m from the track",
+   "name": "",
+   "address": "Ausstellungsstrasse 110",
+   "egid": 150399,
+   "floors": 7,
+   "year": 1934
+  },
+  "z41acfcf900040b53": {
+   "category": 5,
+   "reason": "208 m from the track",
+   "name": "",
+   "address": "Josefstrasse 158",
+   "egid": 150190,
+   "floors": 5,
+   "year": 1888
+  },
+  "z45b11ad800003c12": {
+   "category": 4,
+   "reason": "68 m from the track",
+   "name": "",
+   "address": "Heinrichstrasse 106",
+   "egid": 150223,
+   "floors": 7,
+   "year": 1909
+  },
+  "z45b11ad700003c03": {
+   "category": 3,
+   "reason": "faces the track at 11 m",
+   "name": "",
+   "address": "Motorenstrasse 2",
+   "egid": 150234,
+   "floors": 7,
+   "year": 1909
+  },
+  "z45b11c0800005ea0": {
+   "category": 4,
+   "reason": "79 m from the track",
+   "name": "",
+   "address": "Langstrasse 238",
+   "egid": 150441,
+   "floors": 4,
+   "year": 1874
+  },
+  "z45b11ae300003d4e": {
+   "category": 4,
+   "reason": "51 m from the track",
+   "name": "",
+   "address": "Gasometerstrasse 41",
+   "egid": 150251,
+   "floors": 7,
+   "year": 1909
+  },
+  "z45b11ae000003d01": {
+   "category": 4,
+   "reason": "77 m from the track",
+   "name": "",
+   "address": "Hardturmstrasse 8",
+   "egid": 150815,
+   "floors": 6,
+   "year": 1912
+  },
+  "z41acfcf900040418": {
+   "category": 5,
+   "reason": "123 m from the track",
+   "name": "",
+   "address": "Heinrichstrasse 248",
+   "egid": 150845,
+   "floors": 6,
+   "year": 1982
+  },
+  "z45f1004500000008": {
+   "category": 5,
+   "reason": "132 m from the track",
+   "name": "",
+   "address": "",
+   "egid": 302022068,
+   "floors": 8,
+   "year": 2006
+  },
+  "z41acfcf900040b4a": {
+   "category": 4,
+   "reason": "95 m from the track",
+   "name": "",
+   "address": "Heinrichstrasse 123",
+   "egid": 150172,
+   "floors": 4,
+   "year": 1926
+  },
+  "z46f2956b0000031f": {
+   "category": 5,
+   "reason": "211 m from the track",
+   "name": "",
+   "address": "Hönggerstrasse 33",
+   "egid": 302031205,
+   "floors": 1,
+   "year": 1889
+  },
+  "z41acfcf900040b52": {
+   "category": 5,
+   "reason": "210 m from the track",
+   "name": "",
+   "address": "Josefstrasse 160",
+   "egid": 150191,
+   "floors": 5,
+   "year": 1888
+  },
+  "z45b11adb00003c75": {
+   "category": 5,
+   "reason": "166 m from the track",
+   "name": "",
+   "address": "",
+   "egid": 150049,
+   "floors": 6,
+   "year": 1927
+  },
+  "z56b1d6c7c42f0019": {
+   "category": 1,
+   "reason": "tower, 70 m",
+   "name": "",
+   "address": "Limmatstrasse 260",
+   "egid": 302030144,
+   "floors": 21,
+   "year": 2013
+  },
+  "z45b11c0800005e9f": {
+   "category": 4,
+   "reason": "72 m from the track",
+   "name": "",
+   "address": "",
+   "egid": 302019297,
+   "floors": 1,
+   "year": 1874
+  },
+  "z45b11ada00003c64": {
+   "category": 5,
+   "reason": "154 m from the track",
+   "name": "",
+   "address": "Gasometerstrasse 29a",
+   "egid": 302005177,
+   "floors": 1,
+   "year": 1896
+  },
+  "z41acfcf900040f70": {
+   "category": 5,
+   "reason": "129 m from the track",
+   "name": "Hotel Züri by Fassbind",
+   "address": "Heinrichstrasse 254",
+   "egid": 9001548,
+   "floors": 7,
+   "year": 1989
+  },
+  "z41acfcf900040b66": {
+   "category": 5,
+   "reason": "141 m from the track",
+   "name": "",
+   "address": "",
+   "egid": 150218,
+   "floors": 4,
+   "year": 1886
+  },
+  "z4fa7c7872a28003d": {
+   "category": 5,
+   "reason": "189 m from the track",
+   "name": "",
+   "address": "Viaduktstrasse 35",
+   "egid": 302030066,
+   "floors": 2,
+   "year": 2010
+  },
+  "z41acfcf900040428": {
+   "category": 4,
+   "reason": "57 m from the track",
+   "name": "",
+   "address": "Hardstrasse 318",
+   "egid": 150861,
+   "floors": 8,
+   "year": 1898
+  },
+  "z45b11adb00003c7b": {
+   "category": 5,
+   "reason": "205 m from the track",
+   "name": "",
+   "address": "Mattengasse 21",
+   "egid": 150527,
+   "floors": 2,
+   "year": 1895
+  },
+  "z41acfcf900040b8b": {
+   "category": 5,
+   "reason": "220 m from the track",
+   "name": "",
+   "address": "",
+   "egid": 150194,
+   "floors": 6,
+   "year": 1891
+  },
+  "z41acfcf900040bdb": {
+   "category": 1,
+   "reason": "at a stop, faces the track 13 m from it",
+   "name": "",
+   "address": "Limmatstrasse 199",
+   "egid": 150162,
+   "floors": 7,
+   "year": 1906
+  },
+  "z41acfcf900040805": {
+   "category": 5,
+   "reason": "173 m from the track",
+   "name": "",
+   "address": "Ausstellungsstrasse 80",
+   "egid": 2373342,
+   "floors": 6,
+   "year": 1990
+  },
+  "z41acfcf900040b6f": {
+   "category": 5,
+   "reason": "191 m from the track",
+   "name": "",
+   "address": "",
+   "egid": 150203,
+   "floors": 7,
+   "year": 1898
+  },
+  "z41acfcf900040b74": {
+   "category": 4,
+   "reason": "101 m from the track",
+   "name": "",
+   "address": "Motorenstrasse 9",
+   "egid": 150256,
+   "floors": 7,
+   "year": 1896
+  },
+  "z45b11ae300003d50": {
+   "category": 3,
+   "reason": "faces the track at 11 m",
+   "name": "",
+   "address": "Limmatstrasse 175",
+   "egid": 150249,
+   "floors": 7,
+   "year": 1909
+  },
+  "z41acfcf900040c87": {
+   "category": 4,
+   "reason": "101 m from the track",
+   "name": "",
+   "address": "Mattengasse 42",
+   "egid": 150498,
+   "floors": 3,
+   "year": 1873
+  },
+  "z41acfcf900040cfd": {
+   "category": 4,
+   "reason": "57 m from the track",
+   "name": "",
+   "address": "Langstrasse 241",
+   "egid": 150322,
+   "floors": 6,
+   "year": 1893
+  },
+  "z56b1dbd7c42f0025": {
+   "category": 3,
+   "reason": "faces the track at 13 m",
+   "name": "",
+   "address": "Limmatstrasse 268",
+   "egid": 302063590,
+   "floors": 4,
+   "year": 1925
+  },
+  "z41acfcf90004045b": {
+   "category": 4,
+   "reason": "87 m from the track",
+   "name": "",
+   "address": "Dammweg 14",
+   "egid": 2378021,
+   "floors": 1,
+   "year": 1941
+  },
+  "z41acfcf900040c93": {
+   "category": 4,
+   "reason": "63 m from the track",
+   "name": "",
+   "address": "Mattengasse 50",
+   "egid": 150448,
+   "floors": 4,
+   "year": 1876
+  },
+  "z56b1f2a5c42f002e": {
+   "category": 1,
+   "reason": "at a stop, faces the track 15 m from it",
+   "name": "",
+   "address": "Limmatstrasse 266",
+   "egid": 150867,
+   "floors": 5,
+   "year": 1925
+  },
+  "z41acfcf900040d78": {
+   "category": 3,
+   "reason": "faces the track at 9 m",
+   "name": "",
+   "address": "Limmatstrasse 214",
+   "egid": 150378,
+   "floors": 6,
+   "year": 1930
+  },
+  "z41acfcf900040b48": {
+   "category": 4,
+   "reason": "100 m from the track",
+   "name": "",
+   "address": "",
+   "egid": 150173,
+   "floors": 5,
+   "year": 1926
+  },
+  "z41acfcf90004044e": {
+   "category": 5,
+   "reason": "172 m from the track",
+   "name": "",
+   "address": "Heinrichstrasse 171",
+   "egid": 302005523,
+   "floors": 1,
+   "year": 1930
+  },
+  "z41acfcf900040426": {
+   "category": 1,
+   "reason": "at a stop, faces the track 40 m from it",
+   "name": "",
+   "address": "",
+   "egid": 150863,
+   "floors": 8,
+   "year": 1897
+  },
+  "z41acfcf900040c8d": {
+   "category": 4,
+   "reason": "87 m from the track",
+   "name": "",
+   "address": "Heinrichstrasse 38",
+   "egid": 150459,
+   "floors": 3,
+   "year": 1874
+  },
+  "z45b11adb00003c78": {
+   "category": 5,
+   "reason": "197 m from the track",
+   "name": "",
+   "address": "Mattengasse 23",
+   "egid": 302005119,
+   "floors": 2,
+   "year": 1895
+  },
+  "z41acfcf900040d1e": {
+   "category": 4,
+   "reason": "109 m from the track",
+   "name": "",
+   "address": "Gasometerstrasse 57",
+   "egid": 302004297,
+   "floors": 1,
+   "year": 1941
+  },
+  "z41afa376000217f7": {
+   "category": 5,
+   "reason": "165 m from the track",
+   "name": "",
+   "address": "Röschibachstrasse 4a",
+   "egid": 166964,
+   "floors": 4,
+   "year": 1800
+  },
+  "z45b11ad500003bcb": {
+   "category": 5,
+   "reason": "183 m from the track",
+   "name": "",
+   "address": "Limmatstrasse 80",
+   "egid": 302005302,
+   "floors": 5,
+   "year": 1910
+  },
+  "z45b11ae100003d22": {
+   "category": 3,
+   "reason": "faces the track at 28 m",
+   "name": "",
+   "address": "Gasometerstrasse 42",
+   "egid": 150312,
+   "floors": 6,
+   "year": 1908
+  },
+  "z45b11ad800003c2d": {
+   "category": 4,
+   "reason": "68 m from the track",
+   "name": "",
+   "address": "Heinrichstrasse 88",
+   "egid": 150245,
+   "floors": 7,
+   "year": 1909
+  },
+  "z41acfcf900040c6b": {
+   "category": 5,
+   "reason": "176 m from the track",
+   "name": "",
+   "address": "Josefstrasse 93",
+   "egid": 150523,
+   "floors": 6,
+   "year": 1894
+  },
+  "z41acfcf900040459": {
+   "category": 3,
+   "reason": "faces the track at 9 m",
+   "name": "",
+   "address": "Limmatstrasse 214",
+   "egid": 150377,
+   "floors": 6,
+   "year": 1930
+  },
+  "z45b11add00003cb2": {
+   "category": 5,
+   "reason": "192 m from the track",
+   "name": "",
+   "address": "Heinrichstrasse 247",
+   "egid": 302005889,
+   "floors": 6,
+   "year": 2002
+  },
+  "z45b11ae600003daa": {
+   "category": 4,
+   "reason": "84 m from the track",
+   "name": "",
+   "address": "Sihlquai 295",
+   "egid": 302005618,
+   "floors": 11,
+   "year": 1940
+  },
+  "z41acfcf90004046b": {
+   "category": 5,
+   "reason": "128 m from the track",
+   "name": "Fachschule Viventa, Schulhaus Im Rohr",
+   "address": "Sihlquai 332",
+   "egid": 150871,
+   "floors": 3,
+   "year": 1812
+  },
+  "z41acfcf900040cb2": {
+   "category": 3,
+   "reason": "faces the track at 29 m",
+   "name": "",
+   "address": "Mattengasse 52",
+   "egid": 150449,
+   "floors": 5,
+   "year": 1906
+  },
+  "z41acfcf900040b5d": {
+   "category": 5,
+   "reason": "165 m from the track",
+   "name": "Quellenhof",
+   "address": "",
+   "egid": 2365919,
+   "floors": 6,
+   "year": 1948
+  },
+  "z45b11adb00003c7c": {
+   "category": 4,
+   "reason": "114 m from the track",
+   "name": "",
+   "address": "",
+   "egid": 302022651,
+   "floors": 1,
+   "year": 1876
+  },
+  "z41acfcf900040b77": {
+   "category": 4,
+   "reason": "98 m from the track",
+   "name": "",
+   "address": "Heinrichstrasse 85",
+   "egid": 150254,
+   "floors": 6,
+   "year": 1896
+  },
+  "z45b11adc00003c95": {
+   "category": 5,
+   "reason": "158 m from the track",
+   "name": "",
+   "address": "",
+   "egid": 150046,
+   "floors": 5,
+   "year": 1926
+  },
+  "z41afa37600021908": {
+   "category": 5,
+   "reason": "221 m from the track",
+   "name": "",
+   "address": "Hönggerstrasse 27",
+   "egid": 166953,
+   "floors": 6,
+   "year": 1951
+  },
+  "z41acfcf900040d09": {
+   "category": 4,
+   "reason": "101 m from the track",
+   "name": "",
+   "address": "Heinrichstrasse 71",
+   "egid": 150327,
+   "floors": 5,
+   "year": 1894
+  },
+  "z41acfcf90004044c": {
+   "category": 5,
+   "reason": "131 m from the track",
+   "name": "",
+   "address": "",
+   "egid": 150051,
+   "floors": 7,
+   "year": 1928
+  },
+  "z45b11ae100003d14": {
+   "category": 5,
+   "reason": "134 m from the track",
+   "name": "",
+   "address": "Sihlquai 133",
+   "egid": 302005249,
+   "floors": 7,
+   "year": 1903
+  },
+  "z4d64e652b6bc0005": {
+   "category": 5,
+   "reason": "225 m from the track",
+   "name": "",
+   "address": "",
+   "egid": 302060373,
+   "floors": 1,
+   "year": 2010
+  },
+  "z45b11ad800003c13": {
+   "category": 4,
+   "reason": "69 m from the track",
+   "name": "",
+   "address": "Heinrichstrasse 86",
+   "egid": 150244,
+   "floors": 7,
+   "year": 1909
+  },
+  "z41acfcf900040b55": {
+   "category": 5,
+   "reason": "202 m from the track",
+   "name": "",
+   "address": "Josefstrasse 146",
+   "egid": 150185,
+   "floors": 4,
+   "year": 1887
+  },
+  "z41acfcf900040437": {
+   "category": 5,
+   "reason": "203 m from the track",
+   "name": "",
+   "address": "Hardstrasse 303",
+   "egid": 302005080,
+   "floors": 6,
+   "year": 1894
+  },
+  "z41acfcf900040b62": {
+   "category": 5,
+   "reason": "122 m from the track",
+   "name": "",
+   "address": "",
+   "egid": 150222,
+   "floors": 4,
+   "year": 1886
+  },
+  "z4fa7cd462a28003f": {
+   "category": 5,
+   "reason": "171 m from the track",
+   "name": "",
+   "address": "Viaduktstrasse 31",
+   "egid": 302030064,
+   "floors": 2,
+   "year": 2010
+  },
+  "z41acfcf900040c82": {
+   "category": 5,
+   "reason": "137 m from the track",
+   "name": "",
+   "address": "Johannesgasse 4",
+   "egid": 150503,
+   "floors": 3,
+   "year": 1876
+  },
+  "z41acfcf900040cf7": {
+   "category": 5,
+   "reason": "162 m from the track",
+   "name": "",
+   "address": "Josefstrasse 110",
+   "egid": 150337,
+   "floors": 6,
+   "year": 1894
+  },
+  "z41acfcf900040ca0": {
+   "category": 5,
+   "reason": "155 m from the track",
+   "name": "",
+   "address": "Josefstrasse 76",
+   "egid": 2366136,
+   "floors": 3,
+   "year": 1880
+  },
+  "z41acfcf900040b7e": {
+   "category": 5,
+   "reason": "147 m from the track",
+   "name": "",
+   "address": "Gasometerstrasse 29",
+   "egid": 150263,
+   "floors": 6,
+   "year": 1896
+  },
+  "z41acfcf900040bcd": {
+   "category": 5,
+   "reason": "193 m from the track",
+   "name": "",
+   "address": "Albertstrasse 9",
+   "egid": 150072,
+   "floors": 8,
+   "year": 1899
+  },
+  "z41acfcf900040c9d": {
+   "category": 4,
+   "reason": "76 m from the track",
+   "name": "",
+   "address": "Ackerstrasse 55",
+   "egid": 150466,
+   "floors": 7,
+   "year": 1882
+  },
+  "z41ad0e00000479bc": {
+   "category": 5,
+   "reason": "128 m from the track",
+   "name": "",
+   "address": "",
+   "egid": 302004643,
+   "floors": 1,
+   "year": 1930
+  },
+  "z45b11adb00003c7a": {
+   "category": 5,
+   "reason": "201 m from the track",
+   "name": "",
+   "address": "Mattengasse 25",
+   "egid": 150530,
+   "floors": 6,
+   "year": 1895
+  },
+  "z41acfcf900040b2d": {
+   "category": 5,
+   "reason": "205 m from the track",
+   "name": "",
+   "address": "Gasometerstrasse 24",
+   "egid": 150296,
+   "floors": 8,
+   "year": 1895
+  },
+  "z41acfcf900040b71": {
+   "category": 5,
+   "reason": "163 m from the track",
+   "name": "",
+   "address": "Motorenstrasse 18",
+   "egid": 150209,
+   "floors": 6,
+   "year": 1896
+  },
+  "z45b11ad400003bb6": {
+   "category": 5,
+   "reason": "187 m from the track",
+   "name": "",
+   "address": "Albertstrasse 3",
+   "egid": 150069,
+   "floors": 7,
+   "year": 1920
+  },
+  "z45b11ade00003cc3": {
+   "category": 5,
+   "reason": "186 m from the track",
+   "name": "",
+   "address": "Limmatstrasse 85",
+   "egid": 302004355,
+   "floors": 6,
+   "year": 1890
+  },
+  "z41acfcf900040c86": {
+   "category": 5,
+   "reason": "121 m from the track",
+   "name": "",
+   "address": "Mattengasse 38",
+   "egid": 150497,
+   "floors": 4,
+   "year": 1876
+  },
+  "z41acfcf90004045c": {
+   "category": 4,
+   "reason": "75 m from the track",
+   "name": "",
+   "address": "Dammweg 12",
+   "egid": 302004644,
+   "floors": 1,
+   "year": 1966
+  },
+  "z41acfcf900040c83": {
+   "category": 4,
+   "reason": "110 m from the track",
+   "name": "",
+   "address": "Heinrichstrasse 37",
+   "egid": 150501,
+   "floors": 2,
+   "year": 1874
+  },
+  "z41acfcf900040c97": {
+   "category": 4,
+   "reason": "58 m from the track",
+   "name": "",
+   "address": "Fierzgasse 25",
+   "egid": 302004772,
+   "floors": 4,
+   "year": 1876
+  },
+  "z41acfcf900040c95": {
+   "category": 4,
+   "reason": "60 m from the track",
+   "name": "",
+   "address": "Fierzgasse 21",
+   "egid": 150435,
+   "floors": 3,
+   "year": 1876
+  },
+  "z41acfcf90004045f": {
+   "category": 3,
+   "reason": "faces the track at 9 m",
+   "name": "",
+   "address": "Limmatstrasse 215",
+   "egid": 150142,
+   "floors": 8,
+   "year": 1901
+  },
+  "z41acfcf900040d0f": {
+   "category": 4,
+   "reason": "52 m from the track",
+   "name": "",
+   "address": "Kornhausbrücke 4",
+   "egid": 150394,
+   "floors": 7,
+   "year": 1934
+  },
+  "z41acfcf900040425": {
+   "category": 1,
+   "reason": "at a stop, faces the track 27 m from it",
+   "name": "",
+   "address": "",
+   "egid": 150864,
+   "floors": 8,
+   "year": 1897
+  },
+  "z5fd9d688a2a40049": {
+   "category": 5,
+   "reason": "206 m from the track",
+   "name": "",
+   "address": "",
+   "egid": 302064402,
+   "floors": 8,
+   "year": 2020
+  },
+  "z41afa376000217f5": {
+   "category": 5,
+   "reason": "172 m from the track",
+   "name": "",
+   "address": "Röschibachstrasse 10",
+   "egid": 166963,
+   "floors": 3,
+   "year": 1760
+  },
+  "z41acfcf900040bc1": {
+   "category": 5,
+   "reason": "159 m from the track",
+   "name": "",
+   "address": "",
+   "egid": 150159,
+   "floors": 5,
+   "year": 1910
+  },
+  "z6540b3a874e00007": {
+   "category": 4,
+   "reason": "98 m from the track",
+   "name": "",
+   "address": "Heinrichstrasse 79",
+   "egid": 302063833,
+   "floors": 7,
+   "year": 2019
+  },
+  "z41acfcf900040d15": {
+   "category": 5,
+   "reason": "167 m from the track",
+   "name": "Quartierhaus Kreis 5",
+   "address": "Sihlquai 115",
+   "egid": 2365969,
+   "floors": 3,
+   "year": 1950
+  },
+  "z4fa7ccfb2a28003e": {
+   "category": 5,
+   "reason": "180 m from the track",
+   "name": "",
+   "address": "Viaduktstrasse 33",
+   "egid": 302030065,
+   "floors": 2,
+   "year": 2010
+  },
+  "z41acfcf900040bde": {
+   "category": 4,
+   "reason": "118 m from the track",
+   "name": "",
+   "address": "Heinrichstrasse 147",
+   "egid": 2366498,
+   "floors": 6,
+   "year": 1925
+  },
+  "z4fa7cdfb2a280042": {
+   "category": 5,
+   "reason": "144 m from the track",
+   "name": "",
+   "address": "Viaduktstrasse 25",
+   "egid": 302030061,
+   "floors": 2,
+   "year": 2010
+  },
+  "z45b11acd00003ad3": {
+   "category": 4,
+   "reason": "47 m from the track",
+   "name": "",
+   "address": "Fabrikstrasse 7a",
+   "egid": 302024247,
+   "floors": 8,
+   "year": 1985
+  },
+  "z41acfcf90004080a": {
+   "category": 5,
+   "reason": "158 m from the track",
+   "name": "",
+   "address": "Josefstrasse 104",
+   "egid": 150336,
+   "floors": 7,
+   "year": 1894
+  },
+  "z41acfcf900040b6a": {
+   "category": 5,
+   "reason": "152 m from the track",
+   "name": "",
+   "address": "Quellenstrasse 20",
+   "egid": 150216,
+   "floors": 3,
+   "year": 1889
+  },
+  "z45b11ae800003df0": {
+   "category": 1,
+   "reason": "tower, 116 m",
+   "name": "Silo 57",
+   "address": "Sihlquai 296",
+   "egid": 302005010,
+   "floors": 41,
+   "year": 1957
+  },
+  "z41afa376000218e1": {
+   "category": 5,
+   "reason": "218 m from the track",
+   "name": "",
+   "address": "Wasserwerkstrasse 133",
+   "egid": 302020206,
+   "floors": 1,
+   "year": 1910
+  },
+  "z41afa376000217f9": {
+   "category": 5,
+   "reason": "244 m from the track",
+   "name": "",
+   "address": "Breitensteinstrasse 15",
+   "egid": 166390,
+   "floors": 3,
+   "year": 1922
+  },
+  "z45b11ae200003d39": {
+   "category": 3,
+   "reason": "faces the track at 11 m",
+   "name": "",
+   "address": "Limmatstrasse 161",
+   "egid": 150314,
+   "floors": 6,
+   "year": 1908
+  },
+  "z45b11ad500003bbb": {
+   "category": 5,
+   "reason": "141 m from the track",
+   "name": "",
+   "address": "",
+   "egid": 150408,
+   "floors": 8,
+   "year": 1910
+  },
+  "z41acfcf900040430": {
+   "category": 4,
+   "reason": "78 m from the track",
+   "name": "",
+   "address": "",
+   "egid": 150874,
+   "floors": 4,
+   "year": 1941
+  },
+  "z41acfcf900040c5e": {
+   "category": 5,
+   "reason": "190 m from the track",
+   "name": "",
+   "address": "Josefstrasse 73",
+   "egid": 150533,
+   "floors": 5,
+   "year": 1891
+  },
+  "z45b11ae500003d8e": {
+   "category": 5,
+   "reason": "198 m from the track",
+   "name": "",
+   "address": "",
+   "egid": 302005888,
+   "floors": 7,
+   "year": 2002
+  },
+  "z41acfcf900041b75": {
+   "category": 4,
+   "reason": "114 m from the track",
+   "name": "",
+   "address": "",
+   "egid": 150229,
+   "floors": 5,
+   "year": 1892
+  },
+  "z41acfcf900040ca4": {
+   "category": 5,
+   "reason": "121 m from the track",
+   "name": "",
+   "address": "Johannesgasse 18",
+   "egid": 150514,
+   "floors": 4,
+   "year": 1876
+  },
+  "z41afa37600021904": {
+   "category": 5,
+   "reason": "230 m from the track",
+   "name": "",
+   "address": "Wasserwerkstrasse 137b",
+   "egid": 302014399,
+   "floors": 1,
+   "year": 1930
+  },
+  "z56b1a3fdc42f0002": {
+   "category": 3,
+   "reason": "faces the track at 33 m",
+   "name": "",
+   "address": "Gerstenstrasse 5",
+   "egid": 302030138,
+   "floors": 6,
+   "year": 2013
+  },
+  "z41acfcf900040cb9": {
+   "category": 5,
+   "reason": "122 m from the track",
+   "name": "",
+   "address": "Heinrichstrasse 67",
+   "egid": 2366242,
+   "floors": 2,
+   "year": 1954
+  },
+  "z41acfcf900040444": {
+   "category": 3,
+   "reason": "faces the track at 9 m",
+   "name": "",
+   "address": "Limmatstrasse 275",
+   "egid": 2366061,
+   "floors": 7,
+   "year": 1958
+  },
+  "z41acfcf900040443": {
+   "category": 3,
+   "reason": "faces the track at 33 m",
+   "name": "",
+   "address": "Limmatstrasse 277",
+   "egid": 302005501,
+   "floors": 2,
+   "year": 1929
+  },
+  "z41acfcf90004043d": {
+   "category": 5,
+   "reason": "215 m from the track",
+   "name": "",
+   "address": "Heinrichstrasse 177",
+   "egid": 150059,
+   "floors": 3,
+   "year": 1930
+  },
+  "z41acfcf900040c92": {
+   "category": 4,
+   "reason": "66 m from the track",
+   "name": "",
+   "address": "Fierzgasse 11",
+   "egid": 150456,
+   "floors": 2,
+   "year": 1876
+  },
+  "z472aee4c0000005d": {
+   "category": 5,
+   "reason": "186 m from the track",
+   "name": "",
+   "address": "Quellenstrasse 10",
+   "egid": 302022551,
+   "floors": 5,
+   "year": 2007
+  },
+  "z4868c29400000002": {
+   "category": 5,
+   "reason": "196 m from the track",
+   "name": "",
+   "address": "",
+   "egid": 302032764,
+   "floors": 1,
+   "year": 1922
+  },
+  "z45b11ad700003c11": {
+   "category": 4,
+   "reason": "53 m from the track",
+   "name": "",
+   "address": "Motorenstrasse 6",
+   "egid": 150236,
+   "floors": 6,
+   "year": 1909
+  },
+  "z41acfcf900040bd1": {
+   "category": 5,
+   "reason": "224 m from the track",
+   "name": "",
+   "address": "Ottostrasse 19",
+   "egid": 150092,
+   "floors": 8,
+   "year": 1899
+  },
+  "z41acfcf900040c66": {
+   "category": 5,
+   "reason": "215 m from the track",
+   "name": "",
+   "address": "Mattengasse 16",
+   "egid": 150538,
+   "floors": 6,
+   "year": 1897
+  },
+  "z41acfcf900040813": {
+   "category": 1,
+   "reason": "Limmathaus",
+   "name": "Limmathaus",
+   "address": "",
+   "egid": 3169950,
+   "floors": 6,
+   "year": 1931
+  },
+  "z41acfcf9000407cc": {
+   "category": 4,
+   "reason": "67 m from the track",
+   "name": "",
+   "address": "Fabrikstrasse 5",
+   "egid": 150386,
+   "floors": 8,
+   "year": 1985
+  },
+  "z45b11ad800003c20": {
+   "category": 3,
+   "reason": "faces the track at 28 m",
+   "name": "",
+   "address": "Motorenstrasse 3",
+   "egid": 150247,
+   "floors": 6,
+   "year": 1909
+  },
+  "z43d0ba1c00000000": {
+   "category": 4,
+   "reason": "106 m from the track",
+   "name": "",
+   "address": "",
+   "egid": 302032677,
+   "floors": 1,
+   "year": 1931
+  },
+  "z41acfcf900040b29": {
+   "category": 5,
+   "reason": "224 m from the track",
+   "name": "",
+   "address": "Luisenstrasse 27",
+   "egid": 150298,
+   "floors": 3,
+   "year": 1895
+  },
+  "z41acfcf900040449": {
+   "category": 5,
+   "reason": "175 m from the track",
+   "name": "",
+   "address": "",
+   "egid": 150054,
+   "floors": 7,
+   "year": 1928
+  },
+  "z41acfcf900040d1a": {
+   "category": 4,
+   "reason": "98 m from the track",
+   "name": "",
+   "address": "Ausstellungsstrasse 100",
+   "egid": 150402,
+   "floors": 6,
+   "year": 1926
+  },
+  "z41acfcf900040b65": {
+   "category": 5,
+   "reason": "144 m from the track",
+   "name": "",
+   "address": "",
+   "egid": 150217,
+   "floors": 4,
+   "year": 1886
+  },
+  "z41afa376000217fc": {
+   "category": 5,
+   "reason": "220 m from the track",
+   "name": "",
+   "address": "Breitensteinstrasse 7",
+   "egid": 166387,
+   "floors": 2,
+   "year": 1922
+  },
+  "z56d818e16f950006": {
+   "category": 4,
+   "reason": "101 m from the track",
+   "name": "",
+   "address": "",
+   "egid": 302063586,
+   "floors": 1,
+   "year": 2015
+  },
+  "z41afa37600021907": {
+   "category": 5,
+   "reason": "226 m from the track",
+   "name": "",
+   "address": "Wasserwerkstrasse 137",
+   "egid": 302014409,
+   "floors": 1,
+   "year": 1930
+  },
+  "z41af7b9b00000dba": {
+   "category": 5,
+   "reason": "226 m from the track",
+   "name": "",
+   "address": "",
+   "egid": 302006382,
+   "floors": 1,
+   "year": 1952
+  },
+  "z45b11acd00003ae0": {
+   "category": 4,
+   "reason": "55 m from the track",
+   "name": "",
+   "address": "Limmatstrasse 184b",
+   "egid": 302024250,
+   "floors": 5,
+   "year": 1985
+  },
+  "z45b11adc00003c94": {
+   "category": 5,
+   "reason": "161 m from the track",
+   "name": "",
+   "address": "",
+   "egid": 150047,
+   "floors": 6,
+   "year": 1926
+  },
+  "z56b1d91cc42f001f": {
+   "category": 4,
+   "reason": "45 m from the track",
+   "name": "",
+   "address": "Gerstenstrasse 7",
+   "egid": 302030139,
+   "floors": 5,
+   "year": 2013
+  },
+  "z4f02c4d53443001b": {
+   "category": 4,
+   "reason": "20 m from the track",
+   "name": "",
+   "address": "Escher-Wyss-Platz 2",
+   "egid": 302061238,
+   "floors": 3,
+   "year": 2011
+  },
+  "z41acfcf900041b0e": {
+   "category": 1,
+   "reason": "tower, 59 m",
+   "name": "Office Tower",
+   "address": "Hardturmstrasse 3",
+   "egid": 2378391,
+   "floors": 18,
+   "year": 1975
+  },
+  "z41acfcf900040328": {
+   "category": 5,
+   "reason": "163 m from the track",
+   "name": "",
+   "address": "Gasometerstrasse 25a",
+   "egid": 302005190,
+   "floors": 1,
+   "year": 1898
+  }
+ }
+}
