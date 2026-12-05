@@ -90,7 +90,12 @@ def nearest_on(point, lines):
     return direction, toward
 
 
-def parked_in(cell, track):
+RECYCLING_REACH = 6.0
+
+
+def parked_in(cell, track, bays=None):
+    """-> (cars, stats); bays, a list, gets the painted outline of every space off the route and out of the houses,
+    taken or free: [x, y, z, heading, blue, across] (blue 1 for the blue zone, across 1 where the cars stand side by side)."""
     b = cell["bounds"]
     spaces, seen = [], set()
     for feature in cell_data.cell_features(cell, "view_pp_ogd", margin=12.0):
@@ -130,19 +135,20 @@ def parked_in(cell, track):
     rings = cell_lamps.building_rings(cell)
     boxes = (np.array([[r[:, 0].min(), r[:, 1].min(), r[:, 0].max(), r[:, 1].max()] for r in rings])
              if rings else np.zeros((0, 4)))
+    # the recycling points' containers often stand in parking spaces (cell_tram.py kind 23): no car there
+    recycling = np.asarray([np.asarray(f["geometry"]["coordinates"][:2], dtype=np.float64) - (E0, N0)
+                            for f in cell_data.cell_features(cell, "poi_sammelstelle_view", margin=10.0)
+                            if (f.get("geometry") or {}).get("type") == "Point"]).reshape(-1, 2)
     cars = []
     for point, identity, kind in inside:
+        if len(recycling) and np.hypot(*(recycling - point).T).min() < RECYCLING_REACH:
+            stats["recycling"] = stats.get("recycling", 0) + 1
+            continue
         if any(word in kind for word in EMPTY_KINDS):
             stats["empty_kind"] += 1
             continue
         if np.hypot(track[:, 0] - point[0], track[:, 1] - point[1]).min() <= RANGE:
             stats["route"] += 1
-            continue
-        if stable(f"car{identity}") > OCCUPANCY:
-            stats["free"] += 1
-            continue
-        if len(trees) and np.hypot(*(trees - point).T).min() < TRUNK_CLEAR:
-            stats["tree"] += 1
             continue
         near = np.nonzero((boxes[:, 0] <= point[0]) & (boxes[:, 2] >= point[0]) & (boxes[:, 1] <= point[1])
                           & (boxes[:, 3] >= point[1]))[0] if len(boxes) else []
@@ -170,9 +176,17 @@ def parked_in(cell, track):
             along = -along
         if stable(f"turn{identity}") < 0.12:
             along = -along
-        col = min(n - 1, max(0, int((point[0] + E0 - box[0]) / cell_trees.PX)))
-        row_index = min(n - 1, max(0, int((point[1] + N0 - box[1]) / cell_trees.PX)))
-        z = float(ground[row_index, col]) - Z0 + LN02_TO_LOCAL
+        z = cell_trees.mesh_height(ground, box, point[0], point[1], E0, N0) - Z0 + LN02_TO_LOCAL
+        if bays is not None:
+            bays.append([round(float(point[0]), 2), round(float(point[1]), 2), round(z + 0.01, 2),
+                         round(math.degrees(math.atan2(along[1], along[0])), 1), 1 if "Blau" in kind else 0,
+                         1 if side is not None else 0])
+        if stable(f"car{identity}") > OCCUPANCY:
+            stats["free"] += 1
+            continue
+        if len(trees) and np.hypot(*(trees - point).T).min() < TRUNK_CLEAR:
+            stats["tree"] += 1
+            continue
         cars.append([round(float(point[0]), 2), round(float(point[1]), 2), round(z, 2),
                      round(math.degrees(math.atan2(along[1], along[0])), 1)])
     stats["cars"] = len(cars)

@@ -30,7 +30,7 @@ namespace
 	constexpr int32 NumLampLights = 12;
 	constexpr int32 NumShadowedLampLights = 3;
 	constexpr float LampCandelas = 70.0f;
-	constexpr float LampGlow = 1.6f;
+	constexpr float LampGlow = 10.0f;      // a lit luminaire seen from the street: at 1.6 the heads read as dark boxes at night
 
 	// Heights above the base plane (cm). Layers sit a little apart so they never z-fight.
 	constexpr double ZPath = 1.5;
@@ -1352,7 +1352,15 @@ void ATrampilotRoute::BuildRealStreet()
 	}
 
 	// Street lights. Over the tracks they hang from span wires; elsewhere they stand on a pole with an arm
-	// reaching towards the street.
+	// reaching towards the street. The luminaires are the street kit's (SM_Kit_SpanLamp, SM_Kit_ArmLamp, as the city
+	// cells' lamps) where it is imported, else boxes.
+	UStaticMesh* KitSpanLamp = LoadObject<UStaticMesh>(nullptr, TEXT("/Game/Street/Kit/SM_Kit_SpanLamp.SM_Kit_SpanLamp"), nullptr, LOAD_NoWarn | LOAD_Quiet);
+	UStaticMesh* KitArmLamp = LoadObject<UStaticMesh>(nullptr, TEXT("/Game/Street/Kit/SM_Kit_ArmLamp.SM_Kit_ArmLamp"), nullptr, LOAD_NoWarn | LOAD_Quiet);
+	if (FParse::Param(FCommandLine::Get(), TEXT("NoStreetKit")))
+	{
+		KitSpanLamp = KitArmLamp = nullptr;
+	}
+	TArray<FTransform> SpanLampKits, ArmLampKits;
 	for (const FStreetData::FLamp& Lamp : Street.Lamps)
 	{
 		double Distance = 0.0;
@@ -1361,6 +1369,12 @@ void ATrampilotRoute::BuildRealStreet()
 		if (Distance < 6.5)
 		{
 			const FVector Head = Base + FVector(0, 0, 760.0);
+			if (KitSpanLamp)
+			{
+				SpanLampKits.Emplace(FRotator::ZeroRotator, Head + FVector(0, 0, 40.0), FVector::OneVector);
+				LampPositions.Add(Head + FVector(0, 0, -14.0));
+				continue;
+			}
 			// the flat suspended luminaire of Zurich's tram streets: a dark grey housing, tapering to its top,
 			// and the light panel set into its underside
 			LampHousings.AddBox(Head, FVector::ForwardVector, FVector::RightVector, -34.0, 34.0, -19.0, 19.0, -7.0, 1.0);
@@ -1382,9 +1396,16 @@ void ATrampilotRoute::BuildRealStreet()
 		LampPoles.AddPrism(Base, 7.5, 8, 800.0);
 		LampPoles.AddTube(Base + FVector(0, 0, 795.0), Base + ToStreet * 150.0 + FVector(0, 0, 815.0), 3.0);
 		const FVector Arm = Base + ToStreet * 150.0 + FVector(0, 0, 815.0);
-		LampHousings.AddBox(Arm, ToStreet, Side, -10.0, 55.0, -14.0, 14.0, -6.0, 4.0);
-		LampHousings.AddBox(Arm, ToStreet, Side, -4.0, 48.0, -9.0, 9.0, 4.0, 8.0);
-		LampHeads.AddBox(Arm, ToStreet, Side, -6.0, 51.0, -11.0, 11.0, -8.0, -6.0);
+		if (KitArmLamp)
+		{
+			ArmLampKits.Emplace(ToStreet.Rotation(), Arm, FVector::OneVector);
+		}
+		else
+		{
+			LampHousings.AddBox(Arm, ToStreet, Side, -10.0, 55.0, -14.0, 14.0, -6.0, 4.0);
+			LampHousings.AddBox(Arm, ToStreet, Side, -4.0, 48.0, -9.0, 9.0, 4.0, 8.0);
+			LampHeads.AddBox(Arm, ToStreet, Side, -6.0, 51.0, -11.0, 11.0, -8.0, -6.0);
+		}
 		LampPositions.Add(Base + ToStreet * 172.0 + FVector(0, 0, 802.0));
 	}
 
@@ -1794,11 +1815,51 @@ void ATrampilotRoute::BuildRealStreet()
 	UMaterialInterface* LampHead = SolidMaterial(FLinearColor(0.70f, 0.70f, 0.68f), 0.25f, 0.0f);     // the light panel
 	LampHeadMaterial = Cast<UMaterialInstanceDynamic>(LampHead);
 	AddMesh(TEXT("LampHeads"), LampHeads, LampHead);
+	for (const TPair<UStaticMesh*, TArray<FTransform>*>& Kit : { TPair<UStaticMesh*, TArray<FTransform>*>(KitSpanLamp, &SpanLampKits),
+			TPair<UStaticMesh*, TArray<FTransform>*>(KitArmLamp, &ArmLampKits) })
+	{
+		if (!Kit.Key || Kit.Value->Num() == 0)
+		{
+			continue;
+		}
+		UInstancedStaticMeshComponent* Instances = NewObject<UInstancedStaticMeshComponent>(this,
+			MakeUniqueObjectName(this, UInstancedStaticMeshComponent::StaticClass(), TEXT("StreetLamps")), RF_Transient);
+		Instances->ComponentTags.Add(GeneratedTag);
+		Instances->SetupAttachment(SceneRoot);
+		Instances->SetStaticMesh(Kit.Key);
+		const int32 Lens = Kit.Key->GetMaterialIndex(FName(TEXT("LampLens")));
+		if (Lens != INDEX_NONE)
+		{
+			Instances->SetMaterial(Lens, LampHead);         // glows at night (SetNight)
+		}
+		Instances->SetCollisionEnabled(ECollisionEnabled::NoCollision);
+		Instances->SetCastShadow(false);
+		Instances->RegisterComponent();
+		Instances->AddInstances(*Kit.Value, false);
+	}
 	AddMesh(TEXT("LampHousings"), LampHousings, SolidMaterial(FLinearColor(0.11f, 0.115f, 0.12f), 0.55f, 0.3f));
 	if (CityCells)
 	{
+		// traffic lights' lit lamps, the same by day and night
+		auto SignalLamp = [this](const FLinearColor& Color)
+		{
+			UMaterialInterface* Lamp = SolidMaterial(Color * 0.3f, 0.3f);
+			if (UMaterialInstanceDynamic* Dynamic = Cast<UMaterialInstanceDynamic>(Lamp))
+			{
+				Dynamic->SetVectorParameterValue(TEXT("Emissive"), Color);
+				Dynamic->SetScalarParameterValue(TEXT("EmissiveStrength"), 10.0f);
+			}
+			return Lamp;
+		};
 		CityCells->SetLampMaterials(SolidMaterial(FLinearColor(0.3f, 0.31f, 0.32f), 0.5f, 0.7f), LampHead,
-			SurfaceMaterial(TEXT("M_ShelterGlass"), FLinearColor(0.03f, 0.045f, 0.05f), 0.06f));
+			SurfaceMaterial(TEXT("M_ShelterGlass"), FLinearColor(0.03f, 0.045f, 0.05f), 0.06f),
+			SolidMaterial(FLinearColor(0.42f, 0.40f, 0.35f), 0.8f), SolidMaterial(FLinearColor(0.10f, 0.105f, 0.11f), 0.55f),
+			SolidMaterial(FLinearColor(0.015f, 0.025f, 0.03f), 0.03f),
+			SolidMaterial(FLinearColor(0.75f, 0.75f, 0.72f), 0.6f), SolidMaterial(FLinearColor(0.04f, 0.16f, 0.55f), 0.6f),
+			SolidMaterial(FLinearColor(0.85f, 0.62f, 0.05f), 0.6f),
+			SolidMaterial(FLinearColor(0.42f, 0.42f, 0.40f), 0.75f),
+			SolidMaterial(FLinearColor(0.55f, 0.04f, 0.03f), 0.45f),
+			SignalLamp(FLinearColor(1.0f, 0.05f, 0.02f)), SignalLamp(FLinearColor(0.05f, 1.0f, 0.35f)));
 	}
 
 	// A dozen real lights serve all the lamps: SetNight moves them to the lamps nearest to the viewer. The

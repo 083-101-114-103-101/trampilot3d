@@ -46,7 +46,9 @@ LAYERS = {
         "fahrleitungen_tragwerk_linie", "fahrleitungen_ausleger",
         "haltestellen_haltebalken", "haltestellen_wartehalle", "haltestellen_sitzgelegenheit",
         "haltestellen_ticketautomat", "haltestellen_dfi_anzeiger", "haltestellen_papierkorb",
-        "haltestellen_plakatstelle",
+        "haltestellen_plakatstelle", "haltestellen_elektroschrank", "haltestellen_blindenrillenplat",
+        "strecke_steuerungskabine", "strecke_weichenantriebskasten",
+        "haltestellen_sipf", "haltestellen_infosystem",
     ],
     "Baumkataster": ["baumkataster_baumstandorte"],
     "Oeffentliche_Beleuchtung_der_Stadt_Zuerich": ["ewz_brennstelle_p"],
@@ -60,6 +62,13 @@ LAYERS = {
     "Signalisierte_Geschwindigkeiten": ["view_geoserver_tempo_ist"],
     # the public fountains of the water supply: position, year, trough material (granite, shell limestone, concrete...)
     "Brunnen": ["wvz_brunnen"],
+    # the street furniture of the whole city: litter bins, the bench register, fire hydrants
+    "Abfallgefaesse": ["abfallgefaess_p"],
+    "Sitzbankkataster_OGD": ["bankstandorte_ogd"],
+    "Hydranten": ["wvz_hydranten"],
+    "Zweiradparkierung": ["zweiradabstellplaetze_p"],
+    "Sammelstelle": ["poi_sammelstelle_view"],
+    "Verkehrsknoten_mit_Lichtsignalanlage": ["tbl_knoten_p"],
 }
 
 

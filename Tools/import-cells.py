@@ -293,11 +293,14 @@ int rows = a / 8;
 if (code >= 1 && code <= 5)
 {
     // per style: half the window's width as a share of the pitch, the ground floor's height in floors, pitch (m)
-    // Columns.y: the floor height in metres (from the register's floors), + 10 where the ground floor is a shop
-    bool shop = Columns.y >= 10.0;
+    // Columns.y: the floor height in metres (from the register's floors), + 10 where the ground floor is a shop,
+    // + 20 where the building has no flats (offices, stores, schools: no shutters)
+    bool business = Columns.y >= 20.0;
+    float house = Columns.y - (business ? 20.0 : 0.0);
+    bool shop = house >= 10.0;
     float hw = code == 1 ? 0.20 : code == 2 ? 0.21 : code == 3 ? 0.24 : code == 4 ? 0.31 : 0.22;
     float pitch = code == 1 ? 2.6 : code == 2 ? 2.4 : code == 3 ? 2.3 : code == 4 ? 2.0 : 2.4;
-    float floorh = Columns.y - (shop ? 10.0 : 0.0);
+    float floorh = house - (shop ? 10.0 : 0.0);
     if (floorh < 2.0) floorh = code == 1 ? 3.4 : code == 3 ? 2.8 : 3.0;
     // Columns.x: the number of window columns + (the ground floor's height - 2 m) / 4 m
     float columns = floor(Columns.x);
@@ -350,12 +353,17 @@ if (code >= 1 && code <= 5)
         frame = wood * 0.8;
     }
     float3 win = lerp(frame, pane, glass);
-    // folding shutters beside many of the older windows: dark green, grey or brown, with slats
+    // folding shutters beside the windows of many older houses: one colour for the whole house (dark green, grey or
+    // brown), on nearly every window of it. The house is told by its floor height to 5 cm (the same on all
+    // its walls; the measured wall colour differs from facet to facet); a hash per window gave every window its own
+    // colour (green, brown and grey side by side, Bellevue).
+    float hb = frac(sin(round(Columns.y * 20.0) * 17.13 + 3.7) * 43758.5453);
     float h2 = frac(sin(dot(cell + floor(M.x * 0.01), float2(39.3468, 11.135))) * 24634.6345);
-    bool shutters = code <= 2 && h2 > 0.35 && !front && !door;
+    bool shutters = code <= 2 && !business && hb > 0.35 && h2 > 0.06 && !front && !door;
     float sd = max(abs(dx - hw * pitch * 0.5) - hw * pitch * 0.5, dy);       // the band beside the window
     float shutter = (shutters && column && row) ? saturate(0.5 - sd / px) * (1.0 - inside) : 0.0;
-    float3 paint = h2 > 0.8 ? float3(0.30, 0.31, 0.30) : h2 > 0.62 ? float3(0.24, 0.15, 0.09) : float3(0.07, 0.17, 0.10);
+    float hc = frac(hb * 7.31);
+    float3 paint = hc > 0.78 ? float3(0.30, 0.31, 0.30) : hc > 0.6 ? float3(0.24, 0.15, 0.09) : float3(0.07, 0.17, 0.10);
     float slat = 0.8 + 0.2 * step(0.5, frac(t * floorh * 12.0));
     paint *= lerp(slat, 0.9, saturate(px * 8.0));
     // far away the windows are finer than a pixel: fade them to their average
@@ -366,7 +374,17 @@ if (code >= 1 && code <= 5)
     nearc = lerp(nearc, paint, shutter);
     float3 average = lerp(col, pane, share * 0.8);
     if (shutters) average = lerp(average, paint, share * 0.6);
-    col = lerp(nearc, average, fade);
+    // weathering: rain runs off the sills and leaves grey streaks under the windows (fading over a metre, broken
+    // into lines a few cm wide), and the foot of the wall is darkened by splashes up to half a metre
+    float below = (lo - t) * floorh;
+    float band = saturate(0.5 - (fx - hw * 0.85) * pitch / px);
+    float lines = frac(sin(floor(M.x * 14.0) * 91.7 + cell.x * 7.1) * 4375.5);
+    float streak = (column && F.y >= 0.0 && floor(F.y) < rows && !shutters) ? band * step(0.0, below) * (1.0 - saturate(below / 1.1))
+                   * lerp(0.35, 1.0, step(0.45, lines)) * 0.13 : 0.0;
+    float zg = (F.y + gfr) * floorh;
+    float splash = (1.0 - smoothstep(0.0, 0.55, zg)) * 0.17;
+    nearc *= 1.0 - streak * (1.0 - inside);
+    col = lerp(nearc, average, fade) * (1.0 - splash * (1.0 - inside));
     Rough = lerp(lerp(0.88, 0.5, inside), 0.05, glass * (1.0 - fade));
     Spec = lerp(0.35, 0.5, glass * (1.0 - fade));
     // at night every third or fourth window is lit, warm, as the route's facades (Night: MPC WindowLight)
@@ -374,7 +392,7 @@ if (code >= 1 && code <= 5)
     if (door) lit = 0.0;
     float3 warm = lerp(float3(1.0, 0.70, 0.40), float3(1.0, 0.86, 0.66), h2) * 3.0 * 1.7;
     // shop windows: half are lit after closing (displays), and softly: as bright as a flat window they burned white
-    if (front) { lit = step(0.5, h2); warm *= 0.45; }
+    if (front) { lit = step(0.5, h2); warm = lerp(float3(1.0, 0.60, 0.30), float3(0.70, 0.82, 1.0), step(0.6, frac(h * 13.7))) * 0.8; }   // warm or cool display light
     Glow = warm * Night * lerp(glass * lit * lerp(0.45, 0.85, saturate((t - lo) / max(hi - lo, 0.01))), share * 0.3 * ((column && row) ? 1.0 : 0.0), fade);   // brightest near the ceiling lamp
 }
 return col;

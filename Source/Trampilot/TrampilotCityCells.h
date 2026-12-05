@@ -64,7 +64,12 @@ public:
 
 	/** The route's street-light materials (pole, lamp panel): the cells' street lights (Tools/zurich/cell_lamps.py)
 	 *  are shown with them from now on. */
-	void SetLampMaterials(UMaterialInterface* PoleMaterial, UMaterialInterface* HeadMaterial, UMaterialInterface* GlassMaterial = nullptr);
+	void SetLampMaterials(UMaterialInterface* PoleMaterial, UMaterialInterface* HeadMaterial, UMaterialInterface* GlassMaterial = nullptr,
+		UMaterialInterface* LightStoneMaterial = nullptr, UMaterialInterface* DarkStoneMaterial = nullptr, UMaterialInterface* WaterMaterial = nullptr,
+		UMaterialInterface* WhitePaintMaterial = nullptr, UMaterialInterface* BluePaintMaterial = nullptr,
+		UMaterialInterface* YellowPaintMaterial = nullptr,
+		UMaterialInterface* KerbMaterial = nullptr,
+		UMaterialInterface* HydrantMaterial = nullptr, UMaterialInterface* SignalRed = nullptr, UMaterialInterface* SignalGreen = nullptr);
 
 	/** Adds where the street lights of the shown cells shine from (the route's frame, cm), for the route's pool of lights. */
 	void GatherLampLights(TArray<FVector>& Out) const;

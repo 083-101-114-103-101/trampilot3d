@@ -172,6 +172,7 @@ def build_solid():
     output(roughness, "", MP.MP_ROUGHNESS)
     output(metallic, "", MP.MP_METALLIC)
     output(emissive, "", MP.MP_EMISSIVE_COLOR)
+    SET_USAGE(material, unreal.MaterialUsage.MATUSAGE_INSTANCED_STATIC_MESHES)   # the city cells draw lamps and masts as instances
     close_material(material)
 
 

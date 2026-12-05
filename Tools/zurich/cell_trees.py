@@ -60,6 +60,27 @@ def _tile(path):
     return fetch_terrain.read_tif(path)[::-1].copy()          # row 0 at the south edge
 
 
+LATTICE = 2.0             # m, the cell ground mesh's lattice (build_cell.STEP), anchored at the local origin
+
+
+def mesh_height(grid, box, x, y, e0, n0):
+    """Height of the cell's ground mesh at local (x, y) from a raster over box (LV95, no nan): bilinear between the
+    2 m lattice points, each the mean of the 2 m square round it, as build_cell.py builds the mesh. (The nearest
+    0.5 m pixel lies up to a metre off it on steep ground.)"""
+    n, per = grid.shape[0], int(round(LATTICE / PX))
+    fx, fy = float(x) / LATTICE, float(y) / LATTICE
+    i, j = int(np.floor(fx)), int(np.floor(fy))
+    tx, ty = fx - i, fy - j
+
+    def point(a, b):
+        c0 = min(max(int(round((a * LATTICE - LATTICE / 2 + e0 - box[0]) / PX)), 0), n - per)
+        r0 = min(max(int(round((b * LATTICE - LATTICE / 2 + n0 - box[1]) / PX)), 0), n - per)
+        return float(grid[r0:r0 + per, c0:c0 + per].mean())
+
+    return ((point(i, j) * (1 - tx) + point(i + 1, j) * tx) * (1 - ty)
+            + (point(i, j + 1) * (1 - tx) + point(i + 1, j + 1) * tx) * ty)
+
+
 def raster(bounds, product):
     """(n, n) float32 of a product over bounds (LV95, a whole number of pixels), row 0 south; nan where missing."""
     x0, y0, x1, y1 = bounds
@@ -124,6 +145,57 @@ def masks(cell, lx0, ly0, n, margin):
     return geo_utils.dilate(blocked, 2), forest
 
 
+PATH_COVER = ("befestigt.Strasse_Weg", "befestigt.Bahn")
+TRUNK_SHIFT = 4.0        # m: a laser tree whose top is over a road or path moves its trunk this far at most
+
+
+def path_mask(cell, lx0, ly0, n, margin):
+    """Where no trunk stands: the survey's roads, paths and track beds, and a band along the walking and cycling
+    network (3 m wide, footpaths 1.6 m: the survey files forest roads as wood). A crown may hang over them; the
+    scan's top is often right above the road (trees on paths, Paradeplatz trees in the street)."""
+    paths = np.zeros((n, n), bool)
+    for feature in cell_data.cell_features(cell, "av_bo_boflaeche_a", margin=margin):
+        if str(feature["properties"].get("art_txt") or "").startswith(PATH_COVER):
+            for rings in _rings_of(feature):
+                geo_utils.rasterize_polygon(paths, rings, lx0, ly0, PX)
+    mask = np.zeros((n, n), bool)
+    for feature in cell_data.cell_features(cell, "tbl_routennetz", margin=margin):
+        props = feature.get("properties") or {}
+        half = 0.8 if props.get("fuss") == 1 and props.get("velo") != 1 else 1.5
+        geometry = feature.get("geometry") or {}
+        parts = geometry.get("coordinates") or []
+        for part in ([parts] if geometry.get("type") == "LineString" else parts):
+            line = np.asarray(part, dtype=np.float64)[:, :2] - (E0, N0)
+            for a, b in zip(line[:-1], line[1:]):
+                along = b - a
+                length = float(np.hypot(*along))
+                if length < 0.1:
+                    continue
+                side = np.array([-along[1], along[0]]) / length * half
+                ahead = along / length * half
+                mask[:] = False
+                geo_utils.rasterize_polygon(mask, [np.array([a - ahead - side, b + ahead - side, b + ahead + side,
+                                                             a - ahead + side, a - ahead - side])], lx0, ly0, PX)
+                paths |= mask
+    return paths
+
+
+def _off_path(paths, blocked, row, col):
+    """(row, col) of the nearest pixel within TRUNK_SHIFT that is neither path nor blocked, or None."""
+    n = paths.shape[0]
+    r = int(round(TRUNK_SHIFT / PX))
+    r0, r1, c0, c1 = max(row - r, 0), min(row + r + 1, n), max(col - r, 0), min(col + r + 1, n)
+    free = ~(paths[r0:r1, c0:c1] | blocked[r0:r1, c0:c1])
+    if not free.any():
+        return None
+    rr, cc = np.nonzero(free)
+    d = np.hypot(rr + r0 - row, cc + c0 - col)
+    k = int(d.argmin())
+    if d[k] > r:
+        return None
+    return int(rr[k] + r0), int(cc[k] + c0)
+
+
 def cadastre_trees(cell, margin):
     from build_street import points_of, tree_kind
     found = []
@@ -156,7 +228,7 @@ def lidar_trees(cell, skip=None):
     ground = raster(box, "swissalti3d")
     surface = raster(box, "swisssurface3d")
     stats = {"tops": 0, "rough": 0, "crown": 0, "cadastre": 0, "route": 0, "blocked": 0, "added": 0, "forest": 0,
-             "conifers": 0}
+             "conifers": 0, "off_path": 0, "path_dropped": 0}
     if np.isnan(ground).all() or np.isnan(surface).all():
         stats["no_scan"] = True
         return [], stats
@@ -165,6 +237,7 @@ def lidar_trees(cell, skip=None):
     n = height.shape[0]
     lx0, ly0 = box[0] - E0, box[1] - N0
     blocked, forest = masks(cell, lx0, ly0, n, margin)
+    paths = path_mask(cell, lx0, ly0, n, margin)
     global _LAST_SCAN
     _LAST_SCAN = (height, blocked, lx0, ly0, n)
     rough = _box_mean(np.abs(height - _box_mean(height, 1)), 3)
@@ -224,7 +297,17 @@ def lidar_trees(cell, skip=None):
             else:
                 kind = BROADLEAF_MIX[hashed % len(BROADLEAF_MIX)]
         stats["forest"] += int(forest[row, col])
-        z = float(ground[row, col]) - Z0 + LN02_TO_LOCAL      # swissALTI3D is LN02
+        if paths[row, col]:
+            moved = _off_path(paths, blocked, row, col)
+            if moved is None:
+                stats["path_dropped"] += 1
+                continue
+            row, col = moved
+            x, y = lx0 + (col + 0.5) * PX, ly0 + (row + 0.5) * PX
+            if not (x0 <= x < x1 and y0 <= y < y1):
+                continue
+            stats["off_path"] += 1
+        z = mesh_height(ground, box, x, y, E0, N0) - Z0 + LN02_TO_LOCAL      # swissALTI3D is LN02; on the ground mesh
         found.append([round(x, 2), round(y, 2), round(z, 2), round(2.0 * crown_radius, 1), round(top, 1), int(kind)])
         taken.append((x, y))
     stats["added"] = len(found)

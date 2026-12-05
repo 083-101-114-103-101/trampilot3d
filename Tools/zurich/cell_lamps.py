@@ -12,7 +12,8 @@ A light standing on the carriageway or the tracks (land cover Strasse or Bahn) w
 one of Zürich's lights hung over the middle of the street: on a span wire across the street, 7.5 m up, made fast to
 the buildings either side, or to a pole where no building is within SPAN_REACH (12% of the lights in a sample stood
 within 0.5 m of a street axis, 3 in 4 of those on the carriageway or the tracks).
-lamps.json: {"lamps": [[x, y, z, heading degrees (0 east, 90 north), mount (0 pole, 1 wall, 2 span wire), ...]]}
+lamps.json: {"lamps": [[x, y, z, heading degrees (0 east, 90 north), mount (0 pole, 1 wall, 2 span wire, 3 an old-town
+wall lantern), ...]]}
 local metres. heading: the arm's (mounts 0, 1) or the wire's (2); mount 2 rows go on with the wire's reach either
 side (m, -heading first) and whether each end is a pole (1) or a wall (0); a mount 0 row may go on with the arm's
 length (m, 1.5 when not given).
@@ -44,6 +45,28 @@ SPAN_REACH = 16.0        # m: the furthest a span wire goes to a building
 SPAN_POLE = 7.0          # m: where no building is that near, the wire ends at a pole this far out
 ROADWAY = ("Strasse_Weg.Strasse", "Bahn")
 ARM_MAX = 4.5            # m: the longest arm of a pole at the kerb
+
+
+OLD_TOWN = ("Rathaus", "Lindenhof")      # statistical quarters whose lanes have iron lanterns on the walls
+_old_town = None
+
+
+def old_town_rings():
+    """The old town (the statistical quarters Rathaus and Lindenhof, adm_statistische_quartiere_map) in local metres."""
+    global _old_town
+    if _old_town is None:
+        _old_town = []
+        path = os.path.join(cell_data.RAW_DIR, "boundary", "adm_statistische_quartiere_map.geojson")
+        if os.path.isfile(path):
+            with open(path, encoding="utf-8") as handle:
+                for feature in json.load(handle)["features"]:
+                    name = str((feature.get("properties") or {}).get("qname") or "")
+                    if not any(name.startswith(q) for q in OLD_TOWN):
+                        continue
+                    g = feature["geometry"]
+                    for polygon in ([g["coordinates"]] if g["type"] == "Polygon" else g["coordinates"]):
+                        _old_town.append(np.asarray(polygon[0], dtype=np.float64)[:, :2] - (E0, N0))
+    return _old_town
 
 
 def building_rings(cell):
@@ -181,9 +204,7 @@ def lamps_in(cell, track):
             across = np.array([-road_direction[1], road_direction[0]])
             back, back_pole = span_end(point, -across, rings, boxes) if rings else (SPAN_POLE, 1)
             ahead, ahead_pole = span_end(point, across, rings, boxes) if rings else (SPAN_POLE, 1)
-            col = min(n - 1, max(0, int((point[0] + E0 - box[0]) / cell_trees.PX)))
-            row = min(n - 1, max(0, int((point[1] + N0 - box[1]) / cell_trees.PX)))
-            z = float(ground[row, col]) - Z0 + LN02_TO_LOCAL
+            z = cell_trees.mesh_height(ground, box, point[0], point[1], E0, N0) - Z0 + LN02_TO_LOCAL
             if back_pole and ahead_pole and not _in_any(point, roads, road_boxes, word="Bahn", arts=road_arts):
                 # no building on either side and no tracks: the point is the lamp of a pole at the kerb with a long
                 # arm over the road (Zürichbergstrasse at the zoo, Street View); the pole stands at the nearer edge
@@ -212,11 +233,9 @@ def lamps_in(cell, track):
                 normal = -normal
             point = foot
             heading = math.degrees(math.atan2(normal[1], normal[0]))
-            mount = 1
+            mount = 3 if any(balconies._inside(point, [ring]) for ring in old_town_rings()) else 1   # 3: old-town lantern
             stats["on_walls"] += 1
-        col = min(n - 1, max(0, int((point[0] + E0 - box[0]) / cell_trees.PX)))
-        row = min(n - 1, max(0, int((point[1] + N0 - box[1]) / cell_trees.PX)))
-        z = float(ground[row, col]) - Z0 + LN02_TO_LOCAL
+        z = cell_trees.mesh_height(ground, box, point[0], point[1], E0, N0) - Z0 + LN02_TO_LOCAL
         lamps.append([round(float(point[0]), 2), round(float(point[1]), 2), round(z, 2), round(heading, 1), mount])
     stats["placed"] = len(lamps)
     return lamps, stats

@@ -1085,7 +1085,10 @@ void UTrampilotCityCells::ShowParked(FCell& Cell)
 	ShownParked += Cell.Parked.Num();
 }
 
-void UTrampilotCityCells::SetLampMaterials(UMaterialInterface* PoleMaterial, UMaterialInterface* HeadMaterial, UMaterialInterface* GlassMaterial)
+void UTrampilotCityCells::SetLampMaterials(UMaterialInterface* PoleMaterial, UMaterialInterface* HeadMaterial, UMaterialInterface* GlassMaterial,
+	UMaterialInterface* LightStoneMaterial, UMaterialInterface* DarkStoneMaterial, UMaterialInterface* WaterMaterial,
+	UMaterialInterface* WhitePaintMaterial, UMaterialInterface* BluePaintMaterial, UMaterialInterface* YellowPaintMaterial, UMaterialInterface* KerbMaterial, UMaterialInterface* HydrantMaterial,
+	UMaterialInterface* SignalRed, UMaterialInterface* SignalGreen)
 {
 	AActor* Owner = GetOwner();
 	if (!Owner || LampComponents.Num() > 0 || FParse::Param(FCommandLine::Get(), TEXT("NoCellLamps")))
@@ -1098,9 +1101,16 @@ void UTrampilotCityCells::SetLampMaterials(UMaterialInterface* PoleMaterial, UMa
 	{
 		return;
 	}
-	// 0 pole, 1 arm, 2 lamp panel (the route's lamp head material: it glows at night), 3 shelter glass
+	// 0 pole, 1 arm, 2 lamp panel (the route's lamp head material: it glows at night), 3 shelter glass,
+	// 4 light stone, 5 granite and dark parts (benches, ticket machines), 6 fountain water, 7, 8 and 9 white, blue and yellow road paint, 10 kerbs, 11 fire hydrants
 	const TPair<UStaticMesh*, UMaterialInterface*> Parts[] = { { Cylinder, PoleMaterial }, { Cube, PoleMaterial }, { Cube, HeadMaterial },
-		{ Cube, GlassMaterial ? GlassMaterial : PoleMaterial } };
+		{ Cube, GlassMaterial ? GlassMaterial : PoleMaterial }, { Cube, LightStoneMaterial ? LightStoneMaterial : PoleMaterial },
+		{ Cube, DarkStoneMaterial ? DarkStoneMaterial : PoleMaterial }, { Cube, WaterMaterial ? WaterMaterial : PoleMaterial },
+		{ Cube, WhitePaintMaterial ? WhitePaintMaterial : PoleMaterial }, { Cube, BluePaintMaterial ? BluePaintMaterial : PoleMaterial },
+		{ Cube, YellowPaintMaterial ? YellowPaintMaterial : PoleMaterial },
+		{ Cube, KerbMaterial ? KerbMaterial : PoleMaterial },
+		{ Cylinder, HydrantMaterial ? HydrantMaterial : PoleMaterial },
+		{ Cube, SignalRed ? SignalRed : HeadMaterial }, { Cube, SignalGreen ? SignalGreen : HeadMaterial } };
 	for (const TPair<UStaticMesh*, UMaterialInterface*>& Part : Parts)
 	{
 		UInstancedStaticMeshComponent* Instances = NewObject<UInstancedStaticMeshComponent>(Owner,
@@ -1110,8 +1120,104 @@ void UTrampilotCityCells::SetLampMaterials(UMaterialInterface* PoleMaterial, UMa
 		Instances->SetStaticMesh(Part.Key);
 		Instances->SetMaterial(0, Part.Value);
 		Instances->SetCollisionEnabled(ECollisionEnabled::NoCollision);
-		Instances->SetCullDistances(0, 30000);
+		// road paint (parts 7 to 9, some 300 000 lines) only near the camera: drawn to 300 m it cost 14 ms a frame
+		Instances->SetCullDistances(0, LampComponents.Num() >= 12 ? 30000 : LampComponents.Num() >= 10 ? 15000 : LampComponents.Num() >= 7 ? 8000 : 30000);
 		Instances->SetCastShadow(false);           // thin poles: their shadows cost the shadow map more than they show
+		Instances->bAffectDistanceFieldLighting = false;     // nor in the distance fields and Lumen's scene: too thin to matter there
+		Instances->bAffectDynamicIndirectLighting = false;
+		Instances->SetVisibleInRayTracing(false);
+		Instances->RegisterComponent();
+		LampComponents.Add(Instances);
+	}
+	// 21: bicycles parked at the stands (SM_Bicycle, Tools/build-street-life.py), the frame colour in custom data 0-2
+	auto AddBikes = [&]()
+	{
+		if (UStaticMesh* Bike = FParse::Param(FCommandLine::Get(), TEXT("NoStreetKit")) ? nullptr
+				: LoadObject<UStaticMesh>(nullptr, TEXT("/Game/Street/SM_Bicycle.SM_Bicycle"), nullptr, LOAD_NoWarn | LOAD_Quiet))
+		{
+			UInstancedStaticMeshComponent* Instances = NewObject<UInstancedStaticMeshComponent>(Owner,
+				MakeUniqueObjectName(Owner, UInstancedStaticMeshComponent::StaticClass(), TEXT("CellBikes")), RF_Transient);
+			Instances->ComponentTags.Add(GeneratedTag);
+			Instances->SetupAttachment(Parent);
+			Instances->SetStaticMesh(Bike);
+			Instances->SetNumCustomDataFloats(8);
+			Instances->SetCollisionEnabled(ECollisionEnabled::NoCollision);
+			Instances->SetCullDistances(0, 8000);
+			Instances->SetCastShadow(false);
+			Instances->bAffectDistanceFieldLighting = false;
+			Instances->bAffectDynamicIndirectLighting = false;
+			Instances->SetVisibleInRayTracing(false);
+			Instances->RegisterComponent();
+			LampComponents.Add(Instances);
+		}
+		else
+		{
+			LampComponents.Add(nullptr);
+		}
+	};
+	// the street-furniture kit (Tools/build-street-kit.py, /Game/Street/Kit): 14 bench, 15 bin, 16 hydrant, 17 signal lit
+	// red, 18 bicycle hoop, 19 recycling container, 20 signal lit green, (21 the bicycles, below), 22 ticket machine,
+	// 23 departure display, 24 poster case, 25 stop pole, 26 a 1 m bay of a stop shelter, 27 a shelter post, 28 a lamp
+	// hung on a span wire, 29 the luminaire at a lamp arm's end (their diffuser takes the lamp head material), 30 an overhead line mast (10 m,
+	// scaled to its height), 31 a bollard, 32 an old-town wall lantern on its bracket, 33 a pedestrian-crossing sign 4.11, 34 a street-name plate on a house wall, 35 a drain grating, 36 a manhole cover, 37-39 a street sign on its post (tall, round, square); a part whose mesh is missing stays empty and the
+	// boxes above draw the thing instead. The lenses' material reads its Force parameter: 1 lit, 0 dark.
+	static const TCHAR* KitNames[] = { TEXT("Bench"), TEXT("Bin"), TEXT("Hydrant"), TEXT("Signal"), TEXT("BikeHoop"), TEXT("Container"), TEXT("Signal"),
+		nullptr, TEXT("TicketMachine"), TEXT("Display"), TEXT("PosterCase"), TEXT("StopPole"), TEXT("ShelterBay"), TEXT("ShelterPost"),
+		TEXT("SpanLamp"), TEXT("ArmLamp"), TEXT("Mast"), TEXT("Bollard"), TEXT("WallLantern"), TEXT("CrossingSign"), TEXT("StreetPlate"), TEXT("Grating"), TEXT("Manhole"),
+		TEXT("SignRect"), TEXT("SignRound"), TEXT("SignSquare") };
+	for (int32 Index = 0; Index < UE_ARRAY_COUNT(KitNames); ++Index)
+	{
+		if (!KitNames[Index])
+		{
+			AddBikes();
+			continue;
+		}
+		const FString Name = KitNames[Index];
+		UStaticMesh* Mesh = LoadObject<UStaticMesh>(nullptr, *FString::Printf(TEXT("/Game/Street/Kit/SM_Kit_%s.SM_Kit_%s"), *Name, *Name));
+		if (!Mesh || FParse::Param(FCommandLine::Get(), TEXT("NoStreetKit")))
+		{
+			LampComponents.Add(nullptr);
+			continue;
+		}
+		UInstancedStaticMeshComponent* Instances = NewObject<UInstancedStaticMeshComponent>(Owner,
+			MakeUniqueObjectName(Owner, UInstancedStaticMeshComponent::StaticClass(), TEXT("CellKit")), RF_Transient);
+		Instances->ComponentTags.Add(GeneratedTag);
+		Instances->SetupAttachment(Parent);
+		Instances->SetStaticMesh(Mesh);
+		if (Name == TEXT("StopPole") || Name == TEXT("StreetPlate") || (Name.StartsWith(TEXT("Sign")) && Name != TEXT("Signal")))
+		{
+			Instances->SetNumCustomDataFloats(1);           // the name plate's cell in the atlas (M_KitName)
+		}
+		if (Name == TEXT("Signal"))
+		{
+			const bool bGreen = Index == 6;
+			for (const TPair<const TCHAR*, bool>& Lens : { TPair<const TCHAR*, bool>(TEXT("LensRed"), !bGreen),
+					TPair<const TCHAR*, bool>(TEXT("LensAmber"), false), TPair<const TCHAR*, bool>(TEXT("LensGreen"), bGreen) })
+			{
+				const int32 Slot = Mesh->GetMaterialIndex(FName(Lens.Key));
+				if (Slot != INDEX_NONE)
+				{
+					UMaterialInstanceDynamic* Lit = UMaterialInstanceDynamic::Create(Mesh->GetMaterial(Slot), this);
+					Lit->SetScalarParameterValue(TEXT("Force"), Lens.Value ? 1.0f : 0.0f);
+					Instances->SetMaterial(Slot, Lit);
+				}
+			}
+		}
+		const bool bLamp = Name.EndsWith(TEXT("Lamp")) || Name == TEXT("WallLantern");
+		if (bLamp && HeadMaterial)
+		{
+			const int32 Slot = Mesh->GetMaterialIndex(FName(TEXT("LampLens")));
+			if (Slot != INDEX_NONE)
+			{
+				Instances->SetMaterial(Slot, HeadMaterial);      // glows at night with the route's lamps
+			}
+		}
+		Instances->SetCollisionEnabled(ECollisionEnabled::NoCollision);
+		Instances->SetCullDistances(0, (Name == TEXT("Signal") || bLamp) ? 30000 : (Name == TEXT("Bollard") || Name == TEXT("CrossingSign") || (Name.StartsWith(TEXT("Sign")) && Name != TEXT("Signal"))) ? 8000 : (Name == TEXT("StreetPlate") || Name == TEXT("Grating") || Name == TEXT("Manhole")) ? 6000 : 15000);
+		Instances->SetCastShadow((Index >= 8 && !bLamp && Name != TEXT("Mast") && Name != TEXT("Bollard") && Name != TEXT("CrossingSign") && Name != TEXT("StreetPlate") && Name != TEXT("Grating") && Name != TEXT("Manhole") && !(Name.StartsWith(TEXT("Sign")) && Name != TEXT("Signal"))) || Name == TEXT("Container") || Name == TEXT("Bench"));
+		Instances->bAffectDistanceFieldLighting = false;
+		Instances->bAffectDynamicIndirectLighting = false;
+		Instances->SetVisibleInRayTracing(false);
 		Instances->RegisterComponent();
 		LampComponents.Add(Instances);
 	}
@@ -1144,6 +1250,9 @@ void UTrampilotCityCells::AddLamps(FCell& Cell, const TArray<TSharedPtr<FJsonVal
 	// As the route's lamps away from the tracks: an 8 m pole (15 cm thick), an arm of 1.5 m towards the street at
 	// 8.1 m, the lamp at its end. The basic shapes are 1 m: the cylinder centred, the cube centred.
 	TArray<FTransform> Transforms[3];
+	TArray<FTransform> SpanLamps, ArmLamps, Lanterns;     // the kit's luminaires (parts 28, 29, 32) where they are loaded
+	const bool bKitLamps = LampComponents.IsValidIndex(29) && LampComponents[28] && LampComponents[29];
+	const bool bLanterns = LampComponents.IsValidIndex(32) && LampComponents[32];
 	for (const TSharedPtr<FJsonValue>& Value : Rows)
 	{
 		const TArray<TSharedPtr<FJsonValue>>* Row = nullptr;
@@ -1171,13 +1280,27 @@ void UTrampilotCityCells::AddLamps(FCell& Cell, const TArray<TSharedPtr<FJsonVal
 			{
 				Transforms[0].Emplace(FRotator::ZeroRotator, Base + Out * Ahead + FVector(0.0, 0.0, 400.0), FVector(0.15, 0.15, 8.0));
 			}
-			Transforms[1].Emplace(Turn, Wire - FVector(0.0, 0.0, 20.0), FVector(0.03, 0.03, 0.4));
-			Transforms[2].Emplace(Turn, Wire - FVector(0.0, 0.0, 50.0), FVector(0.5, 0.5, 0.22));
+			if (bKitLamps)
+			{
+				SpanLamps.Emplace(Turn, Wire, FVector::OneVector);
+			}
+			else
+			{
+				Transforms[1].Emplace(Turn, Wire - FVector(0.0, 0.0, 20.0), FVector(0.03, 0.03, 0.4));
+				Transforms[2].Emplace(Turn, Wire - FVector(0.0, 0.0, 50.0), FVector(0.5, 0.5, 0.22));
+			}
 			Cell.LampLights.Add(Wire - FVector(0.0, 0.0, 70.0));
 			continue;
 		}
-		// mount 1: on a building's wall (the old town's lanes): a bracket 6 m up, no pole
-		const bool bWall = Mount == 1;
+		// mount 1: on a building's wall: a bracket 6 m up, no pole; mount 3 the same in the old town's lanes, where the
+		// kit has an iron lantern for it
+		const bool bWall = Mount == 1 || Mount == 3;
+		if (Mount == 3 && bLanterns)
+		{
+			Lanterns.Emplace(Turn, Base + FVector(0.0, 0.0, 600.0), FVector::OneVector);
+			Cell.LampLights.Add(Base + Out * 85.0 + FVector(0.0, 0.0, 553.0));
+			continue;
+		}
 		const double Up = bWall ? 600.0 : 800.0;
 		// a pole at the kerb may reach further over the road (the row's sixth value, m)
 		const double Arm = (!bWall && Row->Num() > 5) ? FMath::Clamp((*Row)[5]->AsNumber(), 0.5, 5.0) * 100.0 : 150.0;
@@ -1186,7 +1309,14 @@ void UTrampilotCityCells::AddLamps(FCell& Cell, const TArray<TSharedPtr<FJsonVal
 			Transforms[0].Emplace(FRotator::ZeroRotator, Base + FVector(0.0, 0.0, 400.0), FVector(0.15, 0.15, 8.0));
 		}
 		Transforms[1].Emplace(Turn, Base + Out * (Arm * 0.5) + FVector(0.0, 0.0, Up + 8.0), FVector(Arm / 100.0, 0.06, 0.06));
-		Transforms[2].Emplace(Turn, Base + Out * Arm + FVector(0.0, 0.0, Up + 2.0), FVector(0.6, 0.24, 0.08));
+		if (bKitLamps)
+		{
+			ArmLamps.Emplace(Turn, Base + Out * Arm + FVector(0.0, 0.0, Up + 8.0), FVector::OneVector);
+		}
+		else
+		{
+			Transforms[2].Emplace(Turn, Base + Out * Arm + FVector(0.0, 0.0, Up + 2.0), FVector(0.6, 0.24, 0.08));
+		}
 		Cell.LampLights.Add(Base + Out * Arm + FVector(0.0, 0.0, Up - 10.0));
 	}
 	for (int32 Part = 0; Part < 3 && Part < LampComponents.Num(); ++Part)
@@ -1200,6 +1330,17 @@ void UTrampilotCityCells::AddLamps(FCell& Cell, const TArray<TSharedPtr<FJsonVal
 			Cell.Lamps.Emplace(Part, Id);
 		}
 	}
+	for (const TPair<int32, TArray<FTransform>*>& Kit : { TPair<int32, TArray<FTransform>*>(28, &SpanLamps), TPair<int32, TArray<FTransform>*>(29, &ArmLamps),
+			TPair<int32, TArray<FTransform>*>(32, &Lanterns) })
+	{
+		if (Kit.Value->Num() > 0)
+		{
+			for (const FPrimitiveInstanceId& Id : LampComponents[Kit.Key]->AddInstancesById(*Kit.Value, false, false))
+			{
+				Cell.Lamps.Emplace(Kit.Key, Id);
+			}
+		}
+	}
 }
 
 void UTrampilotCityCells::AddTram(FCell& Cell, const TArray<TSharedPtr<FJsonValue>>& Rows)
@@ -1208,6 +1349,13 @@ void UTrampilotCityCells::AddTram(FCell& Cell, const TArray<TSharedPtr<FJsonValu
 	// contact and span wires as 1.5 cm bars, masts as 25 cm cylinders. Rows: kind, x0, y0, z0, x1, y1, z1 (m).
 	TArray<FTransform> Transforms[2];
 	TArray<FTransform> Glass;
+	TArray<FTransform> More[40];
+	TArray<float> PoleNames;             // the stop poles' name cells in More[25] (atlas T_Kit_StopNames, 0 = blank)
+	TArray<float> PlateNames;            // the street plates' name cells in More[34] (atlas T_Kit_StreetNames)
+	TArray<float> SignFaces[3];          // the street signs' faces in More[37..39] (atlas T_Kit_SignFaces: front + 64 * back)
+	TArray<float> BikeColours;           // 8 floats per bicycle in More[21]          // the stops' furniture, the fountains and the parking spaces' paint, by lamp part
+	static const bool bNoPaint = FParse::Param(FCommandLine::Get(), TEXT("NoCellPaint"));     // for frame-time tests
+	static const bool bNoTram = FParse::Param(FCommandLine::Get(), TEXT("NoCellTram"));
 	for (const TSharedPtr<FJsonValue>& Value : Rows)
 	{
 		const TArray<TSharedPtr<FJsonValue>>* Row = nullptr;
@@ -1216,8 +1364,262 @@ void UTrampilotCityCells::AddTram(FCell& Cell, const TArray<TSharedPtr<FJsonValu
 			continue;
 		}
 		const int32 Kind = FMath::RoundToInt((*Row)[0]->AsNumber());
+		if ((bNoPaint && Kind >= 11 && Kind != 17) || (bNoTram && Kind <= 4))
+		{
+			continue;
+		}
 		const FVector A = ToWorld((*Row)[1]->AsNumber(), (*Row)[2]->AsNumber(), (*Row)[3]->AsNumber());
 		const FVector B = ToWorld((*Row)[4]->AsNumber(), (*Row)[5]->AsNumber(), (*Row)[6]->AsNumber());
+		if ((Kind >= 5 && Kind <= 10) || (Kind >= 20 && Kind <= 35))
+		{
+			// what stands at the stops and the public fountains: A where it stands, B a metre along its front,
+			// the last number the fountain's shape * 10 + stone or the bench's length (m)
+			FVector Along = B - A;
+			Along.Z = 0.0;
+			if (!Along.Normalize())
+			{
+				Along = FVector::ForwardVector;
+			}
+			const FVector Side = FVector::CrossProduct(FVector::UpVector, Along);
+			const FRotator Turn = FRotationMatrix::MakeFromXZ(Along, FVector::UpVector).Rotator();
+			const double Value6 = (*Row)[6]->AsNumber();
+			// a box (cm) centred X along, Y to the side and Z up from where it stands
+			auto Box = [&](int32 Part, double X, double Y, double Z, double SX, double SY, double SZ)
+			{
+				More[Part].Emplace(Turn, A + Along * X + Side * Y + FVector(0.0, 0.0, Z), FVector(SX / 100.0, SY / 100.0, SZ / 100.0));
+			};
+			// a kit mesh for this part, if it was imported: placed where the thing stands, turned like the boxes
+			auto Kit = [&](int32 Part, double X = 0.0, double ScaleX = 1.0) -> bool
+			{
+				if (!LampComponents.IsValidIndex(Part) || !LampComponents[Part])
+				{
+					return false;
+				}
+				More[Part].Emplace(Turn, A + Along * X, FVector(ScaleX, 1.0, 1.0));
+				return true;
+			};
+			switch (Kind)
+			{
+			case 5:
+			{
+				const int32 Shape = FMath::RoundToInt(Value6) / 10;
+				const int32 Stone = FMath::RoundToInt(Value6) % 10 == 1 ? 4 : 5;
+				if (Shape == 2)
+				{
+					// the bronze emergency-water fountain: a small basin by a slim column
+					Box(5, 0.0, 0.0, 22.0, 60.0, 50.0, 44.0);
+					Box(6, 0.0, 0.0, 44.5, 50.0, 40.0, 1.0);
+					Box(5, -40.0, 0.0, 60.0, 18.0, 18.0, 120.0);
+				}
+				else
+				{
+					// a stone trough with water and the column at one end with its spout
+					Box(Stone, 0.0, 0.0, 37.5, 220.0, 95.0, 75.0);
+					Box(6, 0.0, 0.0, 75.5, 200.0, 75.0, 1.2);
+					Box(Stone, -127.0, 0.0, 75.0, 34.0, 34.0, 150.0);
+					Box(0, -95.0, 0.0, 115.0, 32.0, 4.0, 4.0);
+				}
+				break;
+			}
+			case 6:
+			{
+				const double Length = FMath::Clamp(Value6, 0.8, 4.0) * 100.0;
+				if (Kit(14, 0.0, Length / 180.0))
+				{
+					break;
+				}
+				Box(5, 0.0, 0.0, 45.0, Length, 42.0, 5.0);
+				Box(5, 0.0, -19.0, 72.0, Length, 4.0, 32.0);
+				for (const double End : { -1.0, 1.0 })
+				{
+					Box(0, End * (Length * 0.5 - 15.0), 0.0, 22.0, 5.0, 42.0, 44.0);
+				}
+				break;
+			}
+			case 7:
+				if (Kit(15))
+				{
+					break;
+				}
+				Box(0, 0.0, 0.0, 50.0, 36.0, 30.0, 70.0);
+				Box(0, 0.0, -18.0, 45.0, 6.0, 6.0, 90.0);
+				break;
+			case 8:
+				if (Kit(22))
+				{
+					break;
+				}
+				Box(5, 0.0, 0.0, 85.0, 60.0, 42.0, 170.0);
+				Box(2, 0.0, 21.5, 125.0, 34.0, 1.0, 26.0);       // the screen
+				break;
+			case 9:
+				if (Kit(23))
+				{
+					break;
+				}
+				Box(0, 0.0, 0.0, 135.0, 8.0, 8.0, 270.0);
+				Box(5, 0.0, 0.0, 262.0, 115.0, 12.0, 46.0);
+				Box(2, 0.0, 6.5, 262.0, 105.0, 1.0, 36.0);       // the departures, lit
+				break;
+			case 21:
+			{
+				// a row of bicycle stands, 80 cm apart: bent steel hoops across the row, 80 cm high and 70 cm wide
+				const int32 Stands = FMath::Clamp(FMath::RoundToInt(Value6), 1, 20);
+				for (int32 Stand = 0; Stand < Stands; ++Stand)
+				{
+					const double X = (Stand - (Stands - 1) * 0.5) * 80.0;
+					if (Kit(18, X))
+					{
+						// about every other stand has a bicycle beside it, across the row, now one way, now the other
+						const uint32 Hash = HashCombineFast(GetTypeHash(A), uint32(Stand) * 2654435761u);
+						if (Hash % 100u < 55u && LampComponents.IsValidIndex(21) && LampComponents[21])
+						{
+							const FVector Across = (Hash & 0x100u) ? Side : -Side;
+							const FRotator Facing = FRotationMatrix::MakeFromXZ(Across, FVector::UpVector).Rotator() + FRotator(0.0, 0.0, 3.0 + (Hash >> 9) % 4u);
+							More[21].Emplace(Facing, A + Along * (X + 18.0) + Across * 20.0, FVector::OneVector);
+							static const FLinearColor Frames[] = { FLinearColor(0.02f, 0.02f, 0.025f), FLinearColor(0.6f, 0.6f, 0.6f), FLinearColor(0.35f, 0.03f, 0.03f),
+								FLinearColor(0.03f, 0.08f, 0.25f), FLinearColor(0.05f, 0.18f, 0.08f), FLinearColor(0.45f, 0.40f, 0.30f), FLinearColor(0.75f, 0.74f, 0.70f) };
+							const FLinearColor C = Frames[(Hash >> 12) % UE_ARRAY_COUNT(Frames)];
+							BikeColours.Append({ C.R, C.G, C.B, 0.5f, 0.0f, 0.0f, 0.0f, 0.0f });
+						}
+						continue;
+					}
+					Box(1, X, -35.0, 40.0, 4.0, 4.0, 80.0);
+					Box(1, X, 35.0, 40.0, 4.0, 4.0, 80.0);
+					Box(1, X, 0.0, 80.0, 4.0, 74.0, 4.0);
+				}
+				break;
+			}
+			case 24:
+			case 26:
+			{
+				// a cabinet by the track or at a stop (24), a switch-drive cover in the road (26): the size packed into the
+				// last number as height cm * 1e6 + length cm * 1e3 + depth cm
+				const int64 Packed = FMath::RoundToInt64(Value6);
+				const double Height = FMath::Clamp(double(Packed / 1000000), 1.0, 250.0);
+				const double Length = FMath::Clamp(double((Packed / 1000) % 1000), 10.0, 600.0);
+				const double Depth = FMath::Clamp(double(Packed % 1000), 10.0, 600.0);
+				if (Kind == 24)
+				{
+					Box(10, 0.0, 0.0, Height * 0.5, Length, Depth, Height);
+					Box(5, 0.0, 0.0, Height + 1.5, Length + 3.0, Depth + 3.0, 3.0);
+				}
+				else
+				{
+					Box(5, 0.0, 0.0, 1.0, Length, Depth, 2.0);
+				}
+				break;
+			}
+			case 25:
+				// a tactile warning plate at a stop: a light grooved slab flush with the platform
+				Box(7, 0.0, 0.0, 0.8, 90.0, 90.0, 1.6);
+				break;
+			case 23:
+			{
+				// a recycling point: a row of large containers 1.6 m apart, each a dark box with a lighter lid
+				const int32 Count = FMath::Clamp(FMath::RoundToInt(Value6), 1, 8);
+				for (int32 Bin = 0; Bin < Count; ++Bin)
+				{
+					const double X = (Bin - (Count - 1) * 0.5) * 160.0;
+					if (Kit(19, X))
+					{
+						continue;
+					}
+					Box(5, X, 0.0, 70.0, 140.0, 140.0, 140.0);
+					Box(4, X, 0.0, 145.0, 120.0, 120.0, 10.0);
+				}
+				break;
+			}
+			case 22:
+			{
+				// a traffic-light post: a grey column 3.3 m high with a dark three-lamp head looking each way along the
+				// street, the lit lamp red or green (the last number 1 for green)
+				const bool bGreen = Value6 > 0.5;
+				if (Kit(bGreen ? 20 : 17))
+				{
+					break;
+				}
+				Box(0, 0.0, 0.0, 165.0, 13.0, 13.0, 330.0);
+				for (const double Way : { -1.0, 1.0 })
+				{
+					Box(5, Way * 14.0, 0.0, 265.0, 25.0, 32.0, 95.0);
+					Box(bGreen ? 13 : 12, Way * 27.5, 0.0, bGreen ? 237.0 : 293.0, 2.0, 15.0, 15.0);
+				}
+				break;
+			}
+			case 20:
+				// an above-ground fire hydrant: a red column with its cap and two outlets
+				if (Kit(16))
+				{
+					break;
+				}
+				Box(11, 0.0, 0.0, 40.0, 16.0, 16.0, 80.0);
+				Box(11, 0.0, 0.0, 84.0, 20.0, 20.0, 8.0);
+				Box(11, 0.0, 0.0, 55.0, 34.0, 8.0, 8.0);
+				break;
+			case 27:
+				// a stop pole (haltestellen_sipf): the green H sign; the kit's pole stands 19 cm behind its origin
+				if (Kit(25, 19.0))
+				{
+					PoleNames.Add(float(FMath::RoundToInt(Value6)));
+				}
+				break;
+			case 28:
+				// a bollard (OpenStreetMap barrier=bollard)
+				if (!Kit(31))
+				{
+					Box(0, 0.0, 0.0, 45.0, 11.0, 11.0, 90.0);
+				}
+				break;
+			case 29:
+				// signal 4.11 at a pedestrian crossing: B lies along the crossing, the kit's plate looks along the street
+				if (!Kit(33))
+				{
+					Box(0, 0.0, 0.0, 142.0, 6.0, 6.0, 284.0);
+				}
+				break;
+			case 30:
+				// a street-name plate on a house wall (A 3 cm out from the wall, B along it); no box without the kit
+				if (Kit(34))
+				{
+					PlateNames.Add(float(FMath::RoundToInt(Value6)));
+				}
+				break;
+			case 33:
+			case 34:
+			case 35:
+				// a street sign on its post (tall zone sign, round, square): B lies away from the road, so the front
+				// face looks towards the traffic it is meant for; the last number front + 64 * back in T_Kit_SignFaces
+				if (Kit(37 + Kind - 33))
+				{
+					SignFaces[Kind - 33].Add(float(FMath::RoundToInt(Value6)));
+				}
+				break;
+			case 31:
+			case 32:
+			{
+				// a drain grating in the gutter, a manhole cover in the road (kit only: cast iron lying in the asphalt),
+				// tilted with the road along the kerb (B is 1 m along it at the ground's height)
+				const int32 Part = Kind == 31 ? 35 : 36;
+				if (LampComponents.IsValidIndex(Part) && LampComponents[Part])
+				{
+					FVector Slope = B - A;
+					Slope.Z = FMath::Clamp(Slope.Z, -0.25 * Slope.Size2D(), 0.25 * Slope.Size2D());
+					More[Part].Emplace(FRotationMatrix::MakeFromXZ(Slope.GetSafeNormal(), FVector::UpVector).Rotator(), A, FVector::OneVector);
+				}
+				break;
+			}
+			default:
+				if (Kit(24))
+				{
+					break;
+				}
+				Box(0, 0.0, 0.0, 122.0, 130.0, 12.0, 196.0);
+				Box(2, 0.0, 0.0, 127.0, 120.0, 14.0, 178.0);      // the poster, lit from behind at night
+				break;
+			}
+			continue;
+		}
 		if (Kind == 4)
 		{
 			// a stop shelter: steel roof 2.4 m up on two posts at the back, glass back wall (as the route's)
@@ -1232,6 +1634,24 @@ void UTrampilotCityCells::AddTram(FCell& Cell, const TArray<TSharedPtr<FJsonValu
 			Out /= HalfDepth;
 			const FVector Along = FVector::CrossProduct(FVector::UpVector, Out);
 			const FRotator Turn = FRotationMatrix::MakeFromXZ(Along, FVector::UpVector).Rotator();
+			if (LampComponents.IsValidIndex(27) && LampComponents[26] && LampComponents[27])
+			{
+				// the kit's shelter (Tools/build-street-kit.py): 1 m bays (X along, +Y the open side, 2 m deep, Y scaled
+				// to the depth) and posts along the back wall, at both ends and about every 3.5 m
+				const int32 Bays = FMath::Max(1, FMath::RoundToInt(Length / 100.0));
+				const double Bay = Length / Bays;
+				for (int32 Index = 0; Index < Bays; ++Index)
+				{
+					More[26].Emplace(Turn, A + Along * ((Index + 0.5) * Bay - Length * 0.5), FVector(Bay / 100.0, HalfDepth / 100.0, 1.0));
+				}
+				// the end posts 20 cm in from the ends (their head plates would stick out past the roof)
+				const int32 Gaps = FMath::Max(1, FMath::RoundToInt((Length - 40.0) / 350.0));
+				for (int32 Index = 0; Index <= Gaps; ++Index)
+				{
+					More[27].Emplace(Turn, A + Along * (-(Length * 0.5 - 20.0) + Index * (Length - 40.0) / Gaps) + Out * (HalfDepth - 5.0), FVector::OneVector);
+				}
+				continue;
+			}
 			Transforms[1].Emplace(Turn, A + FVector(0.0, 0.0, 244.0), FVector(Length / 100.0 + 0.2, HalfDepth / 50.0 + 0.1, 0.12));
 			for (const double Side : { -1.0, 1.0 })
 			{
@@ -1244,6 +1664,11 @@ void UTrampilotCityCells::AddTram(FCell& Cell, const TArray<TSharedPtr<FJsonValu
 		if (Kind == 3)
 		{
 			const double Tall = FMath::Max(B.Z - A.Z, 100.0);
+			if (LampComponents.IsValidIndex(30) && LampComponents[30])
+			{
+				More[30].Emplace(FRotator::ZeroRotator, A, FVector(1.0, 1.0, Tall / 1000.0));
+				continue;
+			}
 			Transforms[0].Emplace(FRotator::ZeroRotator, A + FVector(0.0, 0.0, Tall * 0.5), FVector(0.25, 0.25, Tall / 100.0));
 			continue;
 		}
@@ -1251,6 +1676,42 @@ void UTrampilotCityCells::AddTram(FCell& Cell, const TArray<TSharedPtr<FJsonValu
 		const double Length = Span.Size();
 		if (Length < 1.0)
 		{
+			continue;
+		}
+		if (Kind == 17)
+		{
+			// a granite kerb piece where the pavement meets the road
+			More[10].Emplace(Span.Rotation(), (A + B) * 0.5, FVector(Length / 100.0 + 0.02, 0.15, 0.12));
+			continue;
+		}
+		if (Kind == 16)
+		{
+			// a tram stop's bar across the track, 30 cm wide
+			More[7].Emplace(Span.Rotation(), (A + B) * 0.5, FVector(Length / 100.0, 0.3, 0.01));
+			continue;
+		}
+		if (Kind == 15)
+		{
+			// a dash of a white centre line, 12 cm wide
+			More[7].Emplace(Span.Rotation(), (A + B) * 0.5, FVector(Length / 100.0, 0.12, 0.01));
+			continue;
+		}
+		if (Kind == 14)
+		{
+			// a dash of a cycle lane's yellow line, 12 cm wide
+			More[9].Emplace(Span.Rotation(), (A + B) * 0.5, FVector(Length / 100.0, 0.12, 0.01));
+			continue;
+		}
+		if (Kind == 13)
+		{
+			// a bar of a pedestrian crossing: yellow, 50 cm wide
+			More[9].Emplace(Span.Rotation(), (A + B) * 0.5, FVector(Length / 100.0, 0.5, 0.01));
+			continue;
+		}
+		if (Kind == 11 || Kind == 12)
+		{
+			// a painted line of a parking space's outline, 10 cm wide, white or blue zone
+			More[Kind == 11 ? 7 : 8].Emplace(Span.Rotation(), (A + B) * 0.5, FVector(Length / 100.0 + 0.1, 0.1, 0.01));
 			continue;
 		}
 		const double Thick = Kind == 0 ? 0.065 : 0.015;
@@ -1273,6 +1734,34 @@ void UTrampilotCityCells::AddTram(FCell& Cell, const TArray<TSharedPtr<FJsonValu
 		for (const FPrimitiveInstanceId& Id : LampComponents[3]->AddInstancesById(Glass, false, false))
 		{
 			Cell.Lamps.Emplace(3, Id);
+		}
+	}
+	for (int32 Part = 0; Part < UE_ARRAY_COUNT(More) && Part < LampComponents.Num(); ++Part)
+	{
+		if (!LampComponents[Part] || More[Part].Num() == 0)
+		{
+			continue;
+		}
+		const TArray<FPrimitiveInstanceId> Ids = LampComponents[Part]->AddInstancesById(More[Part], false, false);
+		for (int32 Index = 0; Index < Ids.Num(); ++Index)
+		{
+			Cell.Lamps.Emplace(Part, Ids[Index]);
+			if (Part == 25 && PoleNames.IsValidIndex(Index))
+			{
+				LampComponents[Part]->SetCustomDataById(Ids[Index], MakeArrayView(PoleNames.GetData() + Index, 1));
+			}
+			if (Part >= 37 && Part <= 39 && SignFaces[Part - 37].IsValidIndex(Index))
+			{
+				LampComponents[Part]->SetCustomDataById(Ids[Index], MakeArrayView(SignFaces[Part - 37].GetData() + Index, 1));
+			}
+			if (Part == 34 && PlateNames.IsValidIndex(Index))
+			{
+				LampComponents[Part]->SetCustomDataById(Ids[Index], MakeArrayView(PlateNames.GetData() + Index, 1));
+			}
+			if (Part == 21 && BikeColours.Num() >= (Index + 1) * 8)
+			{
+				LampComponents[Part]->SetCustomDataById(Ids[Index], MakeArrayView(BikeColours.GetData() + Index * 8, 8));
+			}
 		}
 	}
 }

@@ -18,7 +18,8 @@ OUT_DIR = os.path.normpath(os.path.join(os.path.dirname(os.path.abspath(__file__
 
 
 def add_limb(bm, start, end, r0, r1, sides, material, uv_layer):
-    """Tapered tube between two points, with bark texture coordinates."""
+    """Tapered tube between two points, with bark texture coordinates (the radii times WOOD_SCALE)."""
+    r0, r1 = r0 * WOOD_SCALE, r1 * WOOD_SCALE
     start, end = Vector(start), Vector(end)
     axis = (end - start).normalized()
     side = axis.cross(Vector((0, 0, 1)))
@@ -103,6 +104,10 @@ def finish(bm, name, crown_centre, bark="TreeBark"):
 # Leaf card size and count for the large variants (the game scales a tree up to 2.3x; their cards are half as big
 # and four times as many, so the leaves keep their size).
 LEAF_SCALE = 1.0
+# Trunk and branch thickness of the large variants: the game scales a tree evenly, so a 2.5x crown had a 2.5x trunk
+# (1.2 m across where the register's big plane trees and chestnuts are 0.6-0.9 m); the large variants' wood is
+# thinner by this much.
+WOOD_SCALE = 1.0
 
 
 def build_broadleaf(name="SM_Tree_Broadleaf", seed=7, centre_z=6.6, half_height=3.4, branch_low=3.0, cards=430,
@@ -257,14 +262,15 @@ def main():
         print(f"build-trees: {obj.name}: {len(obj.data.polygons)} faces, size {tuple(round(v, 1) for v in obj.dimensions)}")
         export(obj)
     # large variants of the broadleaf kinds, for trees the game scales up more than 1.5x (named <mesh>_L)
-    global LEAF_SCALE
+    global LEAF_SCALE, WOOD_SCALE
     LEAF_SCALE = 0.5
+    WOOD_SCALE = 0.62
     for build in (build_broadleaf, build_plane, build_lime, build_maple, build_chestnut, build_hornbeam, build_robinia, build_oak):
         obj = build()
         obj.name = obj.data.name = obj.name.split(".")[0] + "_L"
         print(f"build-trees: {obj.name}: {len(obj.data.polygons)} faces")
         export(obj)
-    LEAF_SCALE = 1.0
+    LEAF_SCALE = WOOD_SCALE = 1.0
     print("build-trees: done ->", OUT_DIR)
 
 

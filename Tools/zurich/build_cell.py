@@ -758,11 +758,15 @@ NO_WINDOWS = ("Gebaeude_Nebengebaeude", "Unterstand", "Gebaeude_Industrie", "Geb
 # restaurants, 1211 hotels (offices, 1220, mostly sit in ordinary houses in the old town: left out).
 SHOP_GKAT = (1030, 1040)
 SHOP_GKLAS = (1230, 1231, 1211)
+# Buildings with no flats in them: the register's category 1060 (no housing) or 1080 (special building), or a class of
+# non-residential buildings (12xx: hotels, offices, shops, schools, hospitals, churches ...). Their windows have no
+# folding shutters (the banks and stores of Paradeplatz showed green shutters on every window).
+NON_RESIDENTIAL_GKAT = (1060, 1080)
 
 
 def facade_style(properties, year, points, bridge, use=None):
-    """(code, pitch, floor height, ground floor height, floors filed, shopfront) of a building's facades; code 0 =
-    no windows. use = (floors, gkat, gklas) of the building register: with the floors filed, the floor height is
+    """(code, pitch, floor height, ground floor height, floors filed, shopfront, floors, business) of a building's facades; code 0 =
+    no windows; business: no flats in it (no shutters). use = (floors, gkat, gklas) of the building register: with the floors filed, the floor height is
     the wall's height over them (the ground floor keeps its share), else the style's."""
     kind = str(properties.get("art_txt") or properties.get("objektart") or "")
     height = points[:, 2].max() - points[:, 2].min()
@@ -774,7 +778,8 @@ def facade_style(properties, year, points, bridge, use=None):
     shop = gkat in SHOP_GKAT or gklas in SHOP_GKLAS or (use is not None and len(use) > 3 and bool(use[3]))
     if shop:
         ground_floor = max(ground_floor, 3.8)
-    return (code, pitch, floor, ground_floor, floors > 0, shop, floors)
+    business = gkat in NON_RESIDENTIAL_GKAT or 1200 <= gklas < 1300
+    return (code, pitch, floor, ground_floor, floors > 0, shop, floors, business)
 
 
 FIT_COUNT = {"walls_floor_from_register": 0, "walls_floor_from_style": 0}
@@ -900,10 +905,11 @@ def facade_grid(coords, face, style, ground, frame=None, layout=None):
                        "rows": rows, "floor": floor, "ground_floor": ground_floor, "ground": ground, "eave": eave})
     x = (u - start) / pitch
     y = (z - ground - ground_floor) / floor
-    # third UV: (columns, floor height in metres + 10 for a shopfront ground floor)
+    # third UV: (columns, floor height in metres + 10 for a shopfront ground floor + 20 for a building with no flats)
     # (the fraction of the columns carries the ground floor's height: 2 m + 4 m x fraction)
     size = np.column_stack([np.full(len(coords), float(columns) + float(np.clip((ground_floor - 2.0) / 4.0, 0.0, 0.99))),
-                            np.full(len(coords), floor + (10.0 if len(style) > 5 and style[5] else 0.0))])
+                            np.full(len(coords), floor + (10.0 if len(style) > 5 and style[5] else 0.0)
+                            + (20.0 if len(style) > 7 and style[7] else 0.0))])
     return np.column_stack([x, y]), np.full(len(coords), (code + 8 * rows) / 255.0), size
 
 
