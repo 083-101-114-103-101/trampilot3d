@@ -323,7 +323,8 @@ return float2((fmod(idx, Columns) + inner.x) / Columns, (floor(idx / Columns) + 
 NAME_ATLASES = {
     "T_Kit_StopNames": ("MI_Kit_StopName", 16.0, 64.0, (0.0, 0.0, 0.0), (0.80, 0.80, 0.78)),      # VBZ stop pole plate
     "T_Kit_StreetNames": ("MI_Kit_StreetName", 32.0, 128.0, (0.80, 0.80, 0.78), (0.0, 0.05, 0.25)),  # the city's blue plates
-    "T_Kit_SignFaces": ("MI_Kit_SignFace", 4.0, 4.0, None, None),                                   # street signs, in colour
+    "T_Kit_SignFaces": ("MI_Kit_SignFace", 4.0, 4.0, None, None),
+    "T_Kit_HouseNumbers": ("MI_Kit_HouseNumber", 64.0, 64.0, (0.80, 0.80, 0.78), (0.0, 0.05, 0.25)),  # house numbers                                   # street signs, in colour
 }
 
 

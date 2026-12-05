@@ -88,7 +88,7 @@ from mathutils import Matrix, Vector
 
 OUT_DIR = os.path.normpath(os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "RawData", "street_kit"))
 SHARP = math.radians(42.0)
-UNIT_UV = {"KioskScreen", "DfiScreen", "AdFace", "StopName", "StreetName", "SignFace", "SignRear"}     # the lit faces and the stop poles' name: 0..1 over each face
+UNIT_UV = {"KioskScreen", "DfiScreen", "AdFace", "StopName", "StreetName", "SignFace", "SignRear", "HouseNumber"}     # the lit faces and the stop poles' name: 0..1 over each face
 
 
 def frame(origin, x_axis, y_axis, z_axis):
@@ -1005,6 +1005,34 @@ def sign_round():
                                           for k in range(40)], 2.40, 2.72)
 
 
+def house_plate():
+    """The small blue enamel house-number plate beside an entrance: 0.15 x 0.14 m, 8 mm thick, a thin white rim round
+    the blue field with the white number (slot HouseNumber, 0..1 over each face, picked from an atlas by the game);
+    its middle 2.00 m up, the plate in the X-Z plane, the origin on the ground under it."""
+    k = Kit("SM_Kit_HousePlate", ("SignWhite", "HouseNumber"))
+    zc = 2.0
+    k.prism(rounded_rect(0.075, 0.07, 0.012, 2, 0.0, zc), -0.004, 0.004, facing(), "SignWhite")
+    for turned in (False, True):
+        quad(k, facing(back=turned), -0.064, 0.064, zc - 0.06, zc + 0.06, 0.0045, "HouseNumber")
+    return k.finish()
+
+
+def tensioner():
+    """Spring tensioner of the overhead line (VBZ type C+ 900/800, layer fahrleitungen_nachspanner) where a wire is
+    anchored at a mast: a grey housing 0.9 m long and 0.2 m across with tapered ends, held 5.8 m up on a short bracket
+    off the mast's side, and beyond it the pull rod with a dark insulator towards the wire. Along +X from the mast's
+    axis (the game turns X along the anchored wire); the origin is the mast's foot on the ground."""
+    k = Kit("SM_Kit_Tensioner", ("Post", "Anthracite", "Dark"))
+    zc = 5.8
+    along = Matrix.Translation((0.0, 0.0, zc)) @ Matrix.Rotation(math.radians(90.0), 4, "Y")
+    k.lathe([(0.0, 0.10), (0.022, 0.10), (0.022, 0.46), (0.0, 0.47)], 8, "Anthracite", along)          # bracket
+    k.lathe([(0.0, 0.44), (0.07, 0.46), (0.10, 0.52), (0.10, 1.30), (0.07, 1.36), (0.0, 1.38)], 14, "Post", along)
+    k.lathe([(0.0, 1.36), (0.013, 1.37), (0.013, 1.92), (0.0, 1.93)], 6, "Anthracite", along)          # pull rod
+    k.lathe([(0.0, 1.90), (0.024, 1.91), (0.034, 1.96), (0.024, 2.01), (0.034, 2.06), (0.024, 2.11), (0.0, 2.13)],
+            10, "Dark", along)                                                                      # insulator
+    return k.finish()
+
+
 # --------------------------------------------------------------------------- export and preview
 
 def export(obj):
@@ -1030,7 +1058,7 @@ LOOKS = {
     "Anthracite": ((0.040, 0.046, 0.052), 0.45, 0.3), "KioskPanel": ((0.010, 0.011, 0.012), 0.2, 0.0),
     "KioskHeader": ((0.0, 0.085, 0.36), 0.4, 0.0), "Satin": ((0.52, 0.53, 0.54), 0.38, 0.9),
     "SignGreen": ((0.0, 0.17, 0.07), 0.4, 0.0), "SignWhite": ((0.80, 0.80, 0.78), 0.4, 0.0),
-    "StopName": ((0.80, 0.80, 0.78), 0.4, 0.0), "SignBlue": ((0.0, 0.07, 0.32), 0.4, 0.0), "StreetName": ((0.0, 0.05, 0.25), 0.4, 0.0), "CastIron": ((0.035, 0.032, 0.029), 0.55, 0.6), "SignFace": ((0.8, 0.8, 0.8), 0.4, 0.0), "SignRear": ((0.3, 0.3, 0.3), 0.4, 0.3),
+    "StopName": ((0.80, 0.80, 0.78), 0.4, 0.0), "SignBlue": ((0.0, 0.07, 0.32), 0.4, 0.0), "StreetName": ((0.0, 0.05, 0.25), 0.4, 0.0), "CastIron": ((0.035, 0.032, 0.029), 0.55, 0.6), "SignFace": ((0.8, 0.8, 0.8), 0.4, 0.0), "HouseNumber": ((0.0, 0.05, 0.25), 0.4, 0.0), "SignRear": ((0.3, 0.3, 0.3), 0.4, 0.3),
     "ShelterGlass": ((0.03, 0.045, 0.05), 0.06, 0.0),
     # the lit slots as the importer's M_KitLens instances show them (forced on): lit base colour, roughness 0.12
     "KioskScreen": ((0.012, 0.03, 0.07), 0.12, 0.0), "DfiScreen": ((0.012, 0.005, 0.001), 0.12, 0.0),
@@ -1103,7 +1131,7 @@ def preview(objects, views_dir):
              "SM_Kit_PosterCase": 5.6, "SM_Kit_StopPole": 7.0, "SM_Kit_ShelterBay": 9.5, "SM_Kit_ShelterPost": 9.2,
              "SM_Kit_SpanLamp": 0.5, "SM_Kit_ArmLamp": 4.6, "SM_Kit_Mast": -9.0, "SM_Kit_Bollard": -8.4, "SM_Kit_WallLantern": 6.5,
              "SM_Kit_CrossingSign": -10.0, "SM_Kit_StreetPlate": -10.8, "SM_Kit_Grating": -11.6, "SM_Kit_Manhole": -12.6,
-             "SM_Kit_SignRect": -13.6, "SM_Kit_SignSquare": -14.6, "SM_Kit_SignRound": -15.6}
+             "SM_Kit_SignRect": -13.6, "SM_Kit_SignSquare": -14.6, "SM_Kit_SignRound": -15.6, "SM_Kit_HousePlate": -16.4, "SM_Kit_Tensioner": -17.6}
     spot_y = {"SM_Kit_ShelterPost": 0.95, "SM_Kit_SpanLamp": 2.5, "SM_Kit_ArmLamp": 2.5, "SM_Kit_WallLantern": 2.5}  # Blender y: Unreal Y = -0.95, at the back wall
     spot_z = {"SM_Kit_SpanLamp": 3.2, "SM_Kit_ArmLamp": 2.9, "SM_Kit_WallLantern": 3.0}    # the lamps in the air behind the row
     for obj in objects:
@@ -1161,7 +1189,7 @@ def main():
     objects = [build() for build in (bench, litter_bin, hydrant, signal, bike_hoop, container,
                                      ticket_machine, departure_display, poster_case, stop_pole, shelter_bay, shelter_post,
                                      span_lamp, arm_lamp, mast, bollard, wall_lantern, crossing_sign, street_plate, grating, manhole,
-                                     sign_rect, sign_square, sign_round)]
+                                     sign_rect, sign_square, sign_round, house_plate, tensioner)]
     for obj in objects:
         d = obj.dimensions
         print(f"build-street-kit: {obj.name}: {len(obj.data.polygons)} triangles, {len(obj.data.vertices)} vertices, "

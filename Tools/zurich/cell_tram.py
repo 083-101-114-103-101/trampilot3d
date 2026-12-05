@@ -31,7 +31,7 @@ warning plate at a stop; 27 a stop pole (where it stands, 1 m towards the neares
 pedestrian-crossing sign 4.11 (where it stands, 1 m along the crossing); 30 a street-name plate on a house wall
 (where it hangs, PLATE_OUT out from the wall at the ground; 1 m along the wall; value: the name's cell in T_Kit_StreetNames); 31 a drain grating in the gutter and 32 a manhole
 cover in the road (where it lies; 1 m along the kerb with the ground's height there); 33, 34, 35 a street
-sign on its post, tall, round or square (where it stands, 1 m away from the road; value: front + 64 * back face).
+sign on its post, tall, round or square (where it stands, 1 m away from the road; value: front + 64 * back face); 36 a house-number plate beside an entrance (as the street plates; value: the number's cell in T_Kit_HouseNumbers).
 build_cells.py runs it for each cell it builds; Tools/import-cells.py copies it to Content/Data/Cells/<id>.json ("tram").
 """
 import argparse
@@ -80,6 +80,10 @@ PLATE_IN = 0.6           # m, the plate from the house's corner
 PLATE_GAP = 25.0         # m, plates of the same street at least this far apart
 PLATE_OUT = 0.08         # m, the plate out from the surveyed wall (the 3D shells stand a few cm off the footprint)
 SIGN_IN = 3.0            # m, a zone or one-way sign into the street it is for
+TENSIONERS = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "..", "RawData", "zurich", "city_extra",
+                          "fahrleitungen_nachspanner.geojson")   # city-wide, 132 points (VBZ WFS, CC0)
+TENSIONER_MAST = 3.0     # m, a tensioner's point from the mast it hangs on at most
+HOUSE_REACH = 6.0        # m, a house number's point from the wall its plate goes on at most
 SIGN_LIGHTS = 30.0       # m, no 4.11 sign at a crossing this close to traffic lights
 
 
@@ -874,7 +878,205 @@ def tram_in(cell, track):
                 stats["signals"] = stats.get("signals", 0) + 1
     stats.update(street_plates(cell, lo, hi, inside, furniture_row))
     stats.update(road_signs(cell, inside, lambda point: off_route(point, FURNITURE_REACH), furniture_row))
+    stats.update(house_plates(cell, lo, hi, furniture_row, ground))
+    stats.update(tensioners(cell, lo, hi, furniture_row))
     return rows, stats
+
+
+def shell_walls(cell, height_of):
+    """The cell's house walls as built (CB_<id>.fbx, the shells the game shows), cut level with a house-number plate:
+    for every upright wall triangle that reaches 2 m above its own street, the cut (two points), the outward
+    normal, and the facade grid's window pitch coordinate (UV "Facade" x, build_cell.facade_grid: the windows sit
+    where frac(x) is near 0.5, so a whole x is the pier between two) at both points, and the grid's column count."""
+    import build_far
+    path = os.path.join(CELLS_DIR, cell["id"], f"CB_{cell['id']}.fbx")
+    if not os.path.isfile(path):
+        return None
+    objects = next(n for n in build_far.fbx_nodes(path) if n[0] == "Objects")
+    geometry = next(c for c in objects[2] if c[0] == "Geometry")
+    vertices = build_far.child(geometry, "Vertices")[1][0].reshape(-1, 3)
+    index = build_far.child(geometry, "PolygonVertexIndex")[1][0]
+    index = np.where(index < 0, ~index, index).reshape(-1, 3)
+    uv = {}
+    for layer in geometry[2]:
+        if layer[0] == "LayerElementUV":
+            name = build_far.child(layer, "Name")[1][0]
+            name = name.decode() if isinstance(name, bytes) else str(name)
+            table = build_far.child(layer, "UV")[1][0].reshape(-1, 2)
+            uv[name] = table[build_far.child(layer, "UVIndex")[1][0]].reshape(-1, 3, 2)
+    if "Facade" not in uv or "FacadeSize" not in uv:
+        return None
+    corners = vertices[index]
+    normal = np.cross(corners[:, 1] - corners[:, 0], corners[:, 2] - corners[:, 0])
+    size = np.linalg.norm(normal, axis=1)
+    upright = (size > 1e-6) & (np.abs(normal[:, 2]) < 0.15 * np.maximum(size, 1e-9))
+    cuts = []
+    for t in np.where(upright)[0]:
+        tri, x = corners[t], uv["Facade"][t, :, 0]
+        if (x < -0.5).all():                       # a wall without a window grid
+            x = np.full(3, np.nan)
+        centre = tri[:, :2].mean(axis=0)
+        level = height_of(centre) + 2.0
+        low, high = tri[:, 2].min(), tri[:, 2].max()
+        if not low < level < high:
+            continue
+        ends = []
+        for i, j in ((0, 1), (1, 2), (2, 0)):
+            zi, zj = tri[i, 2], tri[j, 2]
+            if (zi - level) * (zj - level) < 0:
+                f = (level - zi) / (zj - zi)
+                ends.append((tri[i, :2] + (tri[j, :2] - tri[i, :2]) * f, x[i] + (x[j] - x[i]) * f))
+        if len(ends) != 2:
+            continue
+        n = normal[t, :2] / max(np.hypot(*normal[t, :2]), 1e-9)
+        columns = float(np.floor(uv["FacadeSize"][t, 0, 0]))
+        cuts.append((ends[0][0], ends[1][0], n, ends[0][1], ends[1][1], columns))
+    return cuts
+
+
+_TENSIONER_POINTS = None
+
+
+def tensioners(cell, lo, hi, furniture_row):
+    """The overhead line's spring tensioners (kind 37, kit Tensioner) where a contact wire is anchored at a mast: on
+    the nearest mast within TENSIONER_MAST, turned along the nearest contact wire and pointing away from the mast
+    along it (the layer's own orientierung has no documented reference)."""
+    global _TENSIONER_POINTS
+    if _TENSIONER_POINTS is None:
+        _TENSIONER_POINTS = np.zeros((0, 2))
+        if os.path.isfile(TENSIONERS):
+            with open(TENSIONERS, encoding="utf-8") as handle:
+                points = [p for f in json.load(handle).get("features", []) for p in _points(f)]
+            if points:
+                _TENSIONER_POINTS = np.array(points)
+    here = _TENSIONER_POINTS[(_TENSIONER_POINTS[:, 0] >= lo[0]) & (_TENSIONER_POINTS[:, 0] < hi[0]) &
+                             (_TENSIONER_POINTS[:, 1] >= lo[1]) & (_TENSIONER_POINTS[:, 1] < hi[1])]
+    if not len(here):
+        return {}
+    masts = [p for f in cell_data.cell_features(cell, "fahrleitungen_mast", margin=10.0) for p in _points(f)]
+    wires = [(p, q) for f in cell_data.cell_features(cell, "fahrleitungen_fahrdraht", margin=40.0)
+             for line in _lines(f) for p, q in zip(line[:-1], line[1:]) if np.hypot(*(q - p)) > 0.05]
+    if not masts or not wires:
+        return {}
+    masts = np.array(masts)
+    a = np.array([w[0] for w in wires])
+    b = np.array([w[1] for w in wires])
+    ab = b - a
+    length2 = (ab ** 2).sum(axis=1)
+    stats, used = {}, {}
+    for point in here:
+        d = np.hypot(*(masts - point).T)
+        if d.min() > TENSIONER_MAST:
+            continue
+        mast = masts[int(np.argmin(d))]
+        t = np.clip(((mast - a) * ab).sum(axis=1) / length2, 0.0, 1.0)
+        w = int(np.argmin(np.hypot(*(a + ab * t[:, None] - mast).T)))
+        run = ab[w] / np.sqrt(length2[w])
+        if np.hypot(*(b[w] - mast)) < np.hypot(*(a[w] - mast)):
+            run = -run                                  # away from the mast, along the wire
+        key = (round(float(mast[0]), 1), round(float(mast[1]), 1))
+        if used.get(key, 0) == 1:
+            run = -run                                  # a second one on the same mast: the wire from the other side
+        elif used.get(key, 0) >= 2:
+            continue
+        used[key] = used.get(key, 0) + 1
+        furniture_row(37, mast, math.atan2(run[1], run[0]), 0)
+        stats["tensioners"] = stats.get("tensioners", 0) + 1
+    return stats
+
+
+def house_plates(cell, lo, hi, furniture_row, ground=None):
+    """The small blue house-number plates (kind 36, value: the number's cell in T_Kit_HouseNumbers) beside the
+    entrances: each built address of the city (house_numbers.py; its survey point lies at the entrance) on the nearest
+    house wall within HOUSE_REACH, on its outside, PLATE_OUT off the wall."""
+    import balconies
+    import house_numbers
+    if not os.path.isfile(house_numbers.SOURCE) or not os.path.isfile(house_numbers.OUT):
+        return {}
+    xy, labels = house_numbers.points()
+    local = xy - (E0, N0)
+    here = np.where((local[:, 0] >= lo[0]) & (local[:, 0] < hi[0]) & (local[:, 1] >= lo[1]) & (local[:, 1] < hi[1]))[0]
+    if not len(here):
+        return {}
+    walls = []
+    for feature in cell_data.cell_features(cell, "av_bo_boflaeche_a", margin=HOUSE_REACH * 2.0):
+        if not str((feature.get("properties") or {}).get("art_txt") or "").startswith("Gebaeude"):
+            continue
+        geometry = feature.get("geometry") or {}
+        polygons = [geometry.get("coordinates")] if geometry.get("type") == "Polygon" else geometry.get("coordinates") or []
+        for polygon in polygons:
+            if polygon:
+                ring = np.asarray(polygon[0], dtype=np.float64)[:, :2] - (E0, N0)
+                for p, q in zip(ring[:-1], ring[1:]):
+                    if np.hypot(*(q - p)) >= 0.8:
+                        walls.append((p, q, ring))
+    shell = shell_walls(cell, ground) if ground else None
+    if not walls and not shell:
+        return {}
+    stats = {}
+    if shell:
+        # on the walls the game shows, level with the plate: beside the entrance, moved to the nearest pier so it
+        # never sits on a window the wall material draws
+        sa = np.array([c[0] for c in shell])
+        sb = np.array([c[1] for c in shell])
+        sab = sb - sa
+        slen2 = np.maximum((sab ** 2).sum(axis=1), 1e-9)
+        placed = set()
+        rings = list({id(w[2]): w[2] for w in walls}.values())
+        for i in here:
+            point = local[i]
+            t = np.clip(((point - sa) * sab).sum(axis=1) / slen2, 0.0, 1.0)
+            dist = np.hypot(*(sa + sab * t[:, None] - point).T)
+            w = int(np.argmin(dist))
+            if dist[w] > HOUSE_REACH:
+                continue
+            _, _, n, x0, x1, columns = shell[w]
+            reach = float(np.sqrt(slen2[w]))
+            run = sab[w] / reach
+            s_ = float(t[w]) * reach
+            if np.isfinite(x0) and np.isfinite(x1) and abs(x1 - x0) > 1e-6 and columns >= 1:
+                x = x0 + (x1 - x0) * s_ / reach
+                pier = float(np.clip(np.round(x), 0.0, columns))
+                s_ += (pier - x) * reach / (x1 - x0)
+            s_ = min(max(s_, min(0.25, reach / 2.0)), max(reach - 0.25, reach / 2.0))
+            on = sa[w] + run * s_
+            key = (round(float(on[0]), 1), round(float(on[1]), 1))
+            index = house_numbers.index_of(labels[i])
+            if index and key not in placed:
+                placed.add(key)
+                furniture_row(36, on + n * PLATE_OUT, math.atan2(run[1], run[0]), index)
+                stats["house_plates"] = stats.get("house_plates", 0) + 1
+                stats["house_plates_on_shells"] = stats.get("house_plates_on_shells", 0) + 1
+                if rings and balconies._inside(on + n * 0.4, rings) and not balconies._inside(on - n * 0.4, rings):
+                    stats["house_plates_facing_in"] = stats.get("house_plates_facing_in", 0) + 1  # a check only
+            here = here[here != i]
+        if not walls or not len(here):
+            return stats
+    a = np.array([w[0] for w in walls])
+    b = np.array([w[1] for w in walls])
+    ab = b - a
+    length2 = (ab ** 2).sum(axis=1)
+    for i in here:
+        point = local[i]
+        t = np.clip(((point - a) * ab).sum(axis=1) / length2, 0.0, 1.0)
+        foot = a + ab * t[:, None]
+        dist = np.hypot(*(foot - point).T)
+        w = int(np.argmin(dist))
+        if dist[w] > HOUSE_REACH:
+            continue
+        run = ab[w] / np.sqrt(length2[w])
+        # keep the plate on the wall, 0.3 m in from its ends
+        reach = float(np.sqrt(length2[w]))
+        s_ = min(max(float((point - a[w]) @ run), min(0.3, reach / 2.0)), max(reach - 0.3, reach / 2.0))
+        on = a[w] + run * s_
+        out = np.array([-run[1], run[0]])
+        if balconies._inside(on + out * 0.2, [walls[w][2]]):
+            out = -out
+        index = house_numbers.index_of(labels[i])
+        if index:
+            furniture_row(36, on + out * PLATE_OUT, math.atan2(run[1], run[0]), index)
+            stats["house_plates"] = stats.get("house_plates", 0) + 1
+    return stats
 
 
 ZONE_FAST = ("T50", "T60", "T50 tagsüber, T30 nachts")

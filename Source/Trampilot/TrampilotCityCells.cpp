@@ -1159,12 +1159,12 @@ void UTrampilotCityCells::SetLampMaterials(UMaterialInterface* PoleMaterial, UMa
 	// red, 18 bicycle hoop, 19 recycling container, 20 signal lit green, (21 the bicycles, below), 22 ticket machine,
 	// 23 departure display, 24 poster case, 25 stop pole, 26 a 1 m bay of a stop shelter, 27 a shelter post, 28 a lamp
 	// hung on a span wire, 29 the luminaire at a lamp arm's end (their diffuser takes the lamp head material), 30 an overhead line mast (10 m,
-	// scaled to its height), 31 a bollard, 32 an old-town wall lantern on its bracket, 33 a pedestrian-crossing sign 4.11, 34 a street-name plate on a house wall, 35 a drain grating, 36 a manhole cover, 37-39 a street sign on its post (tall, round, square); a part whose mesh is missing stays empty and the
+	// scaled to its height), 31 a bollard, 32 an old-town wall lantern on its bracket, 33 a pedestrian-crossing sign 4.11, 34 a street-name plate on a house wall, 35 a drain grating, 36 a manhole cover, 37-39 a street sign on its post (tall, round, square), 40 a house-number plate, 41 an overhead line tensioner; a part whose mesh is missing stays empty and the
 	// boxes above draw the thing instead. The lenses' material reads its Force parameter: 1 lit, 0 dark.
 	static const TCHAR* KitNames[] = { TEXT("Bench"), TEXT("Bin"), TEXT("Hydrant"), TEXT("Signal"), TEXT("BikeHoop"), TEXT("Container"), TEXT("Signal"),
 		nullptr, TEXT("TicketMachine"), TEXT("Display"), TEXT("PosterCase"), TEXT("StopPole"), TEXT("ShelterBay"), TEXT("ShelterPost"),
 		TEXT("SpanLamp"), TEXT("ArmLamp"), TEXT("Mast"), TEXT("Bollard"), TEXT("WallLantern"), TEXT("CrossingSign"), TEXT("StreetPlate"), TEXT("Grating"), TEXT("Manhole"),
-		TEXT("SignRect"), TEXT("SignRound"), TEXT("SignSquare") };
+		TEXT("SignRect"), TEXT("SignRound"), TEXT("SignSquare"), TEXT("HousePlate"), TEXT("Tensioner") };
 	for (int32 Index = 0; Index < UE_ARRAY_COUNT(KitNames); ++Index)
 	{
 		if (!KitNames[Index])
@@ -1184,7 +1184,7 @@ void UTrampilotCityCells::SetLampMaterials(UMaterialInterface* PoleMaterial, UMa
 		Instances->ComponentTags.Add(GeneratedTag);
 		Instances->SetupAttachment(Parent);
 		Instances->SetStaticMesh(Mesh);
-		if (Name == TEXT("StopPole") || Name == TEXT("StreetPlate") || (Name.StartsWith(TEXT("Sign")) && Name != TEXT("Signal")))
+		if (Name == TEXT("StopPole") || Name == TEXT("StreetPlate") || Name == TEXT("HousePlate") || (Name.StartsWith(TEXT("Sign")) && Name != TEXT("Signal")))
 		{
 			Instances->SetNumCustomDataFloats(1);           // the name plate's cell in the atlas (M_KitName)
 		}
@@ -1213,8 +1213,8 @@ void UTrampilotCityCells::SetLampMaterials(UMaterialInterface* PoleMaterial, UMa
 			}
 		}
 		Instances->SetCollisionEnabled(ECollisionEnabled::NoCollision);
-		Instances->SetCullDistances(0, (Name == TEXT("Signal") || bLamp) ? 30000 : (Name == TEXT("Bollard") || Name == TEXT("CrossingSign") || (Name.StartsWith(TEXT("Sign")) && Name != TEXT("Signal"))) ? 8000 : (Name == TEXT("StreetPlate") || Name == TEXT("Grating") || Name == TEXT("Manhole")) ? 6000 : 15000);
-		Instances->SetCastShadow((Index >= 8 && !bLamp && Name != TEXT("Mast") && Name != TEXT("Bollard") && Name != TEXT("CrossingSign") && Name != TEXT("StreetPlate") && Name != TEXT("Grating") && Name != TEXT("Manhole") && !(Name.StartsWith(TEXT("Sign")) && Name != TEXT("Signal"))) || Name == TEXT("Container") || Name == TEXT("Bench"));
+		Instances->SetCullDistances(0, (Name == TEXT("Signal") || bLamp) ? 30000 : (Name == TEXT("Bollard") || Name == TEXT("CrossingSign") || (Name.StartsWith(TEXT("Sign")) && Name != TEXT("Signal"))) ? 8000 : Name == TEXT("HousePlate") ? 3000 : (Name == TEXT("StreetPlate") || Name == TEXT("Grating") || Name == TEXT("Manhole")) ? 6000 : 15000);
+		Instances->SetCastShadow((Index >= 8 && !bLamp && Name != TEXT("Mast") && Name != TEXT("Bollard") && Name != TEXT("CrossingSign") && Name != TEXT("StreetPlate") && Name != TEXT("Grating") && Name != TEXT("Manhole") && Name != TEXT("HousePlate") && Name != TEXT("Tensioner") && !(Name.StartsWith(TEXT("Sign")) && Name != TEXT("Signal"))) || Name == TEXT("Container") || Name == TEXT("Bench"));
 		Instances->bAffectDistanceFieldLighting = false;
 		Instances->bAffectDynamicIndirectLighting = false;
 		Instances->SetVisibleInRayTracing(false);
@@ -1349,9 +1349,10 @@ void UTrampilotCityCells::AddTram(FCell& Cell, const TArray<TSharedPtr<FJsonValu
 	// contact and span wires as 1.5 cm bars, masts as 25 cm cylinders. Rows: kind, x0, y0, z0, x1, y1, z1 (m).
 	TArray<FTransform> Transforms[2];
 	TArray<FTransform> Glass;
-	TArray<FTransform> More[40];
+	TArray<FTransform> More[42];
 	TArray<float> PoleNames;             // the stop poles' name cells in More[25] (atlas T_Kit_StopNames, 0 = blank)
 	TArray<float> PlateNames;            // the street plates' name cells in More[34] (atlas T_Kit_StreetNames)
+	TArray<float> HouseNumbers;          // the house-number plates' cells in More[40] (atlas T_Kit_HouseNumbers)
 	TArray<float> SignFaces[3];          // the street signs' faces in More[37..39] (atlas T_Kit_SignFaces: front + 64 * back)
 	TArray<float> BikeColours;           // 8 floats per bicycle in More[21]          // the stops' furniture, the fountains and the parking spaces' paint, by lamp part
 	static const bool bNoPaint = FParse::Param(FCommandLine::Get(), TEXT("NoCellPaint"));     // for frame-time tests
@@ -1370,7 +1371,7 @@ void UTrampilotCityCells::AddTram(FCell& Cell, const TArray<TSharedPtr<FJsonValu
 		}
 		const FVector A = ToWorld((*Row)[1]->AsNumber(), (*Row)[2]->AsNumber(), (*Row)[3]->AsNumber());
 		const FVector B = ToWorld((*Row)[4]->AsNumber(), (*Row)[5]->AsNumber(), (*Row)[6]->AsNumber());
-		if ((Kind >= 5 && Kind <= 10) || (Kind >= 20 && Kind <= 35))
+		if ((Kind >= 5 && Kind <= 10) || (Kind >= 20 && Kind <= 37))
 		{
 			// what stands at the stops and the public fountains: A where it stands, B a metre along its front,
 			// the last number the fountain's shape * 10 + stone or the bench's length (m)
@@ -1595,6 +1596,17 @@ void UTrampilotCityCells::AddTram(FCell& Cell, const TArray<TSharedPtr<FJsonValu
 					SignFaces[Kind - 33].Add(float(FMath::RoundToInt(Value6)));
 				}
 				break;
+			case 37:
+				// an overhead line's spring tensioner on its mast, turned along the anchored wire (X from A to B)
+				Kit(41);
+				break;
+			case 36:
+				// a house-number plate beside an entrance (as the street plates)
+				if (Kit(40))
+				{
+					HouseNumbers.Add(float(FMath::RoundToInt(Value6)));
+				}
+				break;
 			case 31:
 			case 32:
 			{
@@ -1749,6 +1761,10 @@ void UTrampilotCityCells::AddTram(FCell& Cell, const TArray<TSharedPtr<FJsonValu
 			if (Part == 25 && PoleNames.IsValidIndex(Index))
 			{
 				LampComponents[Part]->SetCustomDataById(Ids[Index], MakeArrayView(PoleNames.GetData() + Index, 1));
+			}
+			if (Part == 40 && HouseNumbers.IsValidIndex(Index))
+			{
+				LampComponents[Part]->SetCustomDataById(Ids[Index], MakeArrayView(HouseNumbers.GetData() + Index, 1));
 			}
 			if (Part >= 37 && Part <= 39 && SignFaces[Part - 37].IsValidIndex(Index))
 			{
