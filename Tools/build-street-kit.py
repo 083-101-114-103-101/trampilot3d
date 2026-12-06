@@ -1033,6 +1033,36 @@ def tensioner():
     return k.finish()
 
 
+def tree_grate():
+    """Cast-iron tree grate round a street tree in a paved pavement: 1.6 m square, its frame 6 cm wide, nested square
+    rings of bars 3.5 cm wide joined by eight spokes, round the trunk's opening 0.64 m across; under the bars the dark
+    soil of the tree pit. Lies flat, 2 cm over the paving; X along the kerb, the origin its middle (the trunk)."""
+    k = Kit("SM_Kit_TreeGrate", ("CastIron", "Dark"))
+    h, top = 0.80, 0.020
+    k.box(-h, h, -h, h, 0.0, 0.004, "Dark", bottom=False)
+
+    def ring(half, width):
+        k.box(-half, half, half - width, half, 0.004, top, "CastIron", bottom=False)
+        k.box(-half, half, -half, -half + width, 0.004, top, "CastIron", bottom=False)
+        k.box(-half, -half + width, -half + width, half - width, 0.004, top, "CastIron", bottom=False)
+        k.box(half - width, half, -half + width, half - width, 0.004, top, "CastIron", bottom=False)
+
+    ring(h, 0.06)
+    half = 0.32
+    while half < h - 0.07:
+        ring(half, 0.035)
+        half += 0.085
+    for x0, x1, y0, y1 in ((-0.02, 0.02, 0.32, h - 0.06), (-0.02, 0.02, -h + 0.06, -0.32),
+                           (0.32, h - 0.06, -0.02, 0.02), (-h + 0.06, -0.32, -0.02, 0.02)):
+        k.box(x0, x1, y0, y1, 0.004, top - 0.002, "CastIron", bottom=False)
+    for sx in (-1.0, 1.0):                           # the four diagonal spokes
+        for sy in (-1.0, 1.0):
+            poly = [(sx * 0.30, sy * 0.33), (sx * 0.33, sy * 0.30), (sx * (h - 0.05), sy * (h - 0.08)),
+                    (sx * (h - 0.08), sy * (h - 0.05))]
+            k.prism(poly, 0.004, top - 0.002, Matrix.Identity(4), "CastIron", cap0=False)
+    return k.finish()
+
+
 # --------------------------------------------------------------------------- export and preview
 
 def export(obj):
@@ -1131,7 +1161,7 @@ def preview(objects, views_dir):
              "SM_Kit_PosterCase": 5.6, "SM_Kit_StopPole": 7.0, "SM_Kit_ShelterBay": 9.5, "SM_Kit_ShelterPost": 9.2,
              "SM_Kit_SpanLamp": 0.5, "SM_Kit_ArmLamp": 4.6, "SM_Kit_Mast": -9.0, "SM_Kit_Bollard": -8.4, "SM_Kit_WallLantern": 6.5,
              "SM_Kit_CrossingSign": -10.0, "SM_Kit_StreetPlate": -10.8, "SM_Kit_Grating": -11.6, "SM_Kit_Manhole": -12.6,
-             "SM_Kit_SignRect": -13.6, "SM_Kit_SignSquare": -14.6, "SM_Kit_SignRound": -15.6, "SM_Kit_HousePlate": -16.4, "SM_Kit_Tensioner": -17.6}
+             "SM_Kit_SignRect": -13.6, "SM_Kit_SignSquare": -14.6, "SM_Kit_SignRound": -15.6, "SM_Kit_HousePlate": -16.4, "SM_Kit_Tensioner": -17.6, "SM_Kit_TreeGrate": -19.6}
     spot_y = {"SM_Kit_ShelterPost": 0.95, "SM_Kit_SpanLamp": 2.5, "SM_Kit_ArmLamp": 2.5, "SM_Kit_WallLantern": 2.5}  # Blender y: Unreal Y = -0.95, at the back wall
     spot_z = {"SM_Kit_SpanLamp": 3.2, "SM_Kit_ArmLamp": 2.9, "SM_Kit_WallLantern": 3.0}    # the lamps in the air behind the row
     for obj in objects:
@@ -1189,7 +1219,7 @@ def main():
     objects = [build() for build in (bench, litter_bin, hydrant, signal, bike_hoop, container,
                                      ticket_machine, departure_display, poster_case, stop_pole, shelter_bay, shelter_post,
                                      span_lamp, arm_lamp, mast, bollard, wall_lantern, crossing_sign, street_plate, grating, manhole,
-                                     sign_rect, sign_square, sign_round, house_plate, tensioner)]
+                                     sign_rect, sign_square, sign_round, house_plate, tensioner, tree_grate)]
     for obj in objects:
         d = obj.dimensions
         print(f"build-street-kit: {obj.name}: {len(obj.data.polygons)} triangles, {len(obj.data.vertices)} vertices, "

@@ -1,4 +1,8 @@
 #include "TrampilotCityCells.h"
+#if WITH_EDITOR
+#include "Editor.h"
+#include "LevelEditorViewport.h"
+#endif
 
 #include "Trampilot.h"
 #include "TrampilotCars.h"
@@ -59,6 +63,7 @@ UTrampilotCityCells::UTrampilotCityCells()
 	PrimaryComponentTick.bCanEverTick = true;
 	PrimaryComponentTick.bStartWithTickEnabled = true;
 	PrimaryComponentTick.TickInterval = 0.1f;
+	bTickInEditor = true;   // the editor shows the whole city too, streamed round the viewport's camera
 }
 
 int32 UTrampilotCityCells::Setup(const FString& ListPath, const TArray<FBox2D>& RouteGround, const FBox2D& RouteBox,
@@ -657,6 +662,26 @@ void UTrampilotCityCells::BuildBlock(FBlock& Block)
 bool UTrampilotCityCells::ViewPoint(FVector2D& OutCamera, FVector2D& OutPawn) const
 {
 	const AActor* Owner = GetOwner();
+#if WITH_EDITOR
+	// In the editor (not playing) the cells follow the level viewport's camera: opening the project shows the city
+	// round wherever one looks, as in the game
+	const UWorld* World = GetWorld();
+	if (Owner && World && World->WorldType == EWorldType::Editor && GEditor)
+	{
+		const FEditorViewportClient* Client = GCurrentLevelEditingViewportClient;
+		if (!Client && GEditor->GetLevelViewportClients().Num() > 0)
+		{
+			Client = GEditor->GetLevelViewportClients()[0];
+		}
+		if (!Client)
+		{
+			return false;
+		}
+		const FVector Local = Owner->GetActorTransform().InverseTransformPosition(Client->GetViewLocation());
+		OutCamera = OutPawn = FVector2D(Local.X / 100.0, -Local.Y / 100.0);
+		return true;
+	}
+#endif
 	const APlayerCameraManager* Camera = UGameplayStatics::GetPlayerCameraManager(this, 0);
 	if (!Owner || !Camera)
 	{
@@ -678,11 +703,11 @@ void UTrampilotCityCells::TickComponent(float DeltaTime, ELevelTick TickType, FA
 	Super::TickComponent(DeltaTime, TickType, ThisTickFunction);
 	const UWorld* World = GetWorld();
 	FVector2D Camera, Pawn;
-	if (!World || !World->IsGameWorld() || !ViewPoint(Camera, Pawn))
+	if (!World || !(World->IsGameWorld() || World->WorldType == EWorldType::Editor) || !ViewPoint(Camera, Pawn))
 	{
 		return;
 	}
-	const double Now = World->GetTimeSeconds();
+	const double Now = World->IsGameWorld() ? World->GetTimeSeconds() : FPlatformTime::Seconds();
 	if (StartSeconds < 0.0)
 	{
 		StartSeconds = Now;
@@ -1159,12 +1184,12 @@ void UTrampilotCityCells::SetLampMaterials(UMaterialInterface* PoleMaterial, UMa
 	// red, 18 bicycle hoop, 19 recycling container, 20 signal lit green, (21 the bicycles, below), 22 ticket machine,
 	// 23 departure display, 24 poster case, 25 stop pole, 26 a 1 m bay of a stop shelter, 27 a shelter post, 28 a lamp
 	// hung on a span wire, 29 the luminaire at a lamp arm's end (their diffuser takes the lamp head material), 30 an overhead line mast (10 m,
-	// scaled to its height), 31 a bollard, 32 an old-town wall lantern on its bracket, 33 a pedestrian-crossing sign 4.11, 34 a street-name plate on a house wall, 35 a drain grating, 36 a manhole cover, 37-39 a street sign on its post (tall, round, square), 40 a house-number plate, 41 an overhead line tensioner; a part whose mesh is missing stays empty and the
+	// scaled to its height), 31 a bollard, 32 an old-town wall lantern on its bracket, 33 a pedestrian-crossing sign 4.11, 34 a street-name plate on a house wall, 35 a drain grating, 36 a manhole cover, 37-39 a street sign on its post (tall, round, square), 40 a house-number plate, 41 an overhead line tensioner, 42 a tree grate; a part whose mesh is missing stays empty and the
 	// boxes above draw the thing instead. The lenses' material reads its Force parameter: 1 lit, 0 dark.
 	static const TCHAR* KitNames[] = { TEXT("Bench"), TEXT("Bin"), TEXT("Hydrant"), TEXT("Signal"), TEXT("BikeHoop"), TEXT("Container"), TEXT("Signal"),
 		nullptr, TEXT("TicketMachine"), TEXT("Display"), TEXT("PosterCase"), TEXT("StopPole"), TEXT("ShelterBay"), TEXT("ShelterPost"),
 		TEXT("SpanLamp"), TEXT("ArmLamp"), TEXT("Mast"), TEXT("Bollard"), TEXT("WallLantern"), TEXT("CrossingSign"), TEXT("StreetPlate"), TEXT("Grating"), TEXT("Manhole"),
-		TEXT("SignRect"), TEXT("SignRound"), TEXT("SignSquare"), TEXT("HousePlate"), TEXT("Tensioner") };
+		TEXT("SignRect"), TEXT("SignRound"), TEXT("SignSquare"), TEXT("HousePlate"), TEXT("Tensioner"), TEXT("TreeGrate") };
 	for (int32 Index = 0; Index < UE_ARRAY_COUNT(KitNames); ++Index)
 	{
 		if (!KitNames[Index])
@@ -1213,8 +1238,8 @@ void UTrampilotCityCells::SetLampMaterials(UMaterialInterface* PoleMaterial, UMa
 			}
 		}
 		Instances->SetCollisionEnabled(ECollisionEnabled::NoCollision);
-		Instances->SetCullDistances(0, (Name == TEXT("Signal") || bLamp) ? 30000 : (Name == TEXT("Bollard") || Name == TEXT("CrossingSign") || (Name.StartsWith(TEXT("Sign")) && Name != TEXT("Signal"))) ? 8000 : Name == TEXT("HousePlate") ? 3000 : (Name == TEXT("StreetPlate") || Name == TEXT("Grating") || Name == TEXT("Manhole")) ? 6000 : 15000);
-		Instances->SetCastShadow((Index >= 8 && !bLamp && Name != TEXT("Mast") && Name != TEXT("Bollard") && Name != TEXT("CrossingSign") && Name != TEXT("StreetPlate") && Name != TEXT("Grating") && Name != TEXT("Manhole") && Name != TEXT("HousePlate") && Name != TEXT("Tensioner") && !(Name.StartsWith(TEXT("Sign")) && Name != TEXT("Signal"))) || Name == TEXT("Container") || Name == TEXT("Bench"));
+		Instances->SetCullDistances(0, (Name == TEXT("Signal") || bLamp) ? 30000 : (Name == TEXT("Bollard") || Name == TEXT("CrossingSign") || (Name.StartsWith(TEXT("Sign")) && Name != TEXT("Signal"))) ? 8000 : Name == TEXT("HousePlate") ? 3000 : (Name == TEXT("StreetPlate") || Name == TEXT("Grating") || Name == TEXT("Manhole") || Name == TEXT("TreeGrate")) ? 6000 : 15000);
+		Instances->SetCastShadow((Index >= 8 && !bLamp && Name != TEXT("Mast") && Name != TEXT("Bollard") && Name != TEXT("CrossingSign") && Name != TEXT("StreetPlate") && Name != TEXT("Grating") && Name != TEXT("Manhole") && Name != TEXT("HousePlate") && Name != TEXT("Tensioner") && Name != TEXT("TreeGrate") && !(Name.StartsWith(TEXT("Sign")) && Name != TEXT("Signal"))) || Name == TEXT("Container") || Name == TEXT("Bench"));
 		Instances->bAffectDistanceFieldLighting = false;
 		Instances->bAffectDynamicIndirectLighting = false;
 		Instances->SetVisibleInRayTracing(false);
@@ -1349,7 +1374,7 @@ void UTrampilotCityCells::AddTram(FCell& Cell, const TArray<TSharedPtr<FJsonValu
 	// contact and span wires as 1.5 cm bars, masts as 25 cm cylinders. Rows: kind, x0, y0, z0, x1, y1, z1 (m).
 	TArray<FTransform> Transforms[2];
 	TArray<FTransform> Glass;
-	TArray<FTransform> More[42];
+	TArray<FTransform> More[43];
 	TArray<float> PoleNames;             // the stop poles' name cells in More[25] (atlas T_Kit_StopNames, 0 = blank)
 	TArray<float> PlateNames;            // the street plates' name cells in More[34] (atlas T_Kit_StreetNames)
 	TArray<float> HouseNumbers;          // the house-number plates' cells in More[40] (atlas T_Kit_HouseNumbers)
@@ -1371,7 +1396,7 @@ void UTrampilotCityCells::AddTram(FCell& Cell, const TArray<TSharedPtr<FJsonValu
 		}
 		const FVector A = ToWorld((*Row)[1]->AsNumber(), (*Row)[2]->AsNumber(), (*Row)[3]->AsNumber());
 		const FVector B = ToWorld((*Row)[4]->AsNumber(), (*Row)[5]->AsNumber(), (*Row)[6]->AsNumber());
-		if ((Kind >= 5 && Kind <= 10) || (Kind >= 20 && Kind <= 37))
+		if ((Kind >= 5 && Kind <= 10) || (Kind >= 20 && Kind <= 38))
 		{
 			// what stands at the stops and the public fountains: A where it stands, B a metre along its front,
 			// the last number the fountain's shape * 10 + stone or the bench's length (m)
@@ -1609,10 +1634,12 @@ void UTrampilotCityCells::AddTram(FCell& Cell, const TArray<TSharedPtr<FJsonValu
 				break;
 			case 31:
 			case 32:
+			case 38:
 			{
 				// a drain grating in the gutter, a manhole cover in the road (kit only: cast iron lying in the asphalt),
 				// tilted with the road along the kerb (B is 1 m along it at the ground's height)
-				const int32 Part = Kind == 31 ? 35 : 36;
+				// (38: a cast-iron tree grate round a street tree's trunk, square to the edge of the paving)
+				const int32 Part = Kind == 31 ? 35 : Kind == 32 ? 36 : 42;
 				if (LampComponents.IsValidIndex(Part) && LampComponents[Part])
 				{
 					FVector Slope = B - A;

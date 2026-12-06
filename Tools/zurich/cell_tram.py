@@ -880,6 +880,7 @@ def tram_in(cell, track):
     stats.update(road_signs(cell, inside, lambda point: off_route(point, FURNITURE_REACH), furniture_row))
     stats.update(house_plates(cell, lo, hi, furniture_row, ground))
     stats.update(tensioners(cell, lo, hi, furniture_row))
+    stats.update(tree_grates(cell, inside, lambda point: off_route(point, FURNITURE_REACH), iron_row))
     return rows, stats
 
 
@@ -932,6 +933,63 @@ def shell_walls(cell, height_of):
         columns = float(np.floor(uv["FacadeSize"][t, 0, 0]))
         cuts.append((ends[0][0], ends[1][0], n, ends[0][1], ends[1][1], columns))
     return cuts
+
+
+PAVED_FOR_GRATES = ("befestigt.Trottoir", "befestigt.Strasse_Weg.Strasse", "befestigt.Verkehrsinsel",
+                    "befestigt.Strasse_Weg.Velo_Fussweg", "befestigt.uebrige_befestigte")
+GRATE_GAP = 1.7          # m between two grates' middles at least
+GRATE_WALL = 1.0         # m, a grate's middle from a house at least
+
+
+def tree_grates(cell, inside, clear, iron_row):
+    """Cast-iron tree grates (kind 38, kit TreeGrate) round the cadastre's trees (the first rows of the cell's
+    trees.json, where the trunks stand in the game) that stand in paved ground of the survey (pavement, street,
+    traffic island, other paved ground): square to the nearest edge of that paved area."""
+    import balconies
+    path = os.path.join(CELLS_DIR, cell["id"], "trees.json")
+    if not os.path.isfile(path):
+        return {}
+    with open(path, encoding="utf-8") as handle:
+        document = json.load(handle)
+    trees = [np.array(row[:2], dtype=np.float64) for row in document.get("trees", [])[:int(document.get("cadastre", 0))]]
+    trees = [t for t in trees if inside(t) and clear(t)]
+    if not trees:
+        return {}
+    paved, houses = [], []
+    for feature in cell_data.cell_features(cell, "av_bo_boflaeche_a", margin=10.0):
+        art = str((feature.get("properties") or {}).get("art_txt") or "")
+        target = paved if art.startswith(PAVED_FOR_GRATES) else houses if art.startswith("Gebaeude") else None
+        if target is None:
+            continue
+        geometry = feature.get("geometry") or {}
+        polygons = [geometry.get("coordinates")] if geometry.get("type") == "Polygon" else geometry.get("coordinates") or []
+        for polygon in polygons:
+            if polygon:
+                target.append(np.asarray(polygon[0], dtype=np.float64)[:, :2] - (E0, N0))
+    if not paved:
+        return {}
+    boxes = np.array([[r[:, 0].min(), r[:, 1].min(), r[:, 0].max(), r[:, 1].max()] for r in paved])
+    placed, stats = [], {}
+    for tree in trees:
+        if placed and min(np.hypot(*(p - tree)) for p in placed) < GRATE_GAP:
+            continue
+        near = np.where((boxes[:, 0] <= tree[0]) & (boxes[:, 2] >= tree[0]) & (boxes[:, 1] <= tree[1]) &
+                        (boxes[:, 3] >= tree[1]))[0]
+        ring = next((paved[i] for i in near if balconies._inside(tree, [paved[i]])), None)
+        if ring is None:
+            continue
+        if any(balconies._inside(tree + offset, houses) for offset in
+               ((GRATE_WALL, 0.0), (-GRATE_WALL, 0.0), (0.0, GRATE_WALL), (0.0, -GRATE_WALL))):
+            continue
+        p, q = ring[:-1], ring[1:]
+        pq = q - p
+        length2 = np.maximum((pq ** 2).sum(axis=1), 1e-9)
+        t = np.clip(((tree - p) * pq).sum(axis=1) / length2, 0.0, 1.0)
+        e = int(np.argmin(np.hypot(*(p + pq * t[:, None] - tree).T)))
+        iron_row(38, tree, pq[e] / np.sqrt(length2[e]))      # tilted with the ground along the edge, as the gratings
+        placed.append(tree)
+        stats["tree_grates"] = stats.get("tree_grates", 0) + 1
+    return stats
 
 
 _TENSIONER_POINTS = None
@@ -1014,6 +1072,28 @@ def house_plates(cell, lo, hi, furniture_row, ground=None):
     if not walls and not shell:
         return {}
     stats = {}
+    # the building register's point of each address's building (qc_house_numbers.py: without it 8% of the plates
+    # hung on the neighbouring house): the plate goes on a wall of the survey outline that holds it
+    register, special = {}, set()
+    for feature in cell_data.cell_features(cell, "gwr_stzh_gebaeude", margin=HOUSE_REACH * 4.0):
+        props = feature.get("properties") or {}
+        coordinates = (feature.get("geometry") or {}).get("coordinates")
+        if props.get("egid") and coordinates and props.get("gstatlang") != "Abgebrochen":
+            register[str(props["egid"])] = np.array(coordinates[:2], dtype=np.float64) - (E0, N0)
+            if props.get("gkat") == 1080:
+                special.add(str(props["egid"]))
+    egids = house_numbers.buildings()
+    all_rings = list({id(w[2]): w[2] for w in walls}.values())
+    outlines = {}
+    for i in here:
+        house = register.get(egids[i])
+        if house is not None:
+            outlines[i] = next((r for r in all_rings if balconies._inside(house, [r])), None)
+    # an address of a special structure (register category 1080: an underground garage, a transformer station, a
+    # kiosk) that stands in no survey building gets no plate: it would hang on the neighbouring house
+    keep = np.array([not (egids[i] in special and outlines.get(i) is None) for i in here], dtype=bool)
+    stats["house_plates_special_skipped"] = int((~keep).sum())
+    here = here[keep]
     if shell:
         # on the walls the game shows, level with the plate: beside the entrance, moved to the nearest pier so it
         # never sits on a window the wall material draws
@@ -1023,6 +1103,7 @@ def house_plates(cell, lo, hi, furniture_row, ground=None):
         slen2 = np.maximum((sab ** 2).sum(axis=1), 1e-9)
         placed = set()
         rings = list({id(w[2]): w[2] for w in walls}.values())
+        middles = (sa + sb) / 2.0
         for i in here:
             point = local[i]
             t = np.clip(((point - sa) * sab).sum(axis=1) / slen2, 0.0, 1.0)
@@ -1030,6 +1111,15 @@ def house_plates(cell, lo, hi, furniture_row, ground=None):
             w = int(np.argmin(dist))
             if dist[w] > HOUSE_REACH:
                 continue
+            outline = outlines.get(i)
+            if outline is not None and not balconies._inside(middles[w] - shell[w][2] * 0.6, [outline]):
+                ok = [j for j in np.where(dist <= HOUSE_REACH)[0]
+                      if balconies._inside(middles[j] - shell[j][2] * 0.6, [outline])]
+                if not ok:
+                    stats["house_plates_to_survey_walls"] = stats.get("house_plates_to_survey_walls", 0) + 1
+                    continue                            # no shell of that house in reach: its survey walls below
+                w = min(ok, key=lambda j: dist[j])
+                stats["house_plates_moved_to_register_house"] = stats.get("house_plates_moved_to_register_house", 0) + 1
             _, _, n, x0, x1, columns = shell[w]
             reach = float(np.sqrt(slen2[w]))
             run = sab[w] / reach
@@ -1064,6 +1154,11 @@ def house_plates(cell, lo, hi, furniture_row, ground=None):
         w = int(np.argmin(dist))
         if dist[w] > HOUSE_REACH:
             continue
+        outline = outlines.get(i)
+        if outline is not None and walls[w][2] is not outline:
+            ok = [j for j in np.where(dist <= HOUSE_REACH * 2.0)[0] if walls[j][2] is outline]
+            if ok:
+                w = min(ok, key=lambda j: dist[j])
         run = ab[w] / np.sqrt(length2[w])
         # keep the plate on the wall, 0.3 m in from its ends
         reach = float(np.sqrt(length2[w]))

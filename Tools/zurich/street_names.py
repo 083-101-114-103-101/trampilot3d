@@ -35,14 +35,56 @@ def is_street(name):
 _index = None
 
 
+ADDRESSES = os.path.join(RAW, "addresses", "adressen.geojson")
+OSM_STREETS = os.path.join(RAW, "..", "osm", "streets", "streets.json")
+
+
+def confirmed_names():
+    """The names a second source knows: a street name of the city's addresses (lokalisationsname) or a named
+    OpenStreetMap street. The route network also names pieces "Parkplatz", "Innenhof" or "Quartierstrasse", which
+    are kinds of way, not names (qc_street_plates.py found 81 such plates); None when neither source is there."""
+    names = set()
+    if os.path.isfile(ADDRESSES):
+        with open(ADDRESSES, encoding="utf-8") as handle:
+            names |= {str((f.get("properties") or {}).get("lokalisationsname") or "").strip()
+                      for f in json.load(handle).get("features", [])}
+    if os.path.isfile(OSM_STREETS):
+        with open(OSM_STREETS, encoding="utf-8") as handle:
+            names |= {str((w.get("tags") or {}).get("name") or "").strip() for w in json.load(handle).get("elements", [])}
+    names = {_key(n) for n in names if n.strip()}
+    return names or None
+
+
+# kinds of way the route network writes where a name would be; never on a plate
+GENERIC = {"Parkplatz", "Spielplatz", "Sportplatz", "Schulhausplatz", "Schulhof", "Innenhof", "Quartierstrasse",
+           "Unbenannte Strasse", "Vorfahrtsstrasse", "Durchgangsweg", "Fahrradweg", "Rangierweg", "Altstadtgasse",
+           "Bootssteg", "Strasse/Parkplatz", "Fussweg/Platz", "Schulhaus-/Sportplatz", "Durchquerung Hof",
+           "Fuss- und Veloweg", "Zweierplatz", "Kohlenplatzweg", "Spinnereizplatz", "Brupacherplatz"}
+
+
+def _named(name):
+    """A square or a way named after a person that no second source lists (squares are areas in OSM, not streets,
+    and have no addresses): Turbinenplatz, Rosa-Bloch-Weg."""
+    return name not in GENERIC and not name.startswith(("Bus", "Strasse ", "Schule ", "Siedlung ")) and (
+        name.endswith("platz") or "-" in name)
+
+
+def _key(name):
+    """Case-blind, "str." spelled out, hyphens, spaces and dots ignored ("Albin Zollinger-Platz" = "Albin-Zollinger-Platz")."""
+    return re.sub(r"[\s\-.']", "", str(name).casefold().replace("str.", "strasse"))
+
+
 def index_of(name):
-    """The atlas cell of a street's name, 0 when it has none."""
+    """The atlas cell of a street's name, 0 when it has none or no second source confirms it."""
     global _index
     if _index is None:
         _index = {}
         if os.path.isfile(OUT):
             with open(OUT, encoding="utf-8") as handle:
                 _index = {name: index for index, name in json.load(handle)}
+            confirmed = confirmed_names()
+            if confirmed is not None:
+                _index = {name: index for name, index in _index.items() if _key(name) in confirmed or _named(name)}
     return _index.get(str(name or "").strip(), 0)
 
 

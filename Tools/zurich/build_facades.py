@@ -26,6 +26,7 @@ The roof model is older than the land survey (fresh_buildings.py): a house the r
 the survey no longer shows is left out, and a survey building the model has no roof for is added as a
 flat-roofed block of the register's floors, described by the rules like a house the flight did not show.
 """
+import glob
 import json
 import math
 import os
@@ -1832,6 +1833,10 @@ def main():
         "fresh": {"added": sorted(added), "dropped": gone},
         "buildings": with_facades,
     }
+    import facade_clip
+    log(f"{facade_clip.clip_rows(with_facades)} window rows over their wall's top dropped (facade_clip.py)")
+    shells = glob.glob(os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "..", "RawData", "zurich", "build", "CB_*.fbx"))
+    log(f"{facade_clip.clip_unbacked(with_facades, facade_clip.shell_voxels(shells))} parts with no shell wall behind them left out")
     with open(OUT_FILE, "w", encoding="utf-8") as handle:
         json.dump(document, handle, separators=(",", ":"))
     styles = {}

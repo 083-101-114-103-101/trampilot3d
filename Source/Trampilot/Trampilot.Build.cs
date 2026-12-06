@@ -25,5 +25,11 @@ public class Trampilot : ModuleRules
 			"StaticMeshDescription",
 			"ProceduralMeshComponent"
 		});
+
+		// in the editor the city cells stream round the level viewport's camera too (UTrampilotCityCells::ViewPoint)
+		if (Target.bBuildEditor)
+		{
+			PrivateDependencyModuleNames.Add("UnrealEd");
+		}
 	}
 }

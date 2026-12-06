@@ -40,7 +40,19 @@ def points():
                 for p in (f["properties"] for f in features)
                 if p.get("status_txt") == "real" and p.get("hausnummer") and p.get("hausnummer_koord_ost")]
         _points = (np.array([[e, n] for e, n, _ in rows], dtype=np.float64).reshape(-1, 2), [label for _, _, label in rows])
+        global _buildings
+        _buildings = [str(p.get("gwr_egid") or "") for p in (f["properties"] for f in features)
+                      if p.get("status_txt") == "real" and p.get("hausnummer") and p.get("hausnummer_koord_ost")]
     return _points
+
+
+_buildings = None
+
+
+def buildings():
+    """The register id (egid) of each address's building, in the order of points()."""
+    points()
+    return _buildings
 
 
 def main():
